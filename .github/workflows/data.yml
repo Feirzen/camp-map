@@ -1,0 +1,58 @@
+name: Refresh map data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 10 3 * *"   # 3rd of each month
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/data.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Download land, trails, and points of interest
+        run: node scripts/build-data.mjs
+
+      - name: Shrink land layer
+        if: hashFiles('data/raw/land.geojson') != ''
+        run: |
+          npx -y mapshaper@0.6 data/raw/land.geojson \
+            -clean \
+            -dissolve2 agency \
+            -simplify 12% keep-shapes \
+            -o data/land.geojson format=geojson precision=0.00001 force
+
+      - name: Shrink trails layer
+        if: hashFiles('data/raw/trails.geojson') != ''
+        run: |
+          npx -y mapshaper@0.6 data/raw/trails.geojson \
+            -simplify 15% \
+            -o data/trails.geojson format=geojson precision=0.00001 force
+
+      - name: Save
+        run: |
+          rm -rf data/raw
+          ls -la data
+          git config user.name "camp-map bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Refresh map data"
+          git pull --rebase --autostash || true
+          git push
