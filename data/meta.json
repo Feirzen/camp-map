@@ -8,19 +8,19 @@
   "sources": {
     "land": {
       "ok": true,
-      "updated": "2026-11-29T19:06:34.118Z",
+      "updated": "2026-11-29T19:17:47.569Z",
       "field": "admin",
       "count": 1591
     },
     "trails": {
       "ok": true,
-      "updated": "2026-11-29T19:06:51.728Z",
-      "count": 293,
-      "nameField": "PrimaryName"
+      "updated": "2026-11-29T19:23:27.053Z",
+      "count": 3760,
+      "source": "OpenStreetMap"
     },
     "poi": {
       "ok": true,
-      "updated": "2026-11-29T19:08:28.448Z",
+      "updated": "2026-11-29T19:24:57.864Z",
       "count": 1157
     }
   }
