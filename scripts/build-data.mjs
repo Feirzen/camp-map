@@ -6,7 +6,6 @@ import fs from "node:fs/promises";
 const BBOX = [-112.6, 39.6, -110.6, 41.0]; // west, south, east, north
 const RAW = "data/raw";
 const LAND_URL = "https://gis.trustlands.utah.gov/mapping/rest/services/Land_Ownership/FeatureServer/0";
-const TRAILS_URL = "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/TrailsAndPathways/FeatureServer/0";
 const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -93,21 +92,28 @@ async function buildLand() {
   return { field: adminF, count: out.length };
 }
 
+// Trails come from OpenStreetMap: named hiking paths are far more complete there than in other free sources.
+async function overpass(q) {
+  let lastErr;
+  for (const url of OVERPASS) {
+    try { return await getJSON(url, { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded" } }, 2); }
+    catch (e) { lastErr = e; }
+  }
+  throw lastErr;
+}
 async function buildTrails() {
-  const info = await getJSON(`${TRAILS_URL}?f=json`);
-  const names = (info.fields || []).map(f => f.name);
-  const nameF = names.find(n => /^primaryname$/i.test(n)) || names.find(n => /name/i.test(n));
-  const surfF = names.find(n => /surface/i.test(n));
-  const fields = [nameF, surfF].filter(Boolean).join(",") || "*";
-  const feats = await arcgisAll(TRAILS_URL, "1=1", fields);
+  const [w, s, e, n] = BBOX;
+  const j = await overpass(`[out:json][timeout:240];way["highway"~"^(path|bridleway)$"]["name"](${s},${w},${n},${e});out geom tags;`);
   const out = [];
-  for (const f of feats) {
-    const surf = surfF ? String(f.properties[surfF] || "").toLowerCase() : "";
-    if (/paved|concrete|asphalt/.test(surf)) continue; // skip city paths
-    out.push({ ...f, properties: { name: nameF ? (f.properties[nameF] || "") : "" } });
+  for (const el of j.elements || []) {
+    const t = el.tags || {};
+    if (["private", "no"].includes(t.access)) continue;
+    if (/paved|asphalt|concrete/.test(t.surface || "")) continue; // skip city paths
+    if (!el.geometry || el.geometry.length < 2) continue;
+    out.push({ type: "Feature", properties: { name: t.name }, geometry: { type: "LineString", coordinates: el.geometry.map(g => [g.lon, g.lat]) } });
   }
   await fs.writeFile(`${RAW}/trails.geojson`, JSON.stringify({ type: "FeatureCollection", features: out }));
-  return { count: out.length, nameField: nameF || null };
+  return { count: out.length, source: "OpenStreetMap" };
 }
 
 function kindOf(t) {
@@ -134,12 +140,7 @@ async function buildPOI() {
     nwr["tourism"="attraction"]["name"]${bb};
     nwr["historic"~"^(ruins|mine|monument|archaeological_site)$"]["name"]${bb};
   );out center tags;`;
-  let j, lastErr;
-  for (const url of OVERPASS) {
-    try { j = await getJSON(url, { method: "POST", body: "data=" + encodeURIComponent(q), headers: { "Content-Type": "application/x-www-form-urlencoded" } }, 2); break; }
-    catch (e) { lastErr = e; }
-  }
-  if (!j) throw lastErr;
+  const j = await overpass(q);
   const out = [];
   for (const el of j.elements || []) {
     const t = el.tags || {};

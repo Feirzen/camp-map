@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Camp Map</title>
+<meta name="description" content="Free camping, campgrounds, hikes, and cool spots around Utah on one warm, simple map.">
+<meta name="theme-color" content="#F5F0E6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Camp Map">
+<meta property="og:title" content="Camp Map">
+<meta property="og:description" content="Free camping, campgrounds, hikes, and cool spots around Utah.">
+<meta property="og:image" content="https://feirzen.github.io/camp-map/icons/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div id="map" aria-label="Map"></div>
+
+<div class="top">
+  <label class="search hand">
+    <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <span class="sr">Search</span>
+    <input id="q" type="search" placeholder="Where to tonight?" autocomplete="off" enterkeyhint="search">
+    <button id="qClear" class="qclear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </label>
+  <button id="layersBtn" class="fab hand" aria-label="Layers"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+</div>
+<div id="results" class="results hand" hidden></div>
+
+<div class="side">
+  <button id="guidesBtn" class="fab hand" aria-label="Guides"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg></button>
+  <button id="gearBtn" class="fab hand" aria-label="Settings"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+</div>
+
+<div class="bottom">
+  <div class="bottom-row">
+    <span id="offlineBadge" class="badge hand" hidden><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M19 13a10 10 0 0 0-2.4-1.7M2 9.5a15 15 0 0 1 4.5-2.8M22 9.5A15 15 0 0 0 11 5.1"/></svg>Offline</span>
+    <span class="grow"></span>
+    <button id="locateBtn" class="fab hand" aria-label="Show my location"><svg viewBox="0 0 24 24" class="ic blue" aria-hidden="true"><path d="M12 2l3 19-3-6-3 6 3-19z"/></svg></button>
+  </div>
+  <button id="peek" class="peek hand" aria-label="What's near here">
+    <span class="peek-title">Around here</span>
+    <span class="peek-counts" id="peekCounts"></span>
+  </button>
+</div>
+
+<div id="scrim" class="scrim" hidden></div>
+<section id="sheet" class="sheet hand" aria-live="polite" hidden>
+  <button class="grab" id="grab" aria-label="Close"><span></span></button>
+  <div id="sheetBody" class="sheet-body"></div>
+</section>
+<div id="toast" class="toast hand" role="status" hidden></div>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="content.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="https://feirzen.github.io/flag-hub/kit/kit.js" data-app="camp-map" data-name="Camp Map" data-look="off" defer></script>
+</body>
+</html>

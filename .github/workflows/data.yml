@@ -36,14 +36,14 @@ jobs:
           npx -y mapshaper@0.6 data/raw/land.geojson \
             -clean \
             -dissolve2 agency \
-            -simplify 12% keep-shapes \
+            -simplify 25% keep-shapes \
             -o data/land.geojson format=geojson precision=0.00001 force
 
       - name: Shrink trails layer
         if: hashFiles('data/raw/trails.geojson') != ''
         run: |
           npx -y mapshaper@0.6 data/raw/trails.geojson \
-            -simplify 15% \
+            -simplify 20% \
             -o data/trails.geojson format=geojson precision=0.00001 force
 
       - name: Save
