@@ -85,14 +85,14 @@ const S = {
   base: LS.get("base", "map"),
   on: Object.assign({ free: true, camps: true, hikes: false, sights: true, pins: true }, LS.get("on2", {})),
   landMode: LS.get("landMode", "off"),   // off | camp | owner
-  fits: LS.get("fits", false),
+  must: Object.assign({ dogs: false, easy: false }, LS.get("must", {})),
   me: null,
   vol: LS.get("vol", 0.5),
   pins: LS.get("pins", []),
   saved: LS.get("saved", {}),       // offline areas: id -> {label, tiles, at}
   areas: [], places: [], osm: [], land: null, meta: null
 };
-const save = () => { LS.set("base", S.base); LS.set("on2", S.on); LS.set("landMode", S.landMode); LS.set("fits", S.fits); LS.set("pins", S.pins); LS.set("saved", S.saved); LS.set("vol", S.vol); };
+const save = () => { LS.set("base", S.base); LS.set("on2", S.on); LS.set("landMode", S.landMode); LS.set("must", S.must); LS.set("pins", S.pins); LS.set("saved", S.saved); LS.set("vol", S.vol); };
 
 /* ---------- sound: one soft tick, nothing loud ---------- */
 let actx;
@@ -306,8 +306,12 @@ function applyLayers() {
   map.setLayoutProperty("pin-lbl", "visibility", vis(S.on.pins));
   const groups = GROUPS.map(g => g.id).filter(g => S.on[g]);
   const f = ["in", ["get", "group"], ["literal", groups]];
-  const fc = S.fits ? ["all", f, ["==", ["get", "fits"], true]] : f;
-  ["osm-sym", "osm-lbl"].forEach(l => { map.setFilter(l, f); map.setLayoutProperty(l, "visibility", vis(!S.fits)); });
+  const musts = [f];
+  if (S.must.dogs) musts.push(["==", ["get", "dogsOk"], true]);
+  if (S.must.easy) musts.push(["==", ["get", "easy"], true]);
+  const fc = musts.length > 1 ? ["all", ...musts] : f;
+  const strict = S.must.dogs || S.must.easy; // the extra OpenStreetMap spots don't have this info
+  ["osm-sym", "osm-lbl"].forEach(l => { map.setFilter(l, f); map.setLayoutProperty(l, "visibility", vis(!strict)); });
   ["cur-sym", "cur-lbl"].forEach(l => map.setFilter(l, fc));
   renderChips();
   updatePeek();
@@ -316,8 +320,9 @@ function applyLayers() {
 /* ---------- quick chips under the search bar ---------- */
 const CHIPS = [
   { id: "camp", label: "Can I camp?", icon: "land", on: () => S.landMode !== "off", toggle: () => { S.landMode = S.landMode === "off" ? "camp" : "off"; applyLand(); if (S.landMode !== "off") toast("Green = free camping usually OK"); } },
-  { id: "fits", label: "Fits us", icon: "paw", on: () => S.fits, toggle: () => { S.fits = !S.fits; if (S.fits) toast("Free, dog friendly, and Civic OK"); } },
   { id: "free", label: "Free spots", dot: true, on: () => S.on.free, toggle: () => S.on.free = !S.on.free },
+  { id: "dogs", label: "Dogs OK", icon: "paw", on: () => S.must.dogs, toggle: () => S.must.dogs = !S.must.dogs },
+  { id: "easy", label: "Easy roads", icon: "car", on: () => S.must.easy, toggle: () => S.must.easy = !S.must.easy },
   { id: "camps", label: "Campgrounds", icon: "tent", on: () => S.on.camps, toggle: () => S.on.camps = !S.on.camps },
   { id: "hikes", label: "Hikes", icon: "trail", on: () => S.on.hikes, toggle: () => S.on.hikes = !S.on.hikes },
   { id: "sights", label: "Cool spots", icon: "view", on: () => S.on.sights, toggle: () => S.on.sights = !S.on.sights }
@@ -343,10 +348,12 @@ async function loadData() {
   S.places = S.areas.flatMap(a => a.places.map(p => {
     const q = { ...p, area: a.id, areaName: a.name, src: "claude", group: (KIND[p.kind] || KIND.landmark).group };
     q.months = monthsOf(q); q.open = isOpen(q.months);
-    q.fits = (q.kind === "free_camp" || /^free/i.test(q.fee || "")) && q.dogs !== "no" && q.civic_ok !== false;
+    q.free = q.kind === "free_camp" || /^free/i.test(q.fee || "");
+    q.dogsOk = q.dogs === "yes" || q.dogs === "leash";
+    q.easy = q.civic_ok !== false && !/rough|4wd/.test(q.road || "");
     return q;
   }));
-  setData("curated", { type: "FeatureCollection", features: S.places.map(p => toPoint({ id: p.id, name: p.name, kind: KIND[p.kind] ? p.kind : "landmark", group: p.group, approx: !!p.approx, open: p.open, fits: p.fits }, p.lon, p.lat)) });
+  setData("curated", { type: "FeatureCollection", features: S.places.map(p => toPoint({ id: p.id, name: p.name, kind: KIND[p.kind] ? p.kind : "landmark", group: p.group, approx: !!p.approx, open: p.open, dogsOk: p.dogsOk, easy: p.easy }, p.lon, p.lat)) });
   const shaped = S.areas.filter(a => !a.roundup);
   map.getSource("areas").setData({ type: "FeatureCollection", features: shaped.map(a => ({ type: "Feature", properties: { id: a.id, name: a.name }, geometry: areaShape(a) })) });
   map.getSource("areasL").setData({ type: "FeatureCollection", features: shaped.map(a => toPoint({ id: a.id, name: a.name }, ...areaLabelAt(a))) });
@@ -451,8 +458,8 @@ function areaNear(pt) { return S.areas.filter(a => !a.roundup).map(a => ({ a, d:
 function visiblePlaces() {
   const b = map.getBounds();
   const inB = p => b.contains([p.lon, p.lat]);
-  const osm = S.fits || map.getZoom() < 11 ? [] : S.osm;
-  const cur = S.fits ? S.places.filter(p => p.fits) : S.places;
+  const osm = S.must.dogs || S.must.easy || map.getZoom() < 11 ? [] : S.osm;
+  const cur = S.places.filter(p => (!S.must.dogs || p.dogsOk) && (!S.must.easy || p.easy));
   return [...cur, ...osm, ...S.pins.map(p => ({ ...p, kind: "pin", group: "pins" }))].filter(p => S.on[p.group] && inB(p));
 }
 function updatePeek() {
@@ -463,8 +470,8 @@ function updatePeek() {
 }
 $("#peek").onclick = () => openList();
 /* ---------- list view: names first, easy filters ---------- */
-const L = Object.assign({ scope: "researched", kind: "all", fits: false, open: false, area: "all", sort: "near" }, LS.get("list", {}));
-const KIND_TABS = [["all", "All"], ["free", "Free"], ["camps", "Campgrounds"], ["hikes", "Hikes"], ["sights", "Cool spots"], ["pins", "Pins"]];
+const L = Object.assign({ scope: "researched", kind: "all", free: false, dogs: false, easy: false, open: false, area: "all", sort: "near" }, LS.get("list", {}));
+const KIND_TABS = [["all", "All"], ["free", "Free camping"], ["camps", "Campgrounds"], ["hikes", "Hikes"], ["sights", "Cool spots"], ["pins", "Pins"]];
 function listItems() {
   const ref = S.me || (() => { const c = map.getCenter(); return { lon: c.lng, lat: c.lat }; })();
   let items = L.scope === "screen"
@@ -472,7 +479,9 @@ function listItems() {
     : [...S.places, ...S.pins.map(p => ({ ...p, kind: "pin", group: "pins" }))];
   if (L.kind !== "all") items = items.filter(p => p.group === L.kind);
   if (L.area !== "all") items = items.filter(p => p.area === L.area);
-  if (L.fits) items = items.filter(p => p.fits || p.kind === "pin");
+  if (L.free) items = items.filter(p => p.free || p.kind === "pin");
+  if (L.dogs) items = items.filter(p => p.dogsOk || p.kind === "pin");
+  if (L.easy) items = items.filter(p => p.easy || p.kind === "pin");
   if (L.open) items = items.filter(p => p.open !== false);
   const withD = items.map(p => ({ p, d: km(ref, p) }));
   withD.sort(L.sort === "name" ? (a, b) => (a.p.name || "").localeCompare(b.p.name || "") : (a, b) => a.d - b.d);
@@ -486,7 +495,7 @@ function openList() {
       <button class="btn sq" style="width:44px;height:44px" data-lf="sort" data-lv="${L.sort === "near" ? "name" : "near"}" aria-label="Sort">${L.sort === "near" ? ic("nav", "ic sm") : '<b style="font-size:13px">A-Z</b>'}</button></div>
     <div class="seg" style="margin:6px 0 10px">${[["researched", "Researched"], ["screen", "On the map now"]].map(([v, l]) => `<button class="${L.scope === v ? "on" : ""}" data-lf="scope" data-lv="${v}">${l}</button>`).join("")}</div>
     <div class="chips-inline">${KIND_TABS.map(([v, l]) => pill("kind", v, l, L.kind === v)).join("")}</div>
-    <div class="chips-inline">${pill("fits", !L.fits, ic("paw", "ic sm") + "Fits us", L.fits)}${pill("open", !L.open, "Open now", L.open)}${L.scope === "researched" ? S.areas.map(a => pill("area", L.area === a.id ? "all" : a.id, esc(a.name.split(/ [+(]/)[0]), L.area === a.id)).join("") : ""}</div>
+    <div class="chips-inline">${pill("free", !L.free, "No fee", L.free)}${pill("dogs", !L.dogs, ic("paw", "ic sm") + "Dogs OK", L.dogs)}${pill("easy", !L.easy, ic("car", "ic sm") + "Easy roads", L.easy)}${pill("open", !L.open, "Open now", L.open)}${L.scope === "researched" ? S.areas.map(a => pill("area", L.area === a.id ? "all" : a.id, esc(a.name.split(/ [+(]/)[0]), L.area === a.id)).join("") : ""}</div>
     <p class="sub" style="margin:6px 0 4px">${items.length} spot${items.length === 1 ? "" : "s"}${L.sort === "near" ? (S.me ? " · closest to you first" : " · closest to the map center first") : " · A to Z"}</p>
     ${items.length ? items.slice(0, 80).map(({ p, d }) => placeRow(p, d)).join("") : `<p class="sub">Nothing matches. Try clearing a filter.</p>`}
   `, {
@@ -502,7 +511,7 @@ function openList() {
 function placeRow(p, d) {
   const k = KIND[p.kind] || KIND.landmark;
   const dotCls = p.kind === "free_camp" ? "dot clay" : p.kind === "pin" ? "dot gold" : "dot";
-  const sub = [k.label, p.kind !== "free_camp" && p.fee && /free/i.test(p.fee) ? "Free" : "", p.open === false ? "closed now" : "", p.fits ? "fits us" : "", d != null ? mi(d) : ""].filter(Boolean).join(" · ");
+  const sub = [k.label, p.kind !== "free_camp" && p.fee && /free/i.test(p.fee) ? "Free" : "", p.open === false ? "closed now" : "", d != null ? mi(d) : ""].filter(Boolean).join(" · ");
   return `<button class="row" data-act="place" data-v="${esc(p.id)}"><span class="${dotCls}">${p.kind === "free_camp" ? "" : ic(k.icon, "ic sm")}</span><span class="t"><b>${esc(p.name || k.label)}</b><small>${esc(sub)}</small></span></button>`;
 }
 
@@ -622,7 +631,6 @@ function subLine(p) {
   const bits = [];
   if (p.open === false) bits.push(`<span class="chip warn">${ic("lock", "ic sm")}Closed now${p.months ? " · opens " + MON_NAME[p.months[0]] : ""}</span>`);
   else if (p.open === true) bits.push(`<span class="chip good">Open now</span>`);
-  if (p.fits) bits.push(`<span class="chip good">${ic("paw", "ic sm")}Fits us</span>`);
   if (S.me) bits.push(`<span class="chip">${mi(km(S.me, p))} away</span>`);
   if (p.approx) bits.push(`<span class="chip">${ic("info", "ic sm")}Approx. pin</span>`);
   if (p.id) history.replaceState(null, "", "#p=" + encodeURIComponent(p.id));
@@ -697,9 +705,8 @@ function openArea(a, push = false) {
       ${sec("flame", "Fire", a.fire)}
       ${sec("paw", "Bears", a.bears)}
     </div>
-    ${places.some(p => p.fits) ? `<h3>Best for you two</h3>${places.filter(p => p.fits).map(p => placeRow(p)).join("")}` : ""}
-    <h3>All spots</h3>
-    ${places.filter(p => !p.fits).map(p => placeRow(p)).join("")}
+    ${(() => { const top = places.filter(p => p.free && p.dogsOk && p.easy && p.kind === "free_camp");
+      return (top.length ? `<h3>Free, dog friendly, easy roads</h3>${top.map(p => placeRow(p)).join("")}` : "") + `<h3>${top.length ? "Everything else" : "Spots"}</h3>${places.filter(p => !top.includes(p)).map(p => placeRow(p)).join("")}`; })()}
     <div class="actions">
       ${a.roundup ? "" : `<button class="btn ${saved ? "" : "primary"}" data-act="dl" data-v="${a.id}">${ic(saved ? "check" : "down", "ic sm")}${saved ? "Saved offline" : "Save offline"}</button>`}
       ${shareBtn(a.name, "a=" + a.id)}
@@ -736,7 +743,7 @@ function openMenu() {
 
     <div class="menu-rows">
       <button class="row" data-act="guides"><span class="dot">${ic("book", "ic sm")}</span><span class="t"><b>Guides</b><small>Bears, fire, dogs, hot springs, checklist</small></span></button>
-      <button class="row" data-act="nearby"><span class="dot">${ic("list", "ic sm")}</span><span class="t"><b>All spots as a list</b><small>Filter by kind, area, Fits us</small></span></button>
+      <button class="row" data-act="nearby"><span class="dot">${ic("list", "ic sm")}</span><span class="t"><b>All spots as a list</b><small>Filter by kind, area, dogs, roads</small></span></button>
     </div>
 
     <h3 style="display:flex;align-items:center">Offline<button class="btn sq" style="margin-left:auto;width:44px;height:44px" data-act="dlview" aria-label="Save what's on screen">${ic("plus")}</button></h3>

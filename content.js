@@ -66,7 +66,7 @@ window.CM_CONTENT = {
 <ul>
 <li>Keep food, trash, coolers, and anything that smells (toothpaste, sunscreen, dog food) <b>locked in the car</b> or a bear canister. Never in the tent.</li>
 <li>Cook and eat away from where you sleep, and clean up right after.</li>
-<li>Don't leave Ruby's food bowl out overnight.</li>
+<li>Don't leave the dog's food bowl out overnight.</li>
 </ul>
 <h4>If you see one</h4>
 <ul>
@@ -129,7 +129,7 @@ window.CM_CONTENT = {
 <li>Go early on a weekday. Popular pools like Fifth Water get packed on weekends.</li>
 <li>Some people soak nude even though it's illegal in Utah, mostly after dark.</li>
 <li>Glass bottles are a bad idea around pools. Pack out everything.</li>
-<li>Dogs: keep Ruby out of the pools and don't let her drink the water. The Forest Service also says to avoid the algae on pool sides and bottoms.</li>
+<li>Dogs: keep dogs out of the pools and don't let them drink the water. The Forest Service also says to avoid the algae on pool sides and bottoms.</li>
 <li>In winter the trail to a spring can be icy. Microspikes help a ton.</li>
 </ul>` },
 
@@ -143,7 +143,7 @@ window.CM_CONTENT = {
 </ul>
 <h4>Pack</h4>
 <ul>
-<li>Water (a gallon per person per day, plus Ruby's), filter if there's a creek</li>
+<li>Water (a gallon per person per day, plus the dog's), filter if there's a creek</li>
 <li>Bear spray, headlamps, first aid kit</li>
 <li>Trash bags, trowel, toilet paper bag</li>
 <li>Bucket or jug to drown the fire</li>
