@@ -445,7 +445,7 @@ function isOpen(r, mon = new Date().getMonth() + 1) {
   const [a, b] = r;
   return a <= b ? mon >= a && mon <= b : mon >= a || mon <= b;
 }
-function areaNear(pt) { return S.areas.map(a => ({ a, d: km(pt, { lon: a.center[0], lat: a.center[1] }) })).filter(x => x.d < 22).sort((x, y) => x.d - y.d)[0]?.a; }
+function areaNear(pt) { return S.areas.filter(a => !a.roundup).map(a => ({ a, d: km(pt, { lon: a.center[0], lat: a.center[1] }) })).filter(x => x.d < 22).sort((x, y) => x.d - y.d)[0]?.a; }
 
 /* ---------- peek ("around here") ---------- */
 function visiblePlaces() {
