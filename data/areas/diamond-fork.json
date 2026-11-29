@@ -1,7 +1,10 @@
 {
  "id": "diamond-fork",
  "name": "Diamond Fork Canyon",
- "center": [-111.39, 40.09],
+ "center": [
+  -111.39,
+  40.09
+ ],
  "drive": "about 1 hr from Lehi",
  "summary": "A paved forest road runs up a green river canyon off US-6 with a campground, red sandstone ledges, an arch, and the trailhead for the famous Fifth Water Hot Springs. Free camping exists but it is a bit scattered and rules about designated spots are fuzzy, so call the ranger district before you commit. Good for a Civic since the main road is paved.",
  "season": "Best roughly May to October. Diamond Campground is open about mid-April to mid-October. The road to Three Forks / Fifth Water trailhead is gated for snow from roughly mid-November to late April or May (the Three Forks site officially closes Nov 30), which adds about 3 to 7 miles of road walking each way. The first big snowfall can close it earlier.",
@@ -11,18 +14,47 @@
  "fire": "Fires are only OK where allowed and never during posted restrictions (check current stage before each trip). Use existing fire rings, keep fires small, never leave them unattended, and drown and stir until cold. Forest-wide alcohol order: no open containers in vehicles, no possession by ages 18 to 20.",
  "bears": "Black bears live in the Utah mountains and have been reported around Diamond Campground. Keep all food, drinks, trash and scented items locked in your car or a bear-safe container, never in the tent. The campground trash is a bear-proof container a walk away. Carry bear spray, stay calm and do not run if you meet one. No standing forest-wide food storage order was confirmed for this district.",
  "links": [
-  {"title": "Diamond Campground (Forest Service)", "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/diamond-campground"},
-  {"title": "Diamond Campground reservations (recreation.gov)", "url": "https://www.recreation.gov/camping/campgrounds/233869"},
-  {"title": "Three Forks Trailhead (Forest Service)", "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/three-forks-trailhead-0"},
-  {"title": "Camping stay limits order, Spanish Fork District", "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts/camping-stay-limits"},
-  {"title": "Fifth Water Hot Springs water quality (Utah DEQ)", "url": "https://deq.utah.gov/health-advisory-panel/fifth-water-hot-springs-recreational-monitoring"},
-  {"title": "Utah black bear safety (DWR)", "url": "https://wildlife.utah.gov/bear/safety"},
-  {"title": "Uinta-Wasatch-Cache fire restrictions", "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/fire/prevention/fire-restrictions"},
-  {"title": "Forest nudity order", "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts/nudity-order"}
+  {
+   "title": "Diamond Campground (Forest Service)",
+   "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/diamond-campground"
+  },
+  {
+   "title": "Diamond Campground reservations (recreation.gov)",
+   "url": "https://www.recreation.gov/camping/campgrounds/233869"
+  },
+  {
+   "title": "Three Forks Trailhead (Forest Service)",
+   "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/three-forks-trailhead-0"
+  },
+  {
+   "title": "Camping stay limits order, Spanish Fork District",
+   "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts/camping-stay-limits"
+  },
+  {
+   "title": "Fifth Water Hot Springs water quality (Utah DEQ)",
+   "url": "https://deq.utah.gov/health-advisory-panel/fifth-water-hot-springs-recreational-monitoring"
+  },
+  {
+   "title": "Utah black bear safety (DWR)",
+   "url": "https://wildlife.utah.gov/bear/safety"
+  },
+  {
+   "title": "Uinta-Wasatch-Cache fire restrictions",
+   "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/fire/prevention/fire-restrictions"
+  },
+  {
+   "title": "Forest nudity order",
+   "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts/nudity-order"
+  }
  ],
  "places": [
-  {"id": "diamond-campground", "name": "Diamond Campground", "kind": "campground",
-   "lat": 40.072897, "lon": -111.430669, "approx": false,
+  {
+   "id": "diamond-campground",
+   "name": "Diamond Campground",
+   "kind": "campground",
+   "lat": 40.072897,
+   "lon": -111.430669,
+   "approx": false,
    "fee": "$24/night single site",
    "dogs": "leash",
    "road": "paved",
@@ -32,9 +64,20 @@
    "season": "Mid-April to mid-October",
    "reservable": true,
    "notes": "Riverside campground about 5.3 miles up Diamond Fork Rd with vault toilets and a camp host. Dogs on a 6 ft leash, max 2 per site. Reviewers mention cattle wandering in and a bear sighting, and water has been off at times.",
-   "sources": ["https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/diamond-campground", "https://www.recreation.gov/camping/campgrounds/233869?tab=info", "https://campendium.com/diamond", "https://thedyrt.com/camping/utah/diamond-fork/reviews"]},
-  {"id": "red-ledges", "name": "Red Ledges Picnic Area", "kind": "trailhead",
-   "lat": 40.0800, "lon": -111.4036, "approx": false,
+   "sources": [
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/diamond-campground",
+    "https://www.recreation.gov/camping/campgrounds/233869?tab=info",
+    "https://campendium.com/diamond",
+    "https://thedyrt.com/camping/utah/diamond-fork/reviews"
+   ]
+  },
+  {
+   "id": "red-ledges",
+   "name": "Red Ledges Picnic Area",
+   "kind": "trailhead",
+   "lat": 40.08,
+   "lon": -111.4036,
+   "approx": false,
    "fee": "Day use $10",
    "dogs": "yes",
    "road": "paved",
@@ -43,11 +86,24 @@
    "privacy": "n/a",
    "season": "Year-round, best Apr-Oct",
    "reservable": false,
-   "hike": {"miles": 1, "gain_ft": 180, "difficulty": "easy"},
+   "hike": {
+    "miles": 1,
+    "gain_ft": 180,
+    "difficulty": "easy"
+   },
    "notes": "Big lot with picnic tables and a pit toilet 6.8 miles up Diamond Fork Rd. Sandy social trails wind through red cliffs, short and steep. Popular with climbers and rappellers.",
-   "sources": ["https://www.roadtripryan.com/go/t/utah/wasatch/red-ledges", "https://www.theoutbound.com/utah/rock-climbing/rappel-the-red-ledges"]},
-  {"id": "diamond-fork-arch", "name": "Diamond Fork Arch", "kind": "landmark",
-   "lat": 40.0800, "lon": -111.4028, "approx": false,
+   "sources": [
+    "https://www.roadtripryan.com/go/t/utah/wasatch/red-ledges",
+    "https://www.theoutbound.com/utah/rock-climbing/rappel-the-red-ledges"
+   ]
+  },
+  {
+   "id": "diamond-fork-arch",
+   "name": "Diamond Fork Arch",
+   "kind": "landmark",
+   "lat": 40.08,
+   "lon": -111.4028,
+   "approx": false,
    "fee": "Day use $10 (Red Ledges lot)",
    "dogs": "yes",
    "road": "paved",
@@ -57,9 +113,17 @@
    "season": "Year-round, best Apr-Oct",
    "reservable": false,
    "notes": "Small sandstone arch a short walk from the Red Ledges parking area. Coordinates are the arch rappel point from a trip guide.",
-   "sources": ["https://www.roadtripryan.com/go/t/utah/wasatch/red-ledges"]},
-  {"id": "three-forks-trailhead", "name": "Three Forks Trailhead", "kind": "trailhead",
-   "lat": 40.084911, "lon": -111.354622, "approx": false,
+   "sources": [
+    "https://www.roadtripryan.com/go/t/utah/wasatch/red-ledges"
+   ]
+  },
+  {
+   "id": "three-forks-trailhead",
+   "name": "Three Forks Trailhead",
+   "kind": "trailhead",
+   "lat": 40.084911,
+   "lon": -111.354622,
+   "approx": false,
    "fee": "Day use $10 (3 days), $20 (7 days), $60 season",
    "dogs": "leash",
    "road": "paved",
@@ -69,9 +133,18 @@
    "season": "Open about late April to Nov; gated in winter",
    "reservable": false,
    "notes": "Start of the Fifth Water trail, about 11 miles up Diamond Fork Rd. The lot is very small, ticketing and towing are enforced, and overnight sleeping here is not allowed. In winter you park at lots before the gate and walk about 3 extra miles round trip or more.",
-   "sources": ["https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/three-forks-trailhead-0", "https://adventuresofaplusk.com/utahs-diamond-fork-fifth-water-hot-springs/"]},
-  {"id": "fifth-water-hot-springs", "name": "Fifth Water Hot Springs", "kind": "hot_spring",
-   "lat": 40.0849, "lon": -111.3546, "approx": true,
+   "sources": [
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/three-forks-trailhead-0",
+    "https://adventuresofaplusk.com/utahs-diamond-fork-fifth-water-hot-springs/"
+   ]
+  },
+  {
+   "id": "fifth-water-hot-springs",
+   "name": "Fifth Water Hot Springs",
+   "kind": "hot_spring",
+   "lat": 40.08278,
+   "lon": -111.31822,
+   "approx": false,
    "fee": "Day use $10 parking",
    "dogs": "leash",
    "road": "paved",
@@ -80,11 +153,28 @@
    "privacy": "low",
    "season": "Year-round hike; road gated about Nov-Apr",
    "reservable": false,
-   "hike": {"miles": 4.6, "gain_ft": 640, "difficulty": "moderate"},
-   "notes": "Pin is the Three Forks trailhead because I found no published coordinates for the pools; they are about 2.3 miles up the trail along turquoise pools and waterfalls. Leashed dogs are allowed on the trail but guides say not in the pools, and the water has algae and bacteria advisories. Nudity is illegal under a forest order though common, so bring a swimsuit; very busy on warm weekends, best early or on weekdays.",
-   "sources": ["https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/three-forks-trailhead-0", "https://bearfoottheory.com/diamond-fork-hot-springs/", "https://www.visitutah.com/places-to-go/cities-and-towns/provo-utah-valley/fifth-water-hot-springs", "https://deq.utah.gov/health-advisory-panel/fifth-water-hot-springs-recreational-monitoring", "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts/nudity-order"]},
-  {"id": "diamond-fork-dispersed-west", "name": "Diamond Fork gravel dispersed pullouts", "kind": "free_camp",
-   "lat": 40.0849, "lon": -111.4335, "approx": true,
+   "hike": {
+    "miles": 4.6,
+    "gain_ft": 640,
+    "difficulty": "moderate"
+   },
+   "notes": "The pools sit about 2.3 miles up the trail from Three Forks, along turquoise pools and waterfalls. Leashed dogs are fine on the trail but keep them out of the pools, and the water has algae and bacteria advisories. Nudity is illegal under a forest order though common, so bring a swimsuit; very busy on warm weekends, best early or on weekdays.",
+   "sources": [
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/three-forks-trailhead-0",
+    "https://bearfoottheory.com/diamond-fork-hot-springs/",
+    "https://www.visitutah.com/places-to-go/cities-and-towns/provo-utah-valley/fifth-water-hot-springs",
+    "https://deq.utah.gov/health-advisory-panel/fifth-water-hot-springs-recreational-monitoring",
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts/nudity-order",
+    "https://www.waymarking.com/waymarks/WM9EZX_Fifth_Water_Hot_Pots"
+   ]
+  },
+  {
+   "id": "diamond-fork-dispersed-west",
+   "name": "Diamond Fork gravel dispersed pullouts",
+   "kind": "free_camp",
+   "lat": 40.0849,
+   "lon": -111.4335,
+   "approx": true,
    "fee": "Free",
    "dogs": "yes",
    "road": "graded",
@@ -94,9 +184,17 @@
    "season": "May-Oct",
    "reservable": false,
    "notes": "Listing describes open sage with large pullouts off a gravel road with light washboard, minimal shade, and heavy use on summer weekends. Only one unreviewed listing backs this, so verify it is legal camping and drivable before you go.",
-   "sources": ["https://thedyrt.com/camping/utah/uinta-nf-dispersed-diamond-fork-area"]},
-  {"id": "diamond-fork-road-dispersed", "name": "Upper Diamond Fork Rd river dispersed sites", "kind": "free_camp",
-   "lat": 40.1232, "lon": -111.3368, "approx": true,
+   "sources": [
+    "https://thedyrt.com/camping/utah/uinta-nf-dispersed-diamond-fork-area"
+   ]
+  },
+  {
+   "id": "diamond-fork-road-dispersed",
+   "name": "Upper Diamond Fork Rd river dispersed sites",
+   "kind": "free_camp",
+   "lat": 40.1232,
+   "lon": -111.3368,
+   "approx": true,
    "fee": "Free",
    "dogs": "yes",
    "road": "paved",
@@ -106,9 +204,18 @@
    "season": "May-Oct; road may be gated in winter",
    "reservable": false,
    "notes": "Sites pull off the paved road past about mile 12, some right on the river with fire rings. Whether these are designated pullouts is unclear, so check with the ranger district. No drinking water and almost no cell service.",
-   "sources": ["https://thedyrt.com/camping/utah/diamond-fork-road-dispersed-uinta-nf", "https://adventuresofaplusk.com/utahs-diamond-fork-fifth-water-hot-springs/"]},
-  {"id": "sawmill-hollow", "name": "Sawmill Hollow", "kind": "free_camp",
-   "lat": 40.141, "lon": -111.341, "approx": true,
+   "sources": [
+    "https://thedyrt.com/camping/utah/diamond-fork-road-dispersed-uinta-nf",
+    "https://adventuresofaplusk.com/utahs-diamond-fork-fifth-water-hot-springs/"
+   ]
+  },
+  {
+   "id": "sawmill-hollow",
+   "name": "Sawmill Hollow",
+   "kind": "free_camp",
+   "lat": 40.141,
+   "lon": -111.341,
+   "approx": true,
    "fee": "Free",
    "dogs": "yes",
    "road": "paved",
@@ -118,9 +225,19 @@
    "season": "May-Oct; road may be gated in winter",
    "reservable": false,
    "notes": "Small free camp of about 5 sites at roughly 6,200 ft, 14-day limit, beyond the Fifth Water trailhead where the road narrows. Reviewer found sites well spread out and creekside, with short spurs and few ruts. Coordinates are rounded to 3 decimals, so treat as approximate.",
-   "sources": ["https://campendium.com/sawmill-hollow", "https://www.gaiagps.com/hike/poi/united-states/utah/uinta-wasatch-cache-national-forest/sawmill-hollow/", "https://adventuresofaplusk.com/utahs-diamond-fork-fifth-water-hot-springs/"]},
-  {"id": "sheep-creek-camp", "name": "Sheep Creek Dispersed Camping", "kind": "free_camp",
-   "lat": 39.9835, "lon": -111.3324, "approx": false,
+   "sources": [
+    "https://campendium.com/sawmill-hollow",
+    "https://www.gaiagps.com/hike/poi/united-states/utah/uinta-wasatch-cache-national-forest/sawmill-hollow/",
+    "https://adventuresofaplusk.com/utahs-diamond-fork-fifth-water-hot-springs/"
+   ]
+  },
+  {
+   "id": "sheep-creek-camp",
+   "name": "Sheep Creek Dispersed Camping",
+   "kind": "free_camp",
+   "lat": 39.9835,
+   "lon": -111.3324,
+   "approx": false,
    "fee": "Free",
    "dogs": "yes",
    "road": "paved",
@@ -130,6 +247,10 @@
    "season": "Spring to fall",
    "reservable": false,
    "notes": "Half mile of paved Sheep Creek Rd off US-6 near mile marker 195, open sloping area at 5,905 ft. Campers are close together and noise from the highway, trains, ATVs and cows is common. Was open in April when one guide visited, 14-day max.",
-   "sources": ["https://campendium.com/sheep-creek-utah", "https://adventuresofaplusk.com/utahs-diamond-fork-fifth-water-hot-springs/"]}
+   "sources": [
+    "https://campendium.com/sheep-creek-utah",
+    "https://adventuresofaplusk.com/utahs-diamond-fork-fifth-water-hot-springs/"
+   ]
+  }
  ]
 }

@@ -1,8 +1,8 @@
 /* Camp Map service worker: app works offline, map tiles you've seen or saved stay available. */
-const APP = "cm-app-v1";
+const APP = "cm-app-v2";
 const TILES = "cm-tiles";
 const DATA = "cm-data";
-const SHELL = ["./", "index.html", "styles.css?v=1", "app.js?v=1", "content.js?v=1", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css",
+const SHELL = ["./", "index.html", "styles.css?v=2", "app.js?v=2", "content.js?v=2", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css",
   "manifest.webmanifest", "icons/favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "data/areas/index.json"];
 
 self.addEventListener("install", e => {
@@ -55,5 +55,6 @@ self.addEventListener("fetch", e => {
   }
   if (url.hostname === "basemap.nationalmap.gov") return e.respondWith(cacheFirst(req, TILES));
   if (url.hostname.endsWith("fonts.googleapis.com") || url.hostname.endsWith("fonts.gstatic.com")) return e.respondWith(cacheFirst(req, TILES));
+  if (url.hostname === "api.open-meteo.com") return e.respondWith(networkFirst(req, DATA));
   if (url.hostname === "feirzen.github.io") return e.respondWith(networkFirst(req, APP));
 });

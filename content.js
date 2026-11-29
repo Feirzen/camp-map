@@ -123,6 +123,34 @@ window.CM_CONTENT = {
 </ul>
 <p>Utah clay turns to grease after rain, even on graded roads. If it rained in the last day or two, stay on pavement or gravel. If a road starts getting worse, turn around early while you still have room.</p>` },
 
+    { id: "hotsprings", title: "Hot springs", icon: "hot", body: `
+<ul>
+<li>Keep your head above water. Rare brain-eating amoebas can live in warm natural water, and they get in through the nose.</li>
+<li>Go early on a weekday. Popular pools like Fifth Water get packed on weekends.</li>
+<li>Some people soak nude even though it's illegal in Utah, mostly after dark.</li>
+<li>Glass bottles are a bad idea around pools. Pack out everything.</li>
+<li>Dogs: keep Ruby out of the pools and don't let her drink the water. The Forest Service also says to avoid the algae on pool sides and bottoms.</li>
+<li>In winter the trail to a spring can be icy. Microspikes help a ton.</li>
+</ul>` },
+
+    { id: "checklist", title: "Trip checklist", icon: "check", body: `
+<h4>The night before</h4>
+<ul>
+<li>Ask me to check fire restrictions, closures, snow, and recent bear sightings for the spot.</li>
+<li>Save the area for offline in Layers.</li>
+<li>Check the weather on the spot's card, especially the low at night.</li>
+<li>Fill the gas tank. Mountain towns are far apart.</li>
+</ul>
+<h4>Pack</h4>
+<ul>
+<li>Water (a gallon per person per day, plus Ruby's), filter if there's a creek</li>
+<li>Bear spray, headlamps, first aid kit</li>
+<li>Trash bags, trowel, toilet paper bag</li>
+<li>Bucket or jug to drown the fire</li>
+<li>Dog: leash, food, bowl, jacket if it's cold, booties for hot rock</li>
+<li>Warm layers. Utah mountains drop 30+ degrees at night.</li>
+</ul>` },
+
     { id: "colors", title: "What the colors mean", icon: "land", body: `
 <ul class="legend">
 <li><span style="background:#F0C98A;border-color:#B8782A"></span><b>BLM</b> free camping, 14 days</li>
