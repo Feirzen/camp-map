@@ -24,12 +24,15 @@ const I = {
   flame: "M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1 1.5 2 1.5 3 1-2 1.5-5 1.5-8z",
   cal: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",
   car: "M5 16h14l-1.5-6h-11zM7 16v2.5M17 16v2.5M8 13h.01M16 13h.01",
-  paw: "M8 7.5a1.5 1.5 0 1 1 0 3a1.5 1.5 0 1 1 0-3zM16 7.5a1.5 1.5 0 1 1 0 3a1.5 1.5 0 1 1 0-3zM5 11.7a1.3 1.3 0 1 1 0 2.6a1.3 1.3 0 1 1 0-2.6zM19 11.7a1.3 1.3 0 1 1 0 2.6a1.3 1.3 0 1 1 0-2.6zM12 13c-3 0-4.5 3-4.5 4.5S9 20 12 20s4.5-1 4.5-2.5S15 13 12 13z",
+  paw: "M12 12.3c-2.7 0-5.2 3.3-5.2 5.4 0 1.6 1.2 2.5 2.7 2.5 1 0 1.6-.5 2.5-.5s1.5.5 2.5.5c1.5 0 2.7-.9 2.7-2.5 0-2.1-2.5-5.4-5.2-5.4zM3.6 11.2a1.6 2 0 1 0 3.2 0a1.6 2 0 1 0-3.2 0zM7.4 6.9a1.7 2.2 0 1 0 3.4 0a1.7 2.2 0 1 0-3.4 0zM13.2 6.9a1.7 2.2 0 1 0 3.4 0a1.7 2.2 0 1 0-3.4 0zM17.2 11.2a1.6 2 0 1 0 3.2 0a1.6 2 0 1 0-3.2 0z",
   drop: "M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z",
   trees: "M7 3l-4 8h3l-3 6h8l-3-6h3zM7 17v4M17 6l-3 6h2l-2 5h6l-2-5h2zM17 17v4",
   sun: "M12 8a4 4 0 1 1 0 8a4 4 0 1 1 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5",
   link: "M7 17L17 7M9 7h8v8",
-  nav: "M12 2l3 19-3-6-3 6 3-19z",
+  nav: "M3.5 11.2L20.5 3.5l-7.7 17-2-7.3z",
+  gear: "M10.3 2.5h3.4l.5 2.6a7.6 7.6 0 0 1 2 1.1l2.5-.9 1.7 3-2 1.7a7.7 7.7 0 0 1 0 2.3l2 1.7-1.7 3-2.5-.9a7.6 7.6 0 0 1-2 1.1l-.5 2.6h-3.4l-.5-2.6a7.6 7.6 0 0 1-2-1.1l-2.5.9-1.7-3 2-1.7a7.7 7.7 0 0 1 0-2.3l-2-1.7 1.7-3 2.5.9a7.6 7.6 0 0 1 2-1.1zM12 9a3 3 0 1 1 0 6a3 3 0 1 1 0-6z",
+  list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
+  flag: "M5 21V4M5 4h11l-2 4 2 4H5",
   ask: "M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8",
   close: "M6 6l12 12M18 6L6 18",
   back: "M15 5l-7 7 7 7",
@@ -104,14 +107,8 @@ function tick(up = true) {
   } catch {}
 }
 
-/* ---------- shared kit (gear tray: Flag, Sound, more) ---------- */
-window.KitConfig = {
-  gear: "#gearBtn",
-  tray: [{ id: "sound", label: "Sound", icon: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${I.sound}"/></svg>`,
-    slider: { min: 0, max: 1, step: 0.05, get: () => S.vol, set: v => { S.vol = +v; save(); } } }],
-  more: () => openSettings()
-};
-$("#gearBtn").addEventListener("click", () => { if (!window.Kit) openSettings(); });
+/* ---------- shared kit: flags only (this app has its own settings) ---------- */
+window.KitConfig = { gear: null };
 
 /* ---------- toast + sheet ---------- */
 let toastT;
@@ -153,13 +150,15 @@ body.addEventListener("click", e => {
   else if (a === "ask") askClaude(b.dataset.q);
   else if (a === "dl") downloadArea(v);
   else if (a === "dlview") downloadView();
-  else if (a === "unsave") { delete S.saved[v]; save(); openLayers(); }
+  else if (a === "unsave") { delete S.saved[v]; save(); openMenu(); }
   else if (a === "export") exportPins();
   else if (a === "import") $("#importFile")?.click();
   else if (a === "clearTiles") clearTiles();
-  else if (a === "nearby") openNearby();
+  else if (a === "nearby") openList();
+  else if (a === "guides") openGuides(true);
+  else if (a === "flag") { closeSheet(); setTimeout(() => window.Kit?.flag?.menu ? window.Kit.flag.menu() : toast("Flags aren't loaded"), 350); }
   else if (a === "share") share(v, b.dataset.name);
-  else if (a === "land") { S.landMode = v; save(); applyLand(); renderChips(); body.querySelectorAll("[data-act=land]").forEach(x => x.classList.toggle("on", x.dataset.v === v)); tick(); }
+  else if (a === "land") { S.landMode = v; save(); applyLand(); renderChips(); const y = body.scrollTop; openMenu(); body.scrollTop = y; tick(); }
 });
 
 /* ---------- map ---------- */
@@ -252,8 +251,11 @@ map.on("load", async () => {
   map.addLayer({ id: "pin-lbl", type: "symbol", source: "pinsL", minzoom: 10, layout: label, paint: lpaint });
   map.addLayer({ id: "osm-sym", type: "symbol", source: "osm", minzoom: 11, layout: { "icon-image": ["concat", "k-", ["get", "kind"]], "icon-size": ["interpolate", ["linear"], ["zoom"], 9, 0.62, 14, 0.85], "icon-allow-overlap": ["step", ["zoom"], false, 13, true] } });
   map.addLayer({ id: "cur-sym", type: "symbol", source: "curated", layout: { "icon-image": ["concat", "k-", ["get", "kind"], ["case", ["get", "approx"], "-a", ""]], "icon-size": ["interpolate", ["linear"], ["zoom"], 7, 0.7, 13, 1.05], "icon-allow-overlap": ["step", ["zoom"], false, 11, true] }, paint: { "icon-opacity": ["case", ["==", ["get", "open"], false], 0.45, 1] } });
-  map.addLayer({ id: "area-ring", type: "circle", source: "areas", maxzoom: 10.5, paint: { "circle-radius": ["interpolate", ["linear"], ["zoom"], 6, 18, 10, 46], "circle-color": "#D97757", "circle-opacity": 0.1, "circle-stroke-color": "#D97757", "circle-stroke-width": 1.5, "circle-stroke-opacity": 0.6 } });
-  map.addLayer({ id: "area-lbl", type: "symbol", source: "areasL", maxzoom: 10.5, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-max-width": 8, "text-allow-overlap": false }, paint: { "text-color": "#7E3519", "text-halo-color": "#FFFCF5", "text-halo-width": 2 } });
+  // researched areas: a thin hand-drawn outline around their spots, fading out as you zoom in
+  const fade = ["interpolate", ["linear"], ["zoom"], 9.5, 1, 11.5, 0];
+  map.addLayer({ id: "area-fill", type: "fill", source: "areas", maxzoom: 11.5, paint: { "fill-color": "#D97757", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 9.5, 0.05, 11.5, 0] } }, "osm-lbl");
+  map.addLayer({ id: "area-line", type: "line", source: "areas", maxzoom: 11.5, layout: { "line-join": "round" }, paint: { "line-color": "#C8643F", "line-width": 1.4, "line-dasharray": [3, 2], "line-opacity": fade } }, "osm-lbl");
+  map.addLayer({ id: "area-lbl", type: "symbol", source: "areasL", maxzoom: 11, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-max-width": 9, "text-letter-spacing": 0.03, "symbol-placement": "point" }, paint: { "text-color": "#8A4120", "text-halo-color": "#FFFCF5", "text-halo-width": 2, "text-opacity": fade } });
   map.addLayer({ id: "pin-sym", type: "symbol", source: "pins", layout: { "icon-image": "k-pin", "icon-size": 1.05, "icon-allow-overlap": true } });
   applyBase(); applyLand(); applyLayers(); refreshPins();
   await loadData();
@@ -345,7 +347,9 @@ async function loadData() {
     return q;
   }));
   setData("curated", { type: "FeatureCollection", features: S.places.map(p => toPoint({ id: p.id, name: p.name, kind: KIND[p.kind] ? p.kind : "landmark", group: p.group, approx: !!p.approx, open: p.open, fits: p.fits }, p.lon, p.lat)) });
-  setData("areas", { type: "FeatureCollection", features: S.areas.map(a => toPoint({ id: a.id, name: a.name }, a.center[0], a.center[1])) });
+  const shaped = S.areas.filter(a => !a.roundup);
+  map.getSource("areas").setData({ type: "FeatureCollection", features: shaped.map(a => ({ type: "Feature", properties: { id: a.id, name: a.name }, geometry: areaShape(a) })) });
+  map.getSource("areasL").setData({ type: "FeatureCollection", features: shaped.map(a => toPoint({ id: a.id, name: a.name }, ...areaLabelAt(a))) });
   openFromHash();
   updatePeek();
   getJ("data/poi.geojson").then(g => {
@@ -394,6 +398,38 @@ function km(a, b) {
   return 2 * R * Math.asin(Math.sqrt(s));
 }
 const mi = k => { const m = k * 0.621371; return m < 0.2 ? "here" : m < 10 ? m.toFixed(1) + " mi" : Math.round(m) + " mi"; };
+// soft outline around an area's spots: hull of small circles around every spot, then smoothed
+function hull(pts) {
+  pts = pts.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo = [], up = [];
+  for (const p of pts) { while (lo.length > 1 && cross(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop(); lo.push(p); }
+  for (const p of pts.slice().reverse()) { while (up.length > 1 && cross(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop(); up.push(p); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+function smooth(ring, n = 3) {
+  for (let k = 0; k < n; k++) {
+    const out = [];
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i], b = ring[(i + 1) % ring.length];
+      out.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
+    }
+    ring = out;
+  }
+  return ring;
+}
+function areaShape(a) {
+  const pts = S.places.filter(p => p.area === a.id).map(p => [p.lon, p.lat]).concat([a.center]);
+  const r = 0.018, ring = [];
+  for (const [x, y] of pts) for (let i = 0; i < 10; i++) { const t = i / 10 * Math.PI * 2; ring.push([x + Math.cos(t) * r * 1.3, y + Math.sin(t) * r]); }
+  const h = smooth(hull(ring));
+  return { type: "Polygon", coordinates: [h.concat([h[0]])] };
+}
+function areaLabelAt(a) {
+  const ring = areaShape(a).coordinates[0];
+  const top = ring.reduce((m, p) => p[1] > m[1] ? p : m, ring[0]);
+  return [top[0], top[1] + 0.012];
+}
 const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
 const MON_NAME = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function monthsOf(p) {
@@ -425,12 +461,43 @@ function updatePeek() {
   const order = ["free", "camps", "hikes", "sights", "pins"].filter(g => counts[g]);
   $("#peekCounts").innerHTML = order.length ? order.slice(0, 4).map(g => `<span title="${g}">${groupIcon[g]}${counts[g]}</span>`).join("") : `<span style="font-weight:500;color:var(--dim)">Zoom out to see spots</span>`;
 }
-$("#peek").onclick = openNearby;
-function openNearby() {
-  const c = map.getCenter(), ctr = { lon: c.lng, lat: c.lat };
-  const list = visiblePlaces().map(p => ({ p, d: km(ctr, p) })).sort((a, b) => (b.p.src === "claude") - (a.p.src === "claude") || a.d - b.d).slice(0, 40);
-  openSheet(`<div class="kicker">On screen now</div><h2>Around here</h2>
-    ${list.length ? list.map(({ p, d }) => placeRow(p, d)).join("") : `<p class="sub">Nothing on screen yet. Zoom out or turn on more layers.</p>`}`);
+$("#peek").onclick = () => openList();
+/* ---------- list view: names first, easy filters ---------- */
+const L = Object.assign({ scope: "researched", kind: "all", fits: false, open: false, area: "all", sort: "near" }, LS.get("list", {}));
+const KIND_TABS = [["all", "All"], ["free", "Free"], ["camps", "Campgrounds"], ["hikes", "Hikes"], ["sights", "Cool spots"], ["pins", "Pins"]];
+function listItems() {
+  const ref = S.me || (() => { const c = map.getCenter(); return { lon: c.lng, lat: c.lat }; })();
+  let items = L.scope === "screen"
+    ? [...S.places, ...(map.getZoom() >= 11 ? S.osm : []), ...S.pins.map(p => ({ ...p, kind: "pin", group: "pins" }))].filter(p => map.getBounds().contains([p.lon, p.lat]))
+    : [...S.places, ...S.pins.map(p => ({ ...p, kind: "pin", group: "pins" }))];
+  if (L.kind !== "all") items = items.filter(p => p.group === L.kind);
+  if (L.area !== "all") items = items.filter(p => p.area === L.area);
+  if (L.fits) items = items.filter(p => p.fits || p.kind === "pin");
+  if (L.open) items = items.filter(p => p.open !== false);
+  const withD = items.map(p => ({ p, d: km(ref, p) }));
+  withD.sort(L.sort === "name" ? (a, b) => (a.p.name || "").localeCompare(b.p.name || "") : (a, b) => a.d - b.d);
+  return withD;
+}
+function openList() {
+  const items = listItems();
+  const pill = (key, val, label, on) => `<button class="qchip ${on ? "on" : ""}" data-lf="${key}" data-lv="${val}">${label}</button>`;
+  openSheet(`
+    <div style="display:flex;align-items:center;gap:10px"><h2 style="flex:1">Spots</h2>
+      <button class="btn sq" style="width:44px;height:44px" data-lf="sort" data-lv="${L.sort === "near" ? "name" : "near"}" aria-label="Sort">${L.sort === "near" ? ic("nav", "ic sm") : '<b style="font-size:13px">A-Z</b>'}</button></div>
+    <div class="seg" style="margin:6px 0 10px">${[["researched", "Researched"], ["screen", "On the map now"]].map(([v, l]) => `<button class="${L.scope === v ? "on" : ""}" data-lf="scope" data-lv="${v}">${l}</button>`).join("")}</div>
+    <div class="chips-inline">${KIND_TABS.map(([v, l]) => pill("kind", v, l, L.kind === v)).join("")}</div>
+    <div class="chips-inline">${pill("fits", !L.fits, ic("paw", "ic sm") + "Fits us", L.fits)}${pill("open", !L.open, "Open now", L.open)}${L.scope === "researched" ? S.areas.map(a => pill("area", L.area === a.id ? "all" : a.id, esc(a.name.split(/ [+(]/)[0]), L.area === a.id)).join("") : ""}</div>
+    <p class="sub" style="margin:6px 0 4px">${items.length} spot${items.length === 1 ? "" : "s"}${L.sort === "near" ? (S.me ? " · closest to you first" : " · closest to the map center first") : " · A to Z"}</p>
+    ${items.length ? items.slice(0, 80).map(({ p, d }) => placeRow(p, d)).join("") : `<p class="sub">Nothing matches. Try clearing a filter.</p>`}
+  `, {
+    after(b) {
+      b.querySelectorAll("[data-lf]").forEach(x => x.onclick = () => {
+        const k = x.dataset.lf, v = x.dataset.lv;
+        L[k] = v === "true" ? true : v === "false" ? false : v;
+        LS.set("list", L); tick(); const y = body.scrollTop; openList(); body.scrollTop = y;
+      });
+    }
+  });
 }
 function placeRow(p, d) {
   const k = KIND[p.kind] || KIND.landmark;
@@ -454,7 +521,7 @@ map.on("click", e => {
   const layers = ["pin-sym", "cur-sym", "osm-sym"].filter(l => map.getLayer(l));
   const hit = map.queryRenderedFeatures(box, { layers })[0];
   if (hit) { openPlace(findPlace(hit.properties.id)); return; }
-  const ar = map.getLayer("area-ring") && map.queryRenderedFeatures(box, { layers: ["area-ring", "area-lbl"] })[0];
+  const ar = map.getZoom() < 11 && map.queryRenderedFeatures(box, { layers: ["area-fill", "area-lbl"] })[0];
   if (ar) { openArea(S.areas.find(a => a.id === ar.properties.id)); return; }
   const tr = map.getLayer("trails") && map.queryRenderedFeatures([[p.x - 8, p.y - 8], [p.x + 8, p.y + 8]], { layers: ["trails"] })[0];
   if (tr) { openTrail(tr, e.lngLat); return; }
@@ -610,7 +677,9 @@ function openTrail(f, ll) {
 /* ---------- areas + guides ---------- */
 function openArea(a, push = false) {
   if (!a) return;
-  map.flyTo({ center: a.center, zoom: 11, speed: 1.3 });
+  const ps = S.places.filter(p => p.area === a.id);
+  if (a.roundup && ps.length) map.fitBounds([[Math.min(...ps.map(p => p.lon)), Math.min(...ps.map(p => p.lat))], [Math.max(...ps.map(p => p.lon)), Math.max(...ps.map(p => p.lat))]], { padding: { top: 140, bottom: 380, left: 40, right: 40 }, maxZoom: 11 });
+  else map.flyTo({ center: a.center, zoom: 11, speed: 1.3 });
   const sec = (icon, title, text) => text ? `<details><summary>${ic(icon)}${esc(title)}</summary><div>${esc(text)}</div></details>` : "";
   const order = { free_camp: 0, hot_spring: 1, cave: 1, landmark: 1, waterfall: 1, lake: 1, view: 1, hike: 2, trailhead: 2, campground: 3 };
   const places = S.places.filter(p => p.area === a.id).sort((x, y) => (order[x.kind] ?? 9) - (order[y.kind] ?? 9));
@@ -632,49 +701,82 @@ function openArea(a, push = false) {
     <h3>All spots</h3>
     ${places.filter(p => !p.fits).map(p => placeRow(p)).join("")}
     <div class="actions">
-      <button class="btn ${saved ? "" : "primary"}" data-act="dl" data-v="${a.id}">${ic(saved ? "check" : "down", "ic sm")}${saved ? "Saved offline" : "Save offline"}</button>
+      ${a.roundup ? "" : `<button class="btn ${saved ? "" : "primary"}" data-act="dl" data-v="${a.id}">${ic(saved ? "check" : "down", "ic sm")}${saved ? "Saved offline" : "Save offline"}</button>`}
       ${shareBtn(a.name, "a=" + a.id)}
       <button class="btn sq" data-act="ask" data-q="${esc(`I'm thinking about camping in ${a.name}, Utah soon. Check current fire restrictions, road and campground closures, recent bear sightings, snow, and recent trip reports. We have a dog and a Honda Civic and want free camping near water.`)}" aria-label="Ask Claude about this area">${ic("ask")}</button>
     </div>
     ${a.links?.length ? `<p class="src">Official: ${a.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>`).join(" · ")}</p>` : ""}
   `, { push });
 }
-function openGuides() {
-  openSheet(`<div class="kicker">Know before you go</div><h2>Guides</h2>
+function openGuides(push = false) {
+  openSheet(`${push ? `<button class="row" data-act="back" style="padding:4px 0;width:auto">${ic("back", "ic sm")}<small style="font-weight:600">Back</small></button>` : ""}<div class="kicker">Know before you go</div><h2>Guides</h2>
     ${C.guides.map(g => `<button class="row" data-act="guide" data-v="${g.id}"><span class="dot">${ic(g.icon, "ic sm")}</span><span class="t"><b>${esc(g.title)}</b></span></button>`).join("")}
     <h3>Researched areas</h3>
-    ${S.areas.map(a => `<button class="row" data-act="area" data-v="${a.id}"><span class="dot">${ic("book", "ic sm")}</span><span class="t"><b>${esc(a.name)}</b><small>${esc(a.drive || "")}</small></span></button>`).join("")}`);
+    ${S.areas.map(a => `<button class="row" data-act="area" data-v="${a.id}"><span class="dot">${ic("book", "ic sm")}</span><span class="t"><b>${esc(a.name)}</b><small>${esc(a.drive || "")}</small></span></button>`).join("")}`, { push });
 }
 function openGuide(id, push) {
   const g = C.guides.find(x => x.id === id); if (!g) return;
   openSheet(`<button class="row" data-act="back" style="padding:4px 0;width:auto">${ic("back", "ic sm")}<small style="font-weight:600">Guides</small></button><h2>${esc(g.title)}</h2>${g.body}`, { push });
 }
-$("#guidesBtn").onclick = openGuides;
 
-/* ---------- layers + offline ---------- */
-function openLayers() {
+
+/* ---------- the one menu: map style, layers, guides, offline, pins, sound ---------- */
+function openMenu() {
   const bases = [["map", "Map", "m"], ["sat", "Satellite", "s"], ["topo", "Topo", "t"]];
   const saved = Object.entries(S.saved);
-  openSheet(`<h2>Layers</h2>
+  const m = S.meta?.sources || {};
+  const when = x => x?.updated ? new Date(x.updated).toLocaleDateString() : "not yet";
+  openSheet(`<h2>Map</h2>
     <div class="bases">${bases.map(([id, l, c]) => `<button class="base ${S.base === id ? "on" : ""}" data-base="${id}"><i class="${c}"></i>${l}</button>`).join("")}</div>
     <h4 style="margin:0 0 8px">Land</h4>
     <div class="seg">${[["off", "Off"], ["camp", "Can I camp?"], ["owner", "Who owns it"]].map(([v, l]) => `<button class="${S.landMode === v ? "on" : ""}" data-act="land" data-v="${v}">${l}</button>`).join("")}</div>
     <p class="sub" style="margin:8px 0 16px">${S.landMode === "owner" ? "Each agency gets its own color. Guides › What the colors mean." : "Green shows land where free camping is usually OK (BLM, Forest, trust land)."}</p>
     <h4 style="margin:0 0 8px">Show on map</h4>
     <div class="toggles">${GROUPS.map(g => `<label class="tog">${g.id === "free" ? '<span class="mini" style="flex:none;width:18px;height:18px;margin:0 2px"></span>' : ic(g.icon)}<span>${g.label}</span><input type="checkbox" class="sw" data-g="${g.id}" ${S.on[g.id] ? "checked" : ""}></label>`).join("")}</div>
+
+    <div class="menu-rows">
+      <button class="row" data-act="guides"><span class="dot">${ic("book", "ic sm")}</span><span class="t"><b>Guides</b><small>Bears, fire, dogs, hot springs, checklist</small></span></button>
+      <button class="row" data-act="nearby"><span class="dot">${ic("list", "ic sm")}</span><span class="t"><b>All spots as a list</b><small>Filter by kind, area, Fits us</small></span></button>
+    </div>
+
     <h3 style="display:flex;align-items:center">Offline<button class="btn sq" style="margin-left:auto;width:44px;height:44px" data-act="dlview" aria-label="Save what's on screen">${ic("plus")}</button></h3>
     <p class="sub">Saved maps work with no signal. Tap + to save what's on screen.</p>
-    ${saved.length ? saved.map(([id, s]) => `<div class="offl">${ic("down", "ic")}<span>${esc(s.label)}<br><small>${s.tiles} map tiles</small></span><button class="btn sq" style="width:40px;height:40px;box-shadow:none" data-act="unsave" data-v="${esc(id)}" aria-label="Forget">${ic("close", "ic sm")}</button></div>`).join("") : ""}
-    ${S.areas.filter(a => !S.saved[a.id]).map(a => `<button class="row" data-act="dl" data-v="${a.id}"><span class="dot">${ic("down", "ic sm")}</span><span class="t"><b>${esc(a.name)}</b><small>Save for offline</small></span></button>`).join("")}
+    ${saved.length ? saved.map(([id, x]) => `<div class="offl">${ic("down", "ic")}<span>${esc(x.label)}<br><small>${x.tiles} map tiles</small></span><button class="btn sq" style="width:40px;height:40px;box-shadow:none" data-act="unsave" data-v="${esc(id)}" aria-label="Forget">${ic("close", "ic sm")}</button></div>`).join("") : ""}
+    ${S.areas.filter(a => !a.roundup && !S.saved[a.id]).map(a => `<button class="row" data-act="dl" data-v="${a.id}"><span class="dot">${ic("down", "ic sm")}</span><span class="t"><b>${esc(a.name)}</b><small>Save for offline</small></span></button>`).join("")}
     <div id="dlProg" hidden><div class="bar"><i></i></div><p class="sub" id="dlTxt"></p></div>
+
+    <h3>My pins</h3><p class="sub">${S.pins.length} saved on this phone. Export to send them to me or move them to another device.</p>
+    <div class="actions"><button class="btn" data-act="export">${ic("down", "ic sm")}Export</button><button class="btn" data-act="import">${ic("plus", "ic sm")}Import</button></div>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+    <h3>Sound</h3>
+    <label class="vol">${ic("sound")}<input type="range" id="vol" min="0" max="1" step="0.05" value="${S.vol}" aria-label="Sound volume"></label>
+
+    <div class="menu-rows" style="margin-top:14px">
+      <button class="row" data-act="flag"><span class="dot">${ic("flag", "ic sm")}</span><span class="t"><b>Plant a flag</b><small>Point out something to fix or add</small></span></button>
+    </div>
+    <details style="margin-top:8px"><summary>${ic("info")}About the map data</summary><div>
+      Public land: ${when(m.land)} · Trails: ${when(m.trails)} · Spots: ${when(m.poi)}. Refreshes on its own each month.<br><br>
+      Land: Utah Trust Lands Administration. Trails and spots: OpenStreetMap. Satellite and topo: USGS. Base map: OpenFreeMap. Weather: Open-Meteo. Researched areas: Claude, with sources on each spot.
+      <div class="actions"><button class="btn" data-act="clearTiles">${ic("trash", "ic sm")}Clear saved maps</button></div>
+    </div></details>
   `, {
     after(b) {
       b.querySelectorAll("[data-base]").forEach(x => x.onclick = () => { S.base = x.dataset.base; save(); applyBase(); b.querySelectorAll("[data-base]").forEach(y => y.classList.toggle("on", y === x)); tick(); });
       b.querySelectorAll("[data-g]").forEach(x => x.onchange = () => { S.on[x.dataset.g] = x.checked; save(); applyLayers(); });
+      const vol = b.querySelector("#vol"); vol.oninput = () => { S.vol = +vol.value; save(); }; vol.onchange = () => tick();
+      b.querySelector("#importFile").onchange = async e => {
+        try {
+          const arr = JSON.parse(await e.target.files[0].text());
+          const have = new Set(S.pins.map(p => p.id));
+          arr.filter(p => p && p.lon != null && !have.has(p.id)).forEach(p => S.pins.push(p));
+          save(); refreshPins(); toast("Pins imported");
+        } catch { toast("That file didn't work"); }
+      };
     }
   });
 }
-$("#layersBtn").onclick = openLayers;
+$("#menuBtn").onclick = openMenu;
 
 const tileKey = u => u.replace(/\/planet\/[^/]+\//, "/planet/_/");
 function tilesFor(bounds, zmin, zmax) {
@@ -714,10 +816,10 @@ async function saveTiles(id, label, bounds) {
   step();
   S.saved[id] = { label, tiles: ok, bounds, at: Date.now() }; save();
   tick(); toast(ok ? `${label} saved for offline` : "Couldn't save. Check your connection.");
-  if ($("#dlProg")) openLayers();
+  if ($("#dlProg")) openMenu();
 }
 function downloadArea(id) {
-  const a = S.areas.find(x => x.id === id); if (!a) return;
+  const a = S.areas.find(x => x.id === id); if (!a || a.roundup) return;
   const pts = S.places.filter(p => p.area === id);
   const lons = pts.map(p => p.lon).concat(a.center[0]), lats = pts.map(p => p.lat).concat(a.center[1]);
   const pad = 0.04;
@@ -729,7 +831,7 @@ function downloadView() {
   const id = "view-" + Date.now();
   saveTiles(id, `Area at ${b.getCenter().lat.toFixed(2)}, ${b.getCenter().lng.toFixed(2)}`, [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]);
 }
-async function clearTiles() { if ("caches" in window) await caches.delete("cm-tiles"); S.saved = {}; save(); toast("Offline maps cleared"); openSettings(); }
+async function clearTiles() { if ("caches" in window) await caches.delete("cm-tiles"); S.saved = {}; save(); toast("Offline maps cleared"); openMenu(); }
 
 /* ---------- pins ---------- */
 function refreshPins() {
@@ -776,32 +878,6 @@ function askClaude(q) {
   navigator.clipboard?.writeText(q).catch(() => {});
   window.open("https://claude.ai/new?q=" + encodeURIComponent(q), "_blank", "noopener");
   toast("Question copied too, just in case");
-}
-
-/* ---------- settings (⋯ in the gear tray) ---------- */
-function openSettings() {
-  const m = S.meta?.sources || {};
-  const when = s => s?.updated ? new Date(s.updated).toLocaleDateString() : "not yet";
-  openSheet(`<h2>Settings</h2>
-    <h3>My pins</h3><p class="sub">${S.pins.length} saved on this phone. Export them to send to me or move to another device.</p>
-    <div class="actions"><button class="btn" data-act="export">${ic("down", "ic sm")}Export</button><button class="btn" data-act="import">${ic("plus", "ic sm")}Import</button></div>
-    <input type="file" id="importFile" accept="application/json,.json" hidden>
-    <h3>Offline maps</h3><p class="sub">${Object.keys(S.saved).length} saved areas.</p>
-    <div class="actions"><button class="btn" data-act="clearTiles">${ic("trash", "ic sm")}Clear saved maps</button></div>
-    <h3>Map data</h3>
-    <p class="sub">Public land: ${when(m.land)} · Trails: ${when(m.trails)} · Spots: ${when(m.poi)}. Refreshes on its own each month.</p>
-    <p class="src">Land: Utah Trust Lands Administration. Trails: OpenStreetMap. Spots: OpenStreetMap. Satellite and topo: USGS. Base map: OpenFreeMap. Researched areas: Claude, with sources on each spot.</p>`, {
-    after(b) {
-      b.querySelector("#importFile").onchange = async e => {
-        try {
-          const arr = JSON.parse(await e.target.files[0].text());
-          const have = new Set(S.pins.map(p => p.id));
-          arr.filter(p => p && p.lon != null && !have.has(p.id)).forEach(p => S.pins.push(p));
-          save(); refreshPins(); toast("Pins imported");
-        } catch { toast("That file didn't work"); }
-      };
-    }
-  });
 }
 
 /* ---------- search ---------- */

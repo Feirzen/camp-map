@@ -1,8 +1,8 @@
 /* Camp Map service worker: app works offline, map tiles you've seen or saved stay available. */
-const APP = "cm-app-v2";
+const APP = "cm-app-v3";
 const TILES = "cm-tiles";
 const DATA = "cm-data";
-const SHELL = ["./", "index.html", "styles.css?v=2", "app.js?v=2", "content.js?v=2", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css",
+const SHELL = ["./", "index.html", "styles.css?v=3", "app.js?v=3", "content.js?v=3", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css",
   "manifest.webmanifest", "icons/favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "data/areas/index.json"];
 
 self.addEventListener("install", e => {
