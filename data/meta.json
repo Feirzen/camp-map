@@ -1,0 +1,27 @@
+{
+  "bbox": [
+    -112.6,
+    39.6,
+    -110.6,
+    41
+  ],
+  "sources": {
+    "land": {
+      "ok": true,
+      "updated": "2026-11-29T19:06:34.118Z",
+      "field": "admin",
+      "count": 1591
+    },
+    "trails": {
+      "ok": true,
+      "updated": "2026-11-29T19:06:51.728Z",
+      "count": 293,
+      "nameField": "PrimaryName"
+    },
+    "poi": {
+      "ok": true,
+      "updated": "2026-11-29T19:08:28.448Z",
+      "count": 1157
+    }
+  }
+}
