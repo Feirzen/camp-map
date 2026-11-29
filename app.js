@@ -238,7 +238,10 @@ map.on("load", async () => {
   applyBase(); applyLayers(); refreshPins();
   await loadData();
 });
-map.once("idle", () => document.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"));
+// keep the credits tucked into the little (i) unless he taps it
+let attribOpened = false;
+document.addEventListener("click", e => { if (e.target.closest(".maplibregl-ctrl-attrib-button")) attribOpened = true; }, true);
+map.on("idle", () => { if (!attribOpened) document.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show"); });
 map.on("moveend", () => { LS.set("view", { center: map.getCenter().toArray(), zoom: map.getZoom() }); updatePeek(); });
 map.on("error", e => { if (e?.error?.status !== 404) console.warn("map", e?.error?.message || e); });
 
