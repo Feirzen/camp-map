@@ -1,0 +1,150 @@
+{
+ "id": "hobble-creek",
+ "name": "Hobble Creek Canyon",
+ "center": [
+  -111.44,
+  40.18
+ ],
+ "drive": "about 45 min to 1 hr from Lehi",
+ "summary": "Springville's backyard canyon. Paved road splits into the Left and Right Forks a few miles past the golf course, with city parks (Jolley's Ranch, Kelly's Grove, Rotary Park) near the split and two Forest Service campgrounds up the Right Fork. Past Balsam the pavement turns to gravel and free dispersed camping starts along the creek. Closest free creekside camping to Lehi, but it's busy on weekends and light on big wow spots.",
+ "season": "Cherry Campground runs about Apr 20 to Oct 11 and Balsam about May 15 to Sep 13. The upper canyon is a winter recreation area where you park at the gate, so treat the upper Right Fork as late spring to fall.",
+ "civic": "Paved all the way up the Right Fork to just past Balsam Campground. Beyond that it's a narrow dirt road. Campers say a 2WD car can make it but call it rough in spots and 'less than fair at times,' so in a Civic stick to the first mile or two past the pavement and scout before pushing farther.",
+ "dogs": "Dogs are fine canyon-wide. Leash required at Balsam (Forest Service rule) and expected at Cherry. Wardsworth Trail is reported dog-friendly. Cattle graze the hills, so keep the pup close at dispersed spots.",
+ "camping_rules": "Dispersed camping is free in undeveloped areas of the forest, 14 days within any 30-day period (USFS stay-limits order). Balsam and Cherry are fee campgrounds booked on Recreation.gov. Pack out trash, no toilets or water at dispersed sites. No cell service once you're in the canyon, so download maps first.",
+ "fire": "Use existing fire rings only, keep fires small and attended, drown and stir before leaving. Summer fire restrictions are common, so check the Uinta-Wasatch-Cache fire restrictions page each trip.",
+ "bears": "Black bears live in this area and campers have reported seeing them along the Right Fork and on the Wardsworth Trail. Keep food and trash locked in the car or a bear-proof container, never in the tent, and keep camp clean.",
+ "links": [
+  {
+   "title": "Balsam Campground (USFS)",
+   "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/balsam-campground"
+  },
+  {
+   "title": "Cherry Campground (USFS)",
+   "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/cherry-campground"
+  },
+  {
+   "title": "Hobble Creek winter area (USFS)",
+   "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/hobble-creek"
+  },
+  {
+   "title": "Camping stay limits order (USFS)",
+   "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/alerts/camping-stay-limits"
+  },
+  {
+   "title": "Uinta-Wasatch-Cache fire restrictions",
+   "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/fire/prevention/fire-restrictions"
+  },
+  {
+   "title": "Hobble Creek Canyon overview (Utah Hiking Beauty)",
+   "url": "https://utahhikingbeauty.com/hobble-creek-canyon/"
+  }
+ ],
+ "places": [
+  {
+   "id": "right-fork-dispersed",
+   "name": "Right Fork Hobble Creek Dispersed Sites",
+   "kind": "free_camp",
+   "lat": 40.198533,
+   "lon": -111.402186,
+   "approx": true,
+   "fee": "Free",
+   "dogs": "yes",
+   "road": "graded",
+   "civic_ok": true,
+   "water": "creek",
+   "privacy": "medium",
+   "season": "May-Oct",
+   "months": [
+    5,
+    10
+   ],
+   "reservable": false,
+   "notes": "Free spots start where the pavement turns to gravel, about half a mile past Balsam Campground, and keep going a few miles up the creek. Campers say a 2WD car can make it but the road gets narrow and bumpy, so a Civic should stay near the start. Sites sit close to the road, fill up on weekends, and cows wander through. Pin is at Balsam since no source gives exact site coordinates.",
+   "sources": [
+    "https://thedyrt.com/camping/utah/dispersed-camping-on-hobble-creek-road-ut/reviews/66389",
+    "https://thedyrt.com/camping/utah/hobble-right-fork/reviews/76484",
+    "https://thedyrt.com/camping/utah/dispersed-camping-on-hobble-creek-road-ut/reviews/137810"
+   ]
+  },
+  {
+   "id": "balsam-campground",
+   "name": "Balsam Campground",
+   "kind": "campground",
+   "lat": 40.198533,
+   "lon": -111.402186,
+   "approx": false,
+   "fee": "Fee (see Recreation.gov)",
+   "dogs": "leash",
+   "road": "paved",
+   "civic_ok": true,
+   "water": "creek",
+   "privacy": "medium",
+   "season": "May 15-Sep 13",
+   "months": [
+    5,
+    9
+   ],
+   "reservable": true,
+   "notes": "Shady fir, maple and cottonwood campground with Hobble Creek running right through it. Paved parking, vault toilets, pets on leash, 16-day limit. The Forest Service page lists potable water but also says no water is available right now, so bring your own. Wardsworth and Dry Canyon trails start within a mile.",
+   "sources": [
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/balsam-campground",
+    "https://www.recreation.gov/camping/campgrounds/232225"
+   ]
+  },
+  {
+   "id": "cherry-campground",
+   "name": "Cherry Campground",
+   "kind": "campground",
+   "lat": 40.168725,
+   "lon": -111.477139,
+   "approx": false,
+   "fee": "Fee (see Recreation.gov)",
+   "dogs": "leash",
+   "road": "paved",
+   "civic_ok": true,
+   "water": "creek",
+   "privacy": "low",
+   "season": "Apr 20-Oct 11",
+   "months": [
+    4,
+    10
+   ],
+   "reservable": true,
+   "notes": "Only about 1.3 miles up the Right Fork, so it's the quickest drive from Lehi. Fully paved, next to the creek with rainbow trout, fire pits, grills and a volleyball court. The water system failed testing, so bring all your drinking water.",
+   "sources": [
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/cherry-campground",
+    "https://www.recreation.gov/camping/campgrounds/232229"
+   ]
+  },
+  {
+   "id": "wardsworth-trail",
+   "name": "Wardsworth Canyon Trail",
+   "kind": "hike",
+   "lat": 40.198533,
+   "lon": -111.402186,
+   "approx": true,
+   "fee": "Free",
+   "dogs": "yes",
+   "road": "paved",
+   "civic_ok": true,
+   "water": "creek",
+   "privacy": "n/a",
+   "season": "May-Oct",
+   "months": [
+    5,
+    10
+   ],
+   "reservable": false,
+   "hike": {
+    "miles": 6.3,
+    "gain_ft": 700,
+    "difficulty": "easy"
+   },
+   "notes": "Easy creekside walk with year-round water, small pools, trout and beaver dams after a couple of miles. Turn around whenever you want; the Dry Canyon sign at 1.5 miles makes a nice short version. Trailhead is on the left about half a mile past Balsam where the pavement ends, and parking is tight, so go early. Pin is at Balsam, not the exact trailhead.",
+   "sources": [
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/trails/wardsworth-canyon-trail-010",
+    "https://www.utahsadventurefamily.com/wardsworth-trail-hobble-creek-canyon/"
+   ]
+  }
+ ]
+}
