@@ -151,13 +151,14 @@ body.addEventListener("click", e => {
   else if (a === "dl") downloadArea(v);
   else if (a === "dlview") downloadView();
   else if (a === "unsave") { delete S.saved[v]; save(); openMenu(); }
-  else if (a === "export") exportPins();
-  else if (a === "import") $("#importFile")?.click();
+  else if (a === "export") exportPins(b);
+  else if (a === "exportgpx") exportGpx(b);
+  else if (a === "import") { pinStatus(""); $("#importFile")?.click(); }
   else if (a === "clearTiles") clearTiles();
   else if (a === "nearby") openList();
   else if (a === "guides") openGuides(true);
   else if (a === "flag") { closeSheet(); setTimeout(() => window.Kit?.flag?.menu ? window.Kit.flag.menu() : toast("Flags aren't loaded"), 350); }
-  else if (a === "share") share(v, b.dataset.name);
+  else if (a === "share") share(v, b.dataset.name, b.dataset.lat, b.dataset.lon, b.dataset.note, b);
   else if (a === "land") { S.landMode = v; save(); applyLand(); renderChips(); const y = body.scrollTop; openMenu(); body.scrollTop = y; tick(); }
 });
 
@@ -578,10 +579,11 @@ map.on("contextmenu", e => editPin({ lon: e.lngLat.lng, lat: e.lngLat.lat }));
 const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const dirUrl = (lat, lon) => isApple ? `https://maps.apple.com/?daddr=${lat},${lon}&dirflg=d` : `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
 function fact(icon, text, cls = "") { return text ? `<div class="fact ${cls}">${ic(icon)}<b>${esc(text)}</b></div>` : ""; }
-function actionRow(lon, lat, name, q, extra = "") {
+function actionRow(lon, lat, name, q, extra = "", sh = {}) {
   return `<div class="actions">
     <a class="btn primary" href="${dirUrl(lat, lon)}" target="_blank" rel="noopener">${ic("nav", "ic sm")}Directions</a>
     ${extra}
+    ${shareBtn(name, sh.hash || "at=" + lat.toFixed(5) + "," + lon.toFixed(5), lat, lon, sh.note)}
     <button class="btn sq" data-act="savepin" data-v="${lon},${lat}" data-name="${esc(name)}" aria-label="Save as pin">${ic("star")}</button>
     <button class="btn sq" data-act="ask" data-q="${esc(q)}" aria-label="Ask Claude about this">${ic("ask")}</button>
   </div>`;
@@ -655,7 +657,7 @@ function openPlace(p, push = false) {
     ${p.notes || p.desc ? `<div class="note"><div class="lbl">${ic("book", "ic sm")}Good to know</div><p>${esc(p.notes || p.desc)}</p></div>` : ""}
     ${p.src === "osm" ? `<p class="sub" style="margin-top:12px">From OpenStreetMap. I haven't researched this one yet, tap ${ic("ask", "ic sm")} and I'll dig in.</p>` : ""}
     ${p.web ? `<p><a href="${esc(p.web)}" target="_blank" rel="noopener">Website</a></p>` : ""}
-    ${actionRow(p.lon, p.lat, p.name || "", q, shareBtn(p.name, "p=" + p.id))}
+    ${actionRow(p.lon, p.lat, p.name || "", q, "", { hash: "p=" + p.id, note: shareNote(p.notes || p.desc || [k.label, area?.name].filter(Boolean).join(" in ")) })}
     ${srcs ? `<p class="src">Sources: ${srcs}</p>` : ""}
   `, { push, after: fillWx });
 }
@@ -669,8 +671,9 @@ function subLine(p) {
   if (p.id) history.replaceState(null, "", "#p=" + encodeURIComponent(p.id));
   return bits.length ? `<div class="chips">${bits.join("")}</div>` : "";
 }
-function shareBtn(title, hash) {
-  return `<button class="btn sq" data-act="share" data-v="${esc(hash)}" data-name="${esc(title || "Camp spot")}" aria-label="Share">${ic("share")}</button>`;
+function shareNote(t) { const s = String(t || "").replace(/\s+/g, " ").trim(); const m = s.match(/^.{12,140}?[.!?](?=\s|$)/); return m ? m[0] : s.slice(0, 140); }
+function shareBtn(title, hash, lat, lon, note) {
+  return `<button class="btn sq" data-act="share" data-v="${esc(hash)}" data-name="${esc(title || "Camp spot")}" data-lat="${lat}" data-lon="${lon}" data-note="${esc(note || "")}" aria-label="Share">${ic("share")}</button>`;
 }
 
 /* weather: free Open-Meteo forecast, no key needed */
@@ -695,10 +698,23 @@ async function fillWx(root) {
       <div class="wx-meta">${ic("sun", "ic sm")}Sunset ${sunset}${j.elevation != null ? ` · ${Math.round(j.elevation * 3.281).toLocaleString()} ft up` : ""}</div>`;
   } catch { el.innerHTML = `<div class="wx-load bad">${navigator.onLine ? "Weather unavailable right now" : "Weather unavailable offline"}</div>`; }
 }
-function share(hash, name) {
+async function share(hash, name, lat, lon, note, btn) {
+  if (btn?.disabled) return;
   const url = location.origin + location.pathname + "#" + hash;
-  if (navigator.share) navigator.share({ title: name, text: name + " on Camp Map", url }).catch(() => {});
-  else navigator.clipboard?.writeText(url).then(() => toast("Link copied"));
+  const parts = [name, note || "A spot on Camp Map"];
+  if (lat !== "" && lat != null && !isNaN(+lat)) parts.push("Apple Maps: https://maps.apple.com/?ll=" + (+lat).toFixed(5) + "," + (+lon).toFixed(5) + "&q=" + encodeURIComponent(name));
+  parts.push("Camp Map: " + url);
+  const text = parts.join("\n");
+  if (btn) { btn.disabled = true; btn.setAttribute("aria-busy", "true"); }
+  try {
+    if (navigator.share) {
+      try { await navigator.share({ title: name, text }); }
+      catch (e) { if (e?.name !== "AbortError") toast("Couldn't open sharing"); }
+    } else {
+      try { await navigator.clipboard.writeText(text); toast("Copied. Paste it into a message"); }
+      catch { toast("Couldn't copy. Sharing isn't available here"); }
+    }
+  } finally { if (btn) { btn.disabled = false; btn.removeAttribute("aria-busy"); } }
 }
 function openFromHash() {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -742,7 +758,7 @@ function openArea(a, push = false) {
       return (top.length ? `<h3>Free, dog friendly, easy roads</h3>${top.map(p => placeRow(p)).join("")}` : "") + `<h3>${top.length ? "Everything else" : "Spots"}</h3>${places.filter(p => !top.includes(p)).map(p => placeRow(p)).join("")}`; })()}
     <div class="actions">
       ${a.roundup ? "" : `<button class="btn ${saved ? "" : "primary"}" data-act="dl" data-v="${a.id}">${ic(saved ? "check" : "down", "ic sm")}${saved ? "Saved offline" : "Save offline"}</button>`}
-      ${shareBtn(a.name, "a=" + a.id)}
+      ${shareBtn(a.name, "a=" + a.id, a.center[1], a.center[0], shareNote(a.summary))}
       <button class="btn sq" data-act="ask" data-q="${esc(`I'm thinking about camping in ${a.name}, Utah soon. Check current fire restrictions, road and campground closures, recent bear sightings, snow, and recent trip reports. We have a dog and a Honda Civic and want free camping near water.`)}" aria-label="Ask Claude about this area">${ic("ask")}</button>
     </div>
     ${a.links?.length ? `<p class="src">Official: ${a.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>`).join(" · ")}</p>` : ""}
@@ -787,9 +803,11 @@ function openMenu() {
     ${S.areas.filter(a => !a.roundup && !S.saved[a.id]).map(a => `<button class="row" data-act="dl" data-v="${a.id}"><span class="dot">${ic("down", "ic sm")}</span><span class="t"><b>${esc(a.name)}</b><small>Save for offline</small></span></button>`).join("")}
     <div id="dlProg" hidden><div class="bar"><i></i></div><p class="sub" id="dlTxt"></p></div>
 
-    <h3>My pins</h3><p class="sub">${S.pins.length} saved on this phone. Export to send them to me or move them to another device.</p>
-    <div class="actions"><button class="btn" data-act="export">${ic("down", "ic sm")}Export</button><button class="btn" data-act="import">${ic("plus", "ic sm")}Import</button></div>
-    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <h3>My pins</h3><p class="sub" id="pinCount">${pinCountText()}</p>
+    <div class="actions"><button class="btn" data-act="exportgpx">${ic("down", "ic sm")}Export GPX</button><button class="btn" data-act="import">${ic("plus", "ic sm")}Import</button></div>
+    <div class="actions" style="margin-top:8px"><button class="btn" data-act="export">${ic("down", "ic sm")}Backup (.json)</button></div>
+    <p class="sub" id="pinStatus" role="status" aria-live="polite" hidden style="margin-top:8px"></p>
+    <input type="file" id="importFile" accept=".gpx,.json,application/json,application/gpx+xml,application/xml,text/xml" hidden>
 
     <h3>Sound</h3>
     <label class="vol">${ic("sound")}<input type="range" id="vol" min="0" max="1" step="0.05" value="${S.vol}" aria-label="Sound volume"></label>
@@ -808,14 +826,7 @@ function openMenu() {
       b.querySelectorAll("[data-base]").forEach(x => x.onclick = () => { S.base = x.dataset.base; save(); applyBase(); b.querySelectorAll("[data-base]").forEach(y => y.classList.toggle("on", y === x)); tick(); });
       b.querySelectorAll("[data-g]").forEach(x => x.onchange = () => { S.on[x.dataset.g] = x.checked; save(); applyLayers(); });
       const vol = b.querySelector("#vol"); vol.oninput = () => { S.vol = +vol.value; save(); }; vol.onchange = () => tick();
-      b.querySelector("#importFile").onchange = async e => {
-        try {
-          const arr = JSON.parse(await e.target.files[0].text());
-          const have = new Set(S.pins.map(p => p.id));
-          arr.filter(p => p && p.lon != null && !have.has(p.id)).forEach(p => S.pins.push(p));
-          save(); refreshPins(); toast("Pins imported");
-        } catch { toast("That file didn't work"); }
-      };
+      b.querySelector("#importFile").onchange = e => importPins(e.target, b.querySelector('[data-act="import"]'));
     }
   });
 }
@@ -905,15 +916,91 @@ function openPin(p, push) {
     ${p.note ? `<div class="note"><div class="lbl">${ic("book", "ic sm")}Your notes</div><p>${esc(p.note)}</p></div>` : ""}
     <div class="actions">
       <a class="btn primary" href="${dirUrl(p.lat, p.lon)}" target="_blank" rel="noopener">${ic("nav", "ic sm")}Directions</a>
+      ${shareBtn(p.name, "at=" + (+p.lat).toFixed(5) + "," + (+p.lon).toFixed(5), p.lat, p.lon, shareNote(p.note))}
       <button class="btn sq" data-act="editpin" data-v="${p.id}" aria-label="Edit pin">${ic("edit")}</button>
       <button class="btn sq" data-act="delpin" data-v="${p.id}" aria-label="Delete pin">${ic("trash")}</button>
       <button class="btn sq" data-act="ask" data-q="${esc(`Research my saved camping spot "${p.name}" at ${p.lat}, ${p.lon} in Utah. ${p.note ? "My notes: " + p.note + ". " : ""}Check land rules, dogs, fees, Civic road access, fire restrictions, bears, and recent trip reports.`)}" aria-label="Ask Claude">${ic("ask")}</button>
     </div>`, { push });
 }
-function exportPins() {
-  const txt = JSON.stringify(S.pins, null, 2);
-  navigator.clipboard?.writeText(txt).then(() => toast("Pins copied. Paste them to me in chat."), () => {});
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "application/json" })); a.download = "camp-map-pins.json"; a.click();
+const pinCountText = () => `${S.pins.length} saved on this phone. Export a GPX file for Apple Maps, Gaia or Google Earth, or a .json backup.`;
+function pinStatus(msg, kind = "") { const el = $("#pinStatus"); if (!el) return; el.textContent = msg; el.hidden = !msg; el.style.color = kind === "bad" ? "var(--clay-ink)" : ""; }
+function pinBusy(btn, label, on) {
+  if (!btn) return;
+  if (on) { btn.dataset.html = btn.innerHTML; btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.innerHTML = label; }
+  else { if (btn.dataset.html != null) btn.innerHTML = btn.dataset.html; btn.disabled = false; btn.removeAttribute("aria-busy"); }
+}
+const xml = s => String(s ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
+function download(txt, type, name) {
+  const url = URL.createObjectURL(new Blob([txt], { type }));
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function exportGpx(btn) {
+  pinStatus("");
+  if (!S.pins.length) { pinStatus("No pins to export yet. Hold the map to save one.", "bad"); return; }
+  pinBusy(btn, `${ic("down", "ic sm")}Making file…`, true);
+  setTimeout(() => {
+    try {
+      const wpts = S.pins.map(p => `  <wpt lat="${(+p.lat).toFixed(6)}" lon="${(+p.lon).toFixed(6)}">\n    <name>${xml(p.name || "My spot")}</name>${p.note ? `\n    <desc>${xml(p.note)}</desc>` : ""}${/^\d{4}-\d\d-\d\d/.test(p.at || "") ? `\n    <time>${p.at.slice(0, 10)}T12:00:00Z</time>` : ""}\n    <sym>Campground</sym>\n  </wpt>`).join("\n");
+      const gpx = `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Camp Map" xmlns="http://www.topografix.com/GPX/1/1">\n  <metadata><name>Camp Map pins</name></metadata>\n${wpts}\n</gpx>\n`;
+      download(gpx, "application/gpx+xml", "camp-map-pins.gpx");
+      pinStatus(`Exported ${S.pins.length} pin${S.pins.length === 1 ? "" : "s"} to camp-map-pins.gpx`); toast("GPX file ready");
+    } catch { pinStatus("Couldn't make the file. Try again.", "bad"); toast("Export failed"); }
+    finally { pinBusy(btn, "", false); }
+  }, 60);
+}
+function exportPins(btn) {
+  pinStatus("");
+  if (!S.pins.length) { pinStatus("No pins to back up yet.", "bad"); return; }
+  pinBusy(btn, `${ic("down", "ic sm")}Making file…`, true);
+  try {
+    const txt = JSON.stringify(S.pins, null, 2);
+    navigator.clipboard?.writeText(txt).then(() => toast("Pins copied. Paste them to me in chat."), () => {});
+    download(txt, "application/json", "camp-map-pins.json");
+    pinStatus(`Backed up ${S.pins.length} pin${S.pins.length === 1 ? "" : "s"} to camp-map-pins.json`);
+  } catch { pinStatus("Couldn't make the file. Try again.", "bad"); toast("Backup failed"); }
+  finally { pinBusy(btn, "", false); }
+}
+const meters = (a, b) => { const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r; const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2; return 12742000 * Math.asin(Math.sqrt(h)); };
+function parsePins(text, name) {
+  const out = [];
+  if (/\.gpx$/i.test(name) || /^\s*(<\?xml|<gpx)/i.test(text)) {
+    const doc = new DOMParser().parseFromString(text, "application/xml");
+    if (doc.querySelector("parsererror") || !doc.documentElement || doc.documentElement.localName !== "gpx") throw new Error("That isn't a valid GPX file.");
+    const kid = (el, t) => [...el.children].find(c => c.localName === t)?.textContent.trim() || "";
+    [...doc.getElementsByTagName("*")].filter(el => el.localName === "wpt").forEach(w => out.push({ lat: parseFloat(w.getAttribute("lat")), lon: parseFloat(w.getAttribute("lon")), name: kid(w, "name"), note: kid(w, "desc") || kid(w, "cmt"), at: kid(w, "time").slice(0, 10) }));
+  } else {
+    let j; try { j = JSON.parse(text); } catch { throw new Error("That isn't a valid .json or .gpx file."); }
+    const arr = Array.isArray(j) ? j : Array.isArray(j?.pins) ? j.pins : null;
+    if (!arr) throw new Error("That file doesn't look like Camp Map pins.");
+    arr.forEach(p => p && out.push({ lat: +p.lat, lon: +p.lon, name: String(p.name ?? "").trim(), note: String(p.note ?? "").trim(), at: String(p.at ?? "").slice(0, 10), id: p.id }));
+  }
+  const good = out.filter(p => isFinite(p.lat) && isFinite(p.lon) && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180);
+  if (!good.length) throw new Error("No pins found in that file.");
+  return good;
+}
+async function importPins(input, btn) {
+  const f = input.files?.[0]; if (!f) return;
+  pinStatus(""); pinBusy(btn, `${ic("plus", "ic sm")}Reading…`, true);
+  try {
+    if (f.size > 5e6) throw new Error("That file is too big to be a pin file.");
+    const found = parsePins(await f.text(), f.name);
+    let added = 0, same = 0;
+    found.forEach((p, i) => {
+      const nm = (p.name || "My spot").toLowerCase();
+      const dup = S.pins.some(x => (x.name || "My spot").toLowerCase() === nm && meters(x, p) <= 10);
+      if (dup) { same++; return; }
+      let id = p.id && !S.pins.some(x => x.id === p.id) ? p.id : "pin-" + Date.now() + "-" + i;
+      S.pins.push({ id, lon: +p.lon.toFixed(5), lat: +p.lat.toFixed(5), name: p.name || "My spot", note: p.note || "", at: /^\d{4}-\d\d-\d\d$/.test(p.at) ? p.at : new Date().toISOString().slice(0, 10) });
+      added++;
+    });
+    if (added) { save(); refreshPins(); tick(); }
+    const msg = `Added ${added} pin${added === 1 ? "" : "s"}` + (same ? ` (${same} already saved)` : "");
+    pinStatus(msg); toast(msg);
+    const c = $("#pinCount"); if (c) c.textContent = pinCountText();
+  } catch (e) {
+    pinStatus(e?.message || "That file didn't work.", "bad"); toast("That file didn't work");
+  } finally { pinBusy(btn, "", false); input.value = ""; }
 }
 
 /* ---------- ask Claude ---------- */

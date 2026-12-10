@@ -78,6 +78,7 @@ a{color:var(--clay-ink)}
 .actions{display:flex;gap:10px;margin-top:16px}
 .btn{flex:1;height:50px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:17px 15px 19px 15px;border:1.5px solid var(--ink);background:var(--card);font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s}
 .btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn:disabled{opacity:.6}
 .btn.primary{background:var(--clay)}
 .btn.sq{flex:none;width:50px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
