@@ -1,8 +1,8 @@
 /* Camp Map service worker: app works offline, map tiles you've seen or saved stay available. */
-const APP = "cm-app-v5";
+const APP = "cm-app-v6";
 const TILES = "cm-tiles";
 const DATA = "cm-data";
-const SHELL = ["./", "index.html", "styles.css?v=3", "app.js?v=5", "content.js?v=5", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css",
+const SHELL = ["./", "index.html", "styles.css?v=4", "app.js?v=6", "content.js?v=5", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css",
   "manifest.webmanifest", "icons/favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "data/areas/index.json"];
 
 self.addEventListener("install", e => {
@@ -38,12 +38,30 @@ async function networkFirst(req, cacheName) {
   }
 }
 
+// Page loads: try the network first (so a new index.html is never stuck behind an old copy),
+// but give up after ~3s and use the saved copy so it still opens fast with bad or no signal.
+async function pageFirst(req) {
+  const cache = await caches.open(APP);
+  const net = fetch(req).then(res => { if (res.ok) { cache.put(req, res.clone()); if (req.mode === "navigate") cache.put("index.html", res.clone()); } return res; });
+  const fallback = async () => (await cache.match(req, { ignoreSearch: true })) || (await cache.match("index.html")) || (await cache.match("./"));
+  const timeout = new Promise(r => setTimeout(() => r(null), 3000));
+  try {
+    const first = await Promise.race([net, timeout]);
+    if (first) return first;
+    return (await fallback()) || await net;
+  } catch {
+    return (await fallback()) || new Response("", { status: 504 });
+  }
+}
+
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   const same = url.origin === self.location.origin;
 
+  const isPage = same && (req.mode === "navigate" || /\/(index\.html)?$/.test(url.pathname));
+  if (isPage) return e.respondWith(pageFirst(req));
   if (same && url.pathname.includes("/data/")) return e.respondWith(networkFirst(req, DATA));
   if (same) return e.respondWith(caches.match(req, { ignoreSearch: false }).then(r => r || caches.match(req, { ignoreSearch: true })).then(r => r || fetch(req).catch(() => caches.match("index.html"))));
 
