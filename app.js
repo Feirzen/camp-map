@@ -340,11 +340,10 @@ $("#chipsRow").addEventListener("click", e => {
 const getJ = async u => { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return r.json(); };
 const setData = (id, fc) => { map.getSource(id)?.setData(fc); map.getSource(id + "L")?.setData(fc); };
 const toPoint = (props, lon, lat) => ({ type: "Feature", properties: props, geometry: { type: "Point", coordinates: [lon, lat] } });
-async function loadData() {
-  try {
-    const ids = await getJ("data/areas/index.json");
-    S.areas = (await Promise.all(ids.map(id => getJ(`data/areas/${id}.json`).catch(() => null)))).filter(Boolean);
-  } catch { S.areas = []; }
+/* each piece loads on its own; if one fails the app keeps working and a banner offers a retry */
+const DATA_LABELS = { areas: "camp area guides", poi: "campgrounds and spots", land: "land ownership", trails: "trails", meta: "data info" };
+const failed = new Set();
+function applyPlaces() {
   S.places = S.areas.flatMap(a => a.places.map(p => {
     const q = { ...p, area: a.id, areaName: a.name, src: "claude", group: (KIND[p.kind] || KIND.landmark).group };
     q.months = monthsOf(q); q.open = isOpen(q.months);
@@ -357,22 +356,53 @@ async function loadData() {
   const shaped = S.areas.filter(a => !a.roundup);
   map.getSource("areas").setData({ type: "FeatureCollection", features: shaped.map(a => ({ type: "Feature", properties: { id: a.id, name: a.name }, geometry: areaShape(a) })) });
   map.getSource("areasL").setData({ type: "FeatureCollection", features: shaped.map(a => toPoint({ id: a.id, name: a.name }, ...areaLabelAt(a))) });
-  openFromHash();
-  updatePeek();
-  getJ("data/poi.geojson").then(g => {
-    const near = (a, b) => Math.abs(a[0] - b.lon) < 0.002 && Math.abs(a[1] - b.lat) < 0.0015;
-    S.osm = g.features.filter(f => !S.places.some(p => near(f.geometry.coordinates, p)))
-      .map(f => ({ ...f.properties, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], group: KIND[f.properties.kind]?.group || "sights" }));
-    setData("osm", { type: "FeatureCollection", features: S.osm.map(p => toPoint({ id: p.id, name: p.name, kind: p.kind, group: p.group }, p.lon, p.lat)) });
-    updatePeek();
-  }).catch(() => {});
-  getJ("data/land.geojson").then(g => {
+}
+function applyPoi() {
+  if (!S.poiRaw) return;
+  const near = (a, b) => Math.abs(a[0] - b.lon) < 0.002 && Math.abs(a[1] - b.lat) < 0.0015;
+  S.osm = S.poiRaw.features.filter(f => !S.places.some(p => near(f.geometry.coordinates, p)))
+    .map(f => ({ ...f.properties, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], group: KIND[f.properties.kind]?.group || "sights" }));
+  setData("osm", { type: "FeatureCollection", features: S.osm.map(p => toPoint({ id: p.id, name: p.name, kind: p.kind, group: p.group }, p.lon, p.lat)) });
+}
+const LOADERS = {
+  async areas() {
+    const ids = await getJ("data/areas/index.json");
+    let miss = 0;
+    S.areas = (await Promise.all(ids.map(id => getJ(`data/areas/${id}.json`).catch(() => { miss++; return null; })))).filter(Boolean);
+    applyPlaces(); applyPoi(); openFromHash(); updatePeek();
+    if (miss) throw new Error("some area files missing");
+  },
+  async poi() { S.poiRaw = await getJ("data/poi.geojson"); applyPoi(); updatePeek(); },
+  async land() {
+    const g = await getJ("data/land.geojson");
     for (const f of g.features) f.bbox = bboxOf(f.geometry);
     S.land = g; map.getSource("land").setData(g);
-  }).catch(() => {});
-  getJ("data/trails.geojson").then(g => map.getSource("trails").setData(g)).catch(() => {});
-  getJ("data/meta.json").then(m => S.meta = m).catch(() => {});
+  },
+  async trails() { map.getSource("trails").setData(await getJ("data/trails.geojson")); },
+  async meta() { S.meta = await getJ("data/meta.json"); }
+};
+async function runLoads(keys) {
+  await Promise.all(keys.map(k => LOADERS[k]().then(() => failed.delete(k), () => { failed.add(k); })));
+  showDataBanner();
 }
+function showDataBanner(busy) {
+  let b = $("#dataBanner");
+  if (!failed.size) { b?.remove(); return; }
+  if (!b) {
+    b = document.createElement("div"); b.id = "dataBanner"; b.className = "dbanner hand"; b.setAttribute("role", "status");
+    document.body.appendChild(b);
+    b.addEventListener("click", e => {
+      if (e.target.closest("[data-x]")) { b.remove(); return; }
+      if (e.target.closest("[data-retry]")) { showDataBanner(true); runLoads([...failed]); }
+    });
+  }
+  const names = [...failed].map(k => DATA_LABELS[k]);
+  const list = names.length > 1 ? names.slice(0, -1).join(", ") + " and " + names.slice(-1) : names[0];
+  const what = list + " data";
+  b.innerHTML = busy ? `<span>Loading ${esc(list)}…</span><button disabled>Loading…</button>`
+    : `<span>${navigator.onLine ? "" : "Offline. "}Couldn't load ${esc(what)}.</span><button data-retry>Retry</button><button class="x" data-x aria-label="Dismiss">${ic("close", "ic sm")}</button>`;
+}
+function loadData() { return runLoads(Object.keys(LOADERS)); }
 function findPlace(id) { return S.places.find(p => p.id === id) || S.osm.find(p => p.id === id) || S.pins.find(p => p.id === id); }
 
 /* ---------- geometry helpers ---------- */
@@ -544,10 +574,13 @@ map.on("touchstart", e => { cancelPress(); if (e.points?.length !== 1) return; c
 map.on("touchmove", e => { if (pressT && e.points && e.originalEvent?.touches?.length > 1) cancelPress(); });
 map.on("contextmenu", e => editPin({ lon: e.lngLat.lng, lat: e.lngLat.lat }));
 
+// Apple Maps on iPhone/iPad, Google Maps everywhere else
+const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const dirUrl = (lat, lon) => isApple ? `https://maps.apple.com/?daddr=${lat},${lon}&dirflg=d` : `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
 function fact(icon, text, cls = "") { return text ? `<div class="fact ${cls}">${ic(icon)}<b>${esc(text)}</b></div>` : ""; }
 function actionRow(lon, lat, name, q, extra = "") {
   return `<div class="actions">
-    <a class="btn primary" href="https://maps.apple.com/?daddr=${lat},${lon}&dirflg=d" target="_blank" rel="noopener">${ic("nav", "ic sm")}Directions</a>
+    <a class="btn primary" href="${dirUrl(lat, lon)}" target="_blank" rel="noopener">${ic("nav", "ic sm")}Directions</a>
     ${extra}
     <button class="btn sq" data-act="savepin" data-v="${lon},${lat}" data-name="${esc(name)}" aria-label="Save as pin">${ic("star")}</button>
     <button class="btn sq" data-act="ask" data-q="${esc(q)}" aria-label="Ask Claude about this">${ic("ask")}</button>
@@ -660,7 +693,7 @@ async function fillWx(root) {
     const sunset = new Date(dl.sunset[0]).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
     el.innerHTML = `<div class="wx-days">${dl.time.map((_, i) => `<div class="wx-day"><small>${day(i)}</small>${ic(wxIcon(dl.weather_code[i]))}<b>${Math.round(dl.temperature_2m_max[i])}°</b><small>${Math.round(dl.temperature_2m_min[i])}°${dl.precipitation_probability_max[i] >= 20 ? ` · ${dl.precipitation_probability_max[i]}%` : ""}</small></div>`).join("")}</div>
       <div class="wx-meta">${ic("sun", "ic sm")}Sunset ${sunset}${j.elevation != null ? ` · ${Math.round(j.elevation * 3.281).toLocaleString()} ft up` : ""}</div>`;
-  } catch { el.remove(); }
+  } catch { el.innerHTML = `<div class="wx-load bad">${navigator.onLine ? "Weather unavailable right now" : "Weather unavailable offline"}</div>`; }
 }
 function share(hash, name) {
   const url = location.origin + location.pathname + "#" + hash;
@@ -732,6 +765,8 @@ function openMenu() {
   const bases = [["map", "Map", "m"], ["sat", "Satellite", "s"], ["topo", "Topo", "t"]];
   const saved = Object.entries(S.saved);
   const m = S.meta?.sources || {};
+  const stamps = [S.meta?.updated, S.meta?.generated, S.meta?.date, ...Object.values(m).map(x => x?.updated)].map(x => x && Date.parse(x)).filter(Boolean);
+  const refreshed = stamps.length ? new Date(Math.max(...stamps)).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "";
   const when = x => x?.updated ? new Date(x.updated).toLocaleDateString() : "not yet";
   openSheet(`<h2>Map</h2>
     <div class="bases">${bases.map(([id, l, c]) => `<button class="base ${S.base === id ? "on" : ""}" data-base="${id}"><i class="${c}"></i>${l}</button>`).join("")}</div>
@@ -762,6 +797,7 @@ function openMenu() {
     <div class="menu-rows" style="margin-top:14px">
       <button class="row" data-act="flag"><span class="dot">${ic("flag", "ic sm")}</span><span class="t"><b>Plant a flag</b><small>Point out something to fix or add</small></span></button>
     </div>
+    ${refreshed ? `<p class="sub" style="margin:12px 0 0;font-size:12px">Data refreshed ${refreshed}</p>` : ""}
     <details style="margin-top:8px"><summary>${ic("info")}About the map data</summary><div>
       Public land: ${when(m.land)} · Trails: ${when(m.trails)} · Spots: ${when(m.poi)}. Refreshes on its own each month.<br><br>
       Land: Utah Trust Lands Administration. Trails and spots: OpenStreetMap. Satellite and topo: USGS. Base map: OpenFreeMap. Weather: Open-Meteo. Researched areas: Claude, with sources on each spot.
@@ -868,7 +904,7 @@ function openPin(p, push) {
   openSheet(`<div class="kicker">Your pin${p.at ? " · " + esc(p.at) : ""}</div><h2>${esc(p.name)}</h2>
     ${p.note ? `<div class="note"><div class="lbl">${ic("book", "ic sm")}Your notes</div><p>${esc(p.note)}</p></div>` : ""}
     <div class="actions">
-      <a class="btn primary" href="https://maps.apple.com/?daddr=${p.lat},${p.lon}&dirflg=d" target="_blank" rel="noopener">${ic("nav", "ic sm")}Directions</a>
+      <a class="btn primary" href="${dirUrl(p.lat, p.lon)}" target="_blank" rel="noopener">${ic("nav", "ic sm")}Directions</a>
       <button class="btn sq" data-act="editpin" data-v="${p.id}" aria-label="Edit pin">${ic("edit")}</button>
       <button class="btn sq" data-act="delpin" data-v="${p.id}" aria-label="Delete pin">${ic("trash")}</button>
       <button class="btn sq" data-act="ask" data-q="${esc(`Research my saved camping spot "${p.name}" at ${p.lat}, ${p.lon} in Utah. ${p.note ? "My notes: " + p.note + ". " : ""}Check land rules, dogs, fees, Civic road access, fire restrictions, bears, and recent trip reports.`)}" aria-label="Ask Claude">${ic("ask")}</button>
