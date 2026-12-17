@@ -8,7 +8,7 @@
  "drive": "about 45 min to 1 hr from Lehi",
  "summary": "Springville's backyard canyon. Paved road splits into the Left and Right Forks a few miles past the golf course, with city parks (Jolley's Ranch, Kelly's Grove, Rotary Park) near the split and two Forest Service campgrounds up the Right Fork. Past Balsam the pavement turns to gravel and free dispersed camping starts along the creek. Closest free creekside camping to Lehi, but it's busy on weekends and light on big wow spots.",
  "season": "Cherry Campground runs about Apr 20 to Oct 11 and Balsam about May 15 to Sep 13. The upper canyon is a winter recreation area where you park at the gate, so treat the upper Right Fork as late spring to fall.",
- "civic": "Paved all the way up the Right Fork to just past Balsam Campground. Beyond that it's a narrow dirt road. Campers say a 2WD car can make it but call it rough in spots and 'less than fair at times,' so in a Civic stick to the first mile or two past the pavement and scout before pushing farther.",
+ "civic": "Paved all the way up the Right Fork to just past Balsam Campground. Beyond that it's a narrow dirt road. Campers say a 2WD car can make it but call it rough in spots and 'less than fair at times,' so in a Civic stick to the first mile or two past the pavement and scout before pushing farther. Skip the Left Fork road (FS 132) past the pavement: it's rated a moderate 4x4 route.",
  "dogs": "Dogs are fine canyon-wide. Leash required at Balsam (Forest Service rule) and expected at Cherry. Wardsworth Trail is reported dog-friendly. Cattle graze the hills, so keep the pup close at dispersed spots.",
  "camping_rules": "Dispersed camping is free in undeveloped areas of the forest, 14 days within any 30-day period (USFS stay-limits order). Balsam and Cherry are fee campgrounds booked on Recreation.gov. Pack out trash, no toilets or water at dispersed sites. No cell service once you're in the canyon, so download maps first.",
  "fire": "Use existing fire rings only, keep fires small and attended, drown and stir before leaving. Summer fire restrictions are common, so check the Uinta-Wasatch-Cache fire restrictions page each trip.",
@@ -37,6 +37,22 @@
   {
    "title": "Hobble Creek Canyon overview (Utah Hiking Beauty)",
    "url": "https://utahhikingbeauty.com/hobble-creek-canyon/"
+  },
+  {
+   "title": "Springville canyon parks policies",
+   "url": "https://www.springvilleutah.gov/parks-recreation/?p=629"
+  },
+  {
+   "title": "Jolley's Ranch Campground booking (Campspot)",
+   "url": "https://www.campspot.com/park/jolleys-ranch-campground-springville-ut"
+  },
+  {
+   "title": "Hobble Creek Parkway Trail (Utah Mountain Biking)",
+   "url": "https://utahmountainbiking.com/trails/hobblecreek"
+  },
+  {
+   "title": "Left Fork Hobble Creek road (Trails Offroad)",
+   "url": "https://www.trailsoffroad.com/trails/2591-left-fork-hobble-creek"
   }
  ],
  "places": [
@@ -144,6 +160,167 @@
    "sources": [
     "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/trails/wardsworth-canyon-trail-010",
     "https://www.utahsadventurefamily.com/wardsworth-trail-hobble-creek-canyon/"
+   ]
+  },
+  {
+   "id": "jolleys-ranch-campground",
+   "name": "Jolley's Ranch Campground (Springville City)",
+   "kind": "campground",
+   "lat": 40.16415,
+   "lon": -111.501183,
+   "approx": true,
+   "fee": "From about $55/night (water only), $65 with power",
+   "dogs": "leash",
+   "road": "paved",
+   "civic_ok": true,
+   "water": "potable",
+   "privacy": "low",
+   "season": "Mid-Apr to Oct 31",
+   "months": [
+    4,
+    10
+   ],
+   "reservable": true,
+   "notes": "City-run campground half a mile up the Right Fork, so it's the easiest paved pull-in in the canyon. 54 sites, all with water, most with power, flush toilets, no showers. Dogs must be leashed and kept in a kennel or the car at night. 7-night max. Not free and pretty packed in, but a solid backup when the Forest Service spots are full. Pin is at Rotary Park near the fork since no source gives the campground's exact canyon coordinates.",
+   "sources": [
+    "https://www.springvilleutah.gov/parks-recreation/?p=623",
+    "https://www.springvilleutah.gov/parks-recreation/?p=629",
+    "https://www.campspot.com/park/jolleys-ranch-campground-springville-ut"
+   ]
+  },
+  {
+   "id": "rotary-park",
+   "name": "Rotary Park and Kelly's Grove",
+   "kind": "trailhead",
+   "lat": 40.16415,
+   "lon": -111.501183,
+   "approx": false,
+   "fee": "Free picnic areas; pavilions are paid reservations",
+   "dogs": "leash",
+   "road": "paved",
+   "civic_ok": true,
+   "water": "potable",
+   "privacy": "low",
+   "season": "Apr-Sep for pavilions",
+   "months": [
+    4,
+    9
+   ],
+   "reservable": true,
+   "notes": "Rotary sits right where the road forks, on the Left Fork side, and is the top end of the paved Hobble Creek Parkway Trail. Kelly's Grove is just before it past the golf course. Both have playgrounds and pavilions with water and power. Free first-come picnic spots too (Knight area in Kelly's Grove, Bear's area in Jolley's). Day use only unless you book group camping. Leash the pup.",
+   "sources": [
+    "https://www.springvilleutah.gov/parks-recreation/?p=627",
+    "https://www.springvilleutah.gov/parks-recreation/?p=625",
+    "https://www.springvilleutah.gov/parks-recreation/?p=629",
+    "https://utahmountainbiking.com/trails/hobblecreek"
+   ]
+  },
+  {
+   "id": "hobble-creek-parkway-trail",
+   "name": "Hobble Creek Parkway Trail (paved)",
+   "kind": "hike",
+   "lat": 40.154167,
+   "lon": -111.579667,
+   "approx": false,
+   "fee": "Free",
+   "dogs": "leash",
+   "road": "paved",
+   "civic_ok": true,
+   "water": "creek",
+   "privacy": "n/a",
+   "season": "Mar-Dec",
+   "months": [
+    3,
+    12
+   ],
+   "reservable": false,
+   "hike": {
+    "miles": 9,
+    "gain_ft": 350,
+    "difficulty": "easy"
+   },
+   "notes": "Paved path along the creek from the canyon mouth up to Rotary Park, with benches, two creek bridges and a small reservoir about 1.5 miles in. Super easy dog walk, prettiest in May. You can shorten it by parking at the picnic lot about 2.8 miles up. Watch the one busy road crossing. Pin is the bottom start; numbers are round trip.",
+   "sources": [
+    "https://utahmountainbiking.com/trails/hobblecreek",
+    "https://www.deseret.com/2005/5/26/19894012/hobble-creek-trail-offers-gentle-climb"
+   ]
+  },
+  {
+   "id": "hobble-creek-reservoir",
+   "name": "Hobble Creek Reservoir (along the Parkway Trail)",
+   "kind": "lake",
+   "lat": 40.153083,
+   "lon": -111.545067,
+   "approx": false,
+   "fee": "Free",
+   "dogs": "unknown",
+   "road": "paved",
+   "civic_ok": true,
+   "water": "lake",
+   "privacy": "low",
+   "season": "Mar-Dec",
+   "months": [
+    3,
+    12
+   ],
+   "reservable": false,
+   "notes": "Small reservoir near the bottom of the canyon, an easy stop on the Parkway Trail. Parking at the dam is limited, so don't block the shooting range access road or park on the dam. Creek below has brown, cutthroat and some rainbow trout. Water is cold and fast, so keep the dog out of the creek in spring runoff.",
+   "sources": [
+    "https://utahmountainbiking.com/trails/hobblecreek",
+    "https://www.deseret.com/2005/5/26/19894012/hobble-creek-trail-offers-gentle-climb"
+   ]
+  },
+  {
+   "id": "spring-canyon-trail",
+   "name": "Spring Canyon Trail (Clear Water Trail)",
+   "kind": "hike",
+   "lat": 40.16111,
+   "lon": -111.57556,
+   "approx": false,
+   "fee": "Free",
+   "dogs": "yes",
+   "road": "paved",
+   "civic_ok": true,
+   "water": "none",
+   "privacy": "n/a",
+   "season": "May-Oct",
+   "months": [
+    5,
+    10
+   ],
+   "reservable": false,
+   "hike": {
+    "miles": 3.0,
+    "gain_ft": 1948,
+    "difficulty": "hard"
+   },
+   "notes": "Steep leg burner from the canyon mouth up the ridge, about 1,950 feet in 3 miles one way. Start from the Cherry Ridge Bike Park lot on 400 South (paved), since the top access is a dirt road off the Left Fork. Lower part is an unsigned water tank service road. Shared with mountain bikers, no water on trail, so carry plenty for the dog. Season is a guess from trail reports.",
+   "sources": [
+    "https://trailforks.com/trails/spring-canyon-trail"
+   ]
+  },
+  {
+   "id": "dry-canyon-trail",
+   "name": "Dry Canyon Trail",
+   "kind": "hike",
+   "lat": 40.198533,
+   "lon": -111.402186,
+   "approx": true,
+   "fee": "Free",
+   "dogs": "unknown",
+   "road": "paved",
+   "civic_ok": true,
+   "water": "creek",
+   "privacy": "n/a",
+   "season": "May-Oct",
+   "months": [
+    5,
+    10
+   ],
+   "reservable": false,
+   "notes": "About 5.9 miles total, starting at the Dry Creek Picnic Area about 10.6 miles up the Right Fork (just past a fenced corral). Follows a creek bed, then forks after half a mile; go left for Dry Canyon. Gentle climb through scrub oak, aspen and fir, and much quieter than Wardsworth. Shared with bikes and horses. The Forest Service page lists no gain or dog rules, so leash to be safe. Pin is at Balsam, not the exact trailhead.",
+   "sources": [
+    "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/trails/dry-canyon-trail-003"
    ]
   }
  ]
