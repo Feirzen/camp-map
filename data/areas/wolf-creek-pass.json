@@ -1,0 +1,219 @@
+{
+  "id": "wolf-creek-pass",
+  "name": "Wolf Creek Pass and Mill Hollow (UT-35)",
+  "center": [-111.07, 40.47],
+  "drive": "about 1 hr 30 min to 1 hr 45 min from Lehi (Heber, Kamas, Woodland, then east on UT-35)",
+  "summary": "The quiet high country on the Wolf Creek Highway (UT-35) between Woodland and Hanna. Way less crowded than Mirror Lake Hwy, with tons of free dispersed camping on long ridge roads around 9,000 to 10,000 ft, plus a pretty little reservoir at Mill Hollow with a flat loop trail and the only reliable drinking water around. Not many big wow landmarks, so come here for cool temps, privacy, and an easy lake walk with the dog.",
+  "season": "High elevation, so it's basically a summer and early fall area. Mill Hollow Campground runs about late May to mid Sept, Wolf Creek Campground opens around late June. Dispersed roads are best June through September once the snow is gone.",
+  "civic": "UT-35 is the main road over the pass. The Forest Service calls the stretch to Wolf Creek Campground partially paved and gravel, so expect some gravel and go slow. The 2.8 mile road into Mill Hollow (FR 054) is described as well graded dirt that most cars can do in summer. The ridge roads (FR 91, FR 50, FR 083) are graded gravel that reviewers call wide and smooth to a bit bumpy, but side spurs get rough fast. In a Civic, stay on the main graded roads, only drive them dry, and scout any spur on foot first.",
+  "dogs": "Dogs are welcome. Leash required in the developed campgrounds (6 ft max, two dogs per site at Mill Hollow and Wolf Creek). The Mill Hollow lake loop is listed as pet friendly. Sheep and cattle graze up here, so keep the pup close at dispersed spots.",
+  "camping_rules": "Dispersed camping is free on the Uinta-Wasatch-Cache, 14 days max. No water, toilets, or trash service at dispersed sites, so pack it all in and out. Mill Hollow and Wolf Creek are fee campgrounds on Recreation.gov with 2 night weekend minimums and some first come sites. No cell service on most of the ridge roads, so download maps first. Some map apps send you onto private land near the pass, so follow the forest road numbers.",
+  "fire": "Use existing fire rings only, keep it small, and drown it cold before leaving. Summer fire restrictions happen, so check current rules before each trip.",
+  "bears": "Black bear country. Both Mill Hollow and Wolf Creek are posted as bear country with food storage rules and fines up to $5,000, and locals say bears do visit Mill Hollow. Keep all food, trash, and dog food locked in the car or a bear-proof container, never in the tent.",
+  "links": [
+    {"title": "Mill Hollow Campground (USFS)", "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/mill-hollow-campground"},
+    {"title": "Mill Hollow (Recreation.gov)", "url": "https://www.recreation.gov/camping/campgrounds/233847"},
+    {"title": "Wolf Creek Campground (USFS)", "url": "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/wolf-creek-campground"},
+    {"title": "Wolf Creek (Recreation.gov)", "url": "https://www.recreation.gov/camping/campgrounds/231933?tab=info"},
+    {"title": "Mill Hollow overview (Utah Outdoor Activities)", "url": "https://www.utahoutdooractivities.com/millhollow.html"},
+    {"title": "Mill Hollow Lake Loop (10Adventures)", "url": "https://www.10adventures.com/hikes/uinta-mountains/mill-hollow-lake-loop"},
+    {"title": "Iron Mine Campground (Ashley NF)", "url": "https://fs.usda.gov/r04/ashley/recreation/iron-mine-campground"}
+  ],
+  "places": [
+    {
+      "id": "mill-hollow-campground",
+      "name": "Mill Hollow Campground",
+      "kind": "campground",
+      "lat": 40.491623,
+      "lon": -111.103656,
+      "approx": false,
+      "fee": "Fee (see Recreation.gov), extra car $10",
+      "dogs": "leash",
+      "road": "graded",
+      "civic_ok": true,
+      "water": "potable",
+      "privacy": "medium",
+      "season": "About May 29 to Sep 13",
+      "months": [5, 9],
+      "reservable": true,
+      "notes": "About 27 sites right next to Mill Hollow Reservoir at 8,800 ft, some tent only. Drinking water and vault toilets. Trout fishing, kayaking, and the lake loop start right here. 12 miles past Woodland on UT-35, then 2.8 miles of well graded dirt on FR 054. Posted bear country.",
+      "sources": [
+        "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/mill-hollow-campground",
+        "https://www.recreation.gov/camping/campgrounds/233847",
+        "https://www.utahoutdooractivities.com/millhollow.html"
+      ]
+    },
+    {
+      "id": "mill-hollow-lake-loop",
+      "name": "Mill Hollow Lake Loop",
+      "kind": "hike",
+      "lat": 40.49178,
+      "lon": -111.10331,
+      "approx": false,
+      "fee": "Free",
+      "dogs": "yes",
+      "road": "graded",
+      "civic_ok": true,
+      "water": "lake",
+      "privacy": "medium",
+      "season": "June to November",
+      "months": [6, 11],
+      "reservable": false,
+      "hike": {"miles": 1.1, "gain_ft": 75, "difficulty": "easy"},
+      "notes": "Flat, easy loop around the reservoir with low crowds. Listed as dog friendly, just keep a leash handy for wildlife. Buggy in early summer. Stocked rainbow, brook, and albino trout if you want to fish.",
+      "sources": [
+        "https://www.10adventures.com/hikes/uinta-mountains/mill-hollow-lake-loop",
+        "https://www.utahoutdooractivities.com/millhollow.html"
+      ]
+    },
+    {
+      "id": "duchesne-ridge-dispersed",
+      "name": "Duchesne Ridge Dispersed (FR 91)",
+      "kind": "free_camp",
+      "lat": 40.469212,
+      "lon": -111.11454,
+      "approx": true,
+      "fee": "Free",
+      "dogs": "yes",
+      "road": "graded",
+      "civic_ok": true,
+      "water": "none",
+      "privacy": "high",
+      "season": "Roughly June to Sept",
+      "months": [6, 9],
+      "reservable": false,
+      "notes": "Lots of spread out sites along a long ridge road at about 10,100 ft with big views. A reviewer called the road nice, wide, and smooth. No water and no cell service. Logging closed some sites back in 2022, so things may look different now. Cold nights, bring layers. Pin is the listing spot; sites run along the road.",
+      "sources": [
+        "https://maps.campendium.com/us/ut/camping-rv/duchesne-ridge-dispersed-camping"
+      ]
+    },
+    {
+      "id": "wolf-creek-pass-primitive",
+      "name": "Wolf Creek Pass Primitive Sites (FR 91 at the summit)",
+      "kind": "free_camp",
+      "lat": 40.482392,
+      "lon": -111.035306,
+      "approx": true,
+      "fee": "Free",
+      "dogs": "yes",
+      "road": "graded",
+      "civic_ok": true,
+      "water": "none",
+      "privacy": "high",
+      "season": "June to Sept",
+      "months": [6, 9],
+      "reservable": false,
+      "notes": "Free sites off FR 91, reached by turning at the Wolf Creek Campground on the summit and then left onto FR 91. Reviewers say the spots are very secluded. Directions can be confusing and map apps have sent people onto private land, so follow the road signs. Biting flies are bad mid summer. No water, no cell. One camper posted different coordinates (40.47015, -111.06317), so this pin is approximate.",
+      "sources": [
+        "https://thedyrt.com/camping/utah/wolf-creek-pass-primitive-areas"
+      ]
+    },
+    {
+      "id": "west-fork-duchesne-dispersed",
+      "name": "West Fork Duchesne Dispersed (FR 50)",
+      "kind": "free_camp",
+      "lat": 40.438974,
+      "lon": -111.15254,
+      "approx": true,
+      "fee": "Free",
+      "dogs": "yes",
+      "road": "graded",
+      "civic_ok": true,
+      "water": "none",
+      "privacy": "high",
+      "season": "Roughly June to Sept",
+      "months": [6, 9],
+      "reservable": false,
+      "notes": "Sites spaced far apart for real quiet, at about 9,000 ft. A reviewer said the road starts a bit bumpy but gets much better and goes on for miles. That was in a 5th wheel, so in a Civic go slow and scout the first stretch. The West Fork Duchesne River is in this drainage but no source confirms water right at the sites. No cell service.",
+      "sources": [
+        "https://maps.campendium.com/us/ut/camping-rv/west-fork-duchesne-dispersed-camping"
+      ]
+    },
+    {
+      "id": "lake-creek-dispersed",
+      "name": "Lake Creek Dispersed (FR 083, from Heber)",
+      "kind": "free_camp",
+      "lat": 40.423035,
+      "lon": -111.182372,
+      "approx": true,
+      "fee": "Free",
+      "dogs": "yes",
+      "road": "graded",
+      "civic_ok": true,
+      "water": "none",
+      "privacy": "medium",
+      "season": "Roughly June to Sept",
+      "months": [6, 9],
+      "reservable": false,
+      "notes": "The back door into this area straight from Heber. Lake Creek Road is paved for about 12 steep, twisty miles to the forest line, then graded gravel on FR 083. Main roads are fine, side roads get bumpy. Downside: lots of sites are taken by trailers people leave parked for weeks, and there's shooting and UTV traffic. About 9,600 ft, sheep graze here, spotty cell.",
+      "sources": [
+        "https://maps.campendium.com/us/ut/camping-rv/lake-creek-dispersed-camping-ut"
+      ]
+    },
+    {
+      "id": "wolf-creek-campground",
+      "name": "Wolf Creek Campground",
+      "kind": "campground",
+      "lat": 40.482378,
+      "lon": -111.031978,
+      "approx": false,
+      "fee": "Fee (see Recreation.gov), extra car $10",
+      "dogs": "leash",
+      "road": "graded",
+      "civic_ok": true,
+      "water": "none",
+      "privacy": "medium",
+      "season": "Opens around June 26",
+      "months": [6, 9],
+      "reservable": true,
+      "notes": "Small campground right on the summit of the Wolf Creek Highway at 9,400 ft, about 16 miles past Woodland. Only a few single sites plus two big group sites. No water at all, bring everything. Vault toilets. Posted bear country. The 3.5 mile Trail Hollow Trail starts here and drops toward the West Fork of the Duchesne.",
+      "sources": [
+        "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/wolf-creek-campground",
+        "https://www.recreation.gov/camping/campgrounds/231933?tab=info"
+      ]
+    },
+    {
+      "id": "trail-hollow-trail",
+      "name": "Trail Hollow Trail (from Wolf Creek Campground)",
+      "kind": "trailhead",
+      "lat": 40.482378,
+      "lon": -111.031978,
+      "approx": true,
+      "fee": "Free",
+      "dogs": "leash",
+      "road": "graded",
+      "civic_ok": true,
+      "water": "none",
+      "privacy": "high",
+      "season": "Summer to early fall",
+      "months": [6, 9],
+      "reservable": false,
+      "notes": "A 3.5 mile trail that starts inside Wolf Creek Campground and heads down into the West Fork of the Duchesne. No elevation or difficulty info found, so expect a climb on the way back. Pin uses the campground location since the exact trailhead spot isn't published.",
+      "sources": [
+        "https://www.recreation.gov/camping/campgrounds/231933?tab=info"
+      ]
+    },
+    {
+      "id": "iron-mine-campground",
+      "name": "Iron Mine Campground (North Fork Duchesne)",
+      "kind": "campground",
+      "lat": 40.553834,
+      "lon": -110.887045,
+      "approx": false,
+      "fee": "$10 to $16/night, group $25",
+      "dogs": "unknown",
+      "road": "graded",
+      "civic_ok": true,
+      "water": "creek",
+      "privacy": "medium",
+      "season": "From about May",
+      "months": [5, 9],
+      "reservable": false,
+      "notes": "Cheap first come campground in aspens near the North Fork Duchesne River at 7,400 ft, over the pass on the Hanna side (about 18 miles from Tabiona). Lower and warmer than the ridge spots. Dirt camp roads. The official page contradicts itself on drinking water, so bring your own. The Grandview Trail nearby heads toward the Granddaddy Lakes in the High Uintas. Farther out, closer to 2 hours plus from Lehi.",
+      "sources": [
+        "https://fs.usda.gov/r04/ashley/recreation/iron-mine-campground",
+        "https://www.recreation.gov/camping/poi/233795"
+      ]
+    }
+  ]
+}
