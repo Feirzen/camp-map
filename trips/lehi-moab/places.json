@@ -1,0 +1,1202 @@
+{
+ "found": {
+  "Lehi Roller Mills, Lehi, Utah": [
+   {
+    "lat": 40.38843,
+    "lon": -111.83656,
+    "type": "building/industrial",
+    "name": "Lehi Roller Mills, 833, Main Street, Lehi, Utah County, Utah, 84043, United States"
+   }
+  ],
+  "Museum of Ancient Life, Lehi, Utah": [
+   {
+    "lat": 40.42466,
+    "lon": -111.88596,
+    "type": "tourism/museum",
+    "name": "Museum of Ancient Life, 2929, Thanksgiving Way, Lehi, Utah County, Utah, 84043, United States"
+   }
+  ],
+  "Museum of Natural Curiosity, Lehi, Utah": [
+   {
+    "lat": 40.43231,
+    "lon": -111.90804,
+    "type": "tourism/museum",
+    "name": "Museum of Natural Curiosity, 3605, Garden Drive, Lehi, Utah County, Utah, 84043, United States"
+   }
+  ],
+  "Utah Lake State Park, Provo, Utah": [
+   {
+    "lat": 40.23816,
+    "lon": -111.73855,
+    "type": "leisure/park",
+    "name": "Utah Lake State Park, Provo, Utah County, Utah, United States"
+   }
+  ],
+  "BYU Museum of Paleontology, Provo, Utah": [
+   {
+    "lat": 40.25651,
+    "lon": -111.65704,
+    "type": "tourism/museum",
+    "name": "BYU Museum of Paleontology, 1683, Canyon Road, BYU, Pleasant View, Provo, Utah County, Utah, 84602, United States"
+   }
+  ],
+  "Springville Museum of Art, Springville, Utah": [
+   {
+    "lat": 40.16057,
+    "lon": -111.60835,
+    "type": "tourism/museum",
+    "name": "Springville Museum of Art, 126, 100 East, Springville, Utah County, Utah, 84663, United States"
+   }
+  ],
+  "Sri Sri Radha Krishna Temple, Spanish Fork, Utah": [],
+  "Bridal Veil Falls, Provo Canyon, Utah": [
+   {
+    "lat": 40.33776,
+    "lon": -111.60919,
+    "type": "amenity/parking",
+    "name": "Lower Parking for Bridal Veil Falls Park, Provo Canyon Road, Nunns, Utah County, Utah, United States"
+   }
+  ],
+  "Mount Timpanogos, Utah": [
+   {
+    "lat": 40.39083,
+    "lon": -111.64606,
+    "type": "natural/peak",
+    "name": "Mount Timpanogos, Utah County, Utah, United States"
+   }
+  ],
+  "Geneva Road, Vineyard, Utah": [
+   {
+    "lat": 40.28291,
+    "lon": -111.73249,
+    "type": "highway/secondary",
+    "name": "Geneva Road, Vineyard, Utah County, Utah, 84059, United States"
+   },
+   {
+    "lat": 40.28595,
+    "lon": -111.73378,
+    "type": "highway/secondary",
+    "name": "Geneva Road, Geneva, Orem, Utah County, Utah, 84059, United States"
+   },
+   {
+    "lat": 40.29462,
+    "lon": -111.73411,
+    "type": "highway/secondary",
+    "name": "Geneva Road, Orem, Utah County, Utah, 84059, United States"
+   }
+  ],
+  "Y Mountain, Provo, Utah": [
+   {
+    "lat": 40.25692,
+    "lon": -111.60669,
+    "type": "natural/peak",
+    "name": "Y Mountain, Provo, Utah County, Utah, 84606, United States"
+   }
+  ],
+  "Spanish Fork Wind Park, Utah": [],
+  "Thistle, Utah": [
+   {
+    "lat": 39.99266,
+    "lon": -111.49755,
+    "type": "place/locality",
+    "name": "Thistle, Utah County, Utah, United States"
+   }
+  ],
+  "Diamond Fork Road, Utah County, Utah": [
+   {
+    "lat": 40.06429,
+    "lon": -111.44134,
+    "type": "highway/tertiary",
+    "name": "Diamond Fork Road, Patrick Place, Utah County, Utah, United States"
+   },
+   {
+    "lat": 40.09445,
+    "lon": -111.3454,
+    "type": "highway/tertiary",
+    "name": "Diamond Fork Road, Utah County, Utah, United States"
+   }
+  ],
+  "Three Forks Trailhead, Utah": [
+   {
+    "lat": 40.08422,
+    "lon": -111.35475,
+    "type": "highway/trailhead",
+    "name": "Three Forks Trailhead, Fifth Water Trail, Utah County, Utah, United States"
+   }
+  ],
+  "Tie Fork Rest Area, Utah": [
+   {
+    "lat": 39.95073,
+    "lon": -111.21721,
+    "type": "highway/rest_area",
+    "name": "Tie Fork Rest Area, Tie Fork Road, Sky View, Utah County, Utah, United States"
+   }
+  ],
+  "Tucker, Utah County, Utah": [
+   {
+    "lat": 39.9344,
+    "lon": -111.19934,
+    "type": "place/hamlet",
+    "name": "Tucker, Utah County, Utah, United States"
+   },
+   {
+    "lat": 39.89951,
+    "lon": -111.11964,
+    "type": "natural/peak",
+    "name": "Tucker Peak, Utah County, Utah, United States"
+   }
+  ],
+  "Gilluly, Utah": [
+   {
+    "lat": 39.93052,
+    "lon": -111.1648,
+    "type": "place/hamlet",
+    "name": "Gilluly, Utah County, Utah, United States"
+   }
+  ],
+  "Soldier Summit, Utah": [
+   {
+    "lat": 39.92852,
+    "lon": -111.07916,
+    "type": "mountain_pass/yes",
+    "name": "Soldier Summit, Wasatch County, Utah, United States"
+   },
+   {
+    "lat": 39.92877,
+    "lon": -111.0786,
+    "type": "place/locality",
+    "name": "Soldier Summit, Wasatch County, Utah, United States"
+   }
+  ],
+  "Colton, Utah County, Utah": [
+   {
+    "lat": 39.85246,
+    "lon": -111.01294,
+    "type": "place/hamlet",
+    "name": "Colton, Utah County, Utah, United States"
+   }
+  ],
+  "Scofield State Park, Utah": [
+   {
+    "lat": 39.77838,
+    "lon": -111.15424,
+    "type": "leisure/nature_reserve",
+    "name": "Scofield State Park, Carbon County, Utah, United States"
+   },
+   {
+    "lat": 39.86054,
+    "lon": -111.02536,
+    "type": "information/guidepost",
+    "name": "Scofield State Park, Grand Army of the Republic Highway, Colton, Utah County, Utah, United States"
+   }
+  ],
+  "Scofield, Utah": [
+   {
+    "lat": 39.72413,
+    "lon": -111.16073,
+    "type": "boundary/administrative",
+    "name": "Scofield, Carbon County, Utah, United States"
+   }
+  ],
+  "Winter Quarters, Carbon County, Utah": [
+   {
+    "lat": 39.72052,
+    "lon": -111.18767,
+    "type": "place/hamlet",
+    "name": "Winter Quarters, Carbon County, Utah, United States"
+   }
+  ],
+  "Castle Gate, Utah": [
+   {
+    "lat": 39.73252,
+    "lon": -110.85091,
+    "type": "landuse/cemetery",
+    "name": "Castle Gate Cemetery, Carbon County, Utah, United States"
+   },
+   {
+    "lat": 39.6862,
+    "lon": -110.87158,
+    "type": "highway/residential",
+    "name": "Castle Gate Road, Helper, Carbon County, Utah, 84526, United States"
+   },
+   {
+    "lat": 39.68642,
+    "lon": -110.87312,
+    "type": "highway/residential",
+    "name": "Castle Gate Way, Helper, Carbon County, Utah, 84526, United States"
+   }
+  ],
+  "Balanced Rock, Helper, Utah": [
+   {
+    "lat": 39.68454,
+    "lon": -110.85485,
+    "type": "amenity/restaurant",
+    "name": "Balanced Rock Eatery, 148, South Main Street, Helper, Carbon County, Utah, 84526, United States"
+   }
+  ],
+  "Western Mining and Railroad Museum, Helper, Utah": [
+   {
+    "lat": 39.68293,
+    "lon": -110.85628,
+    "type": "tourism/museum",
+    "name": "Western Mining and Railroad Museum, River Road, Helper, Carbon County, Utah, 84526, United States"
+   }
+  ],
+  "Big John, Helper, Utah": [],
+  "Helper, Utah": [
+   {
+    "lat": 39.68413,
+    "lon": -110.85461,
+    "type": "boundary/administrative",
+    "name": "Helper, Carbon County, Utah, United States"
+   }
+  ],
+  "Price Canyon Recreation Area, Utah": [
+   {
+    "lat": 39.76147,
+    "lon": -110.91697,
+    "type": "leisure/park",
+    "name": "Price Canyon Recreation Area, Carbon County, Utah, United States"
+   },
+   {
+    "lat": 39.78288,
+    "lon": -110.92194,
+    "type": "information/sign",
+    "name": "Price Canyon Recreation Area, Grand Army of the Republic Highway, Carbon County, Utah, United States"
+   }
+  ],
+  "Prehistoric Museum, Price, Utah": [
+   {
+    "lat": 39.60014,
+    "lon": -110.80804,
+    "type": "tourism/museum",
+    "name": "Prehistoric Museum, 155, Main Street, Price, Carbon County, Utah, 84501, United States"
+   }
+  ],
+  "Price, Utah": [
+   {
+    "lat": 39.59941,
+    "lon": -110.81071,
+    "type": "boundary/administrative",
+    "name": "Price, Carbon County, Utah, United States"
+   }
+  ],
+  "Wellington, Utah": [
+   {
+    "lat": 39.54247,
+    "lon": -110.73543,
+    "type": "boundary/administrative",
+    "name": "Wellington, Carbon County, Utah, United States"
+   }
+  ],
+  "Nine Mile Canyon Road, Wellington, Utah": [
+   {
+    "lat": 39.543,
+    "lon": -110.68823,
+    "type": "information/board",
+    "name": "Nine Mile Canyon Kiosk, Soldier Creek Road, Wellington, Carbon County, Utah, 84542, United States"
+   },
+   {
+    "lat": 39.77555,
+    "lon": -110.46573,
+    "type": "tourism/camp_site",
+    "name": "Nine Mile Guest Ranch & RV/Campground, MM 24, Nine Mile Canyon Road, Carbon County, Utah, 84542, United States"
+   }
+  ],
+  "Soldier Creek Road, Carbon County, Utah": [
+   {
+    "lat": 39.56114,
+    "lon": -110.65855,
+    "type": "highway/tertiary",
+    "name": "Soldier Creek Road, Wellington, Carbon County, Utah, 84542, United States"
+   }
+  ],
+  "Jurassic National Monument, Utah": [
+   {
+    "lat": 39.32513,
+    "lon": -110.69733,
+    "type": "leisure/nature_reserve",
+    "name": "Jurassic National Monument, Emery County, Utah, United States"
+   }
+  ],
+  "Cleveland-Lloyd Dinosaur Quarry, Utah": [
+   {
+    "lat": 39.32326,
+    "lon": -110.68812,
+    "type": "landuse/quarry",
+    "name": "Cleveland-Lloyd Dinosaur Quarry, Rock Walk Trail, Emery County, Utah, United States"
+   }
+  ],
+  "Woodside, Emery County, Utah": [
+   {
+    "lat": 39.26681,
+    "lon": -110.34654,
+    "type": "place/locality",
+    "name": "Woodside, Emery County, Utah, United States"
+   }
+  ],
+  "John Wesley Powell River History Museum, Green River, Utah": [
+   {
+    "lat": 38.99402,
+    "lon": -110.14119,
+    "type": "tourism/museum",
+    "name": "John Wesley Powell River History Museum, 765, East Main Street, Green River, Emery County, Utah, 84525, United States"
+   }
+  ],
+  "Green River State Park, Utah": [
+   {
+    "lat": 38.99031,
+    "lon": -110.15299,
+    "type": "leisure/park",
+    "name": "Green River State Park, Green River, Emery County, Utah, United States"
+   }
+  ],
+  "Crystal Geyser, Utah": [
+   {
+    "lat": 38.93837,
+    "lon": -110.1354,
+    "type": "natural/geyser",
+    "name": "Crystal Geyser, Crystal Geyser Road, Grand County, Utah, United States"
+   }
+  ],
+  "Green River, Utah": [
+   {
+    "lat": 40.93912,
+    "lon": -109.59187,
+    "type": "waterway/flowline",
+    "name": "Green River, Daggett County, Utah, United States"
+   },
+   {
+    "lat": 40.05076,
+    "lon": -109.73295,
+    "type": "waterway/river",
+    "name": "Green River, Uintah County, Utah, United States"
+   },
+   {
+    "lat": 39.3083,
+    "lon": -110.05987,
+    "type": "waterway/river",
+    "name": "Green River, Grand County, Utah, United States"
+   }
+  ],
+  "Thompson Springs, Utah": [
+   {
+    "lat": 38.97108,
+    "lon": -109.71373,
+    "type": "place/hamlet",
+    "name": "Thompson Springs, Grand County, Utah, 84540, United States"
+   }
+  ],
+  "Sego Canyon, Utah": [
+   {
+    "lat": 39.08825,
+    "lon": -109.69666,
+    "type": "highway/track",
+    "name": "Sego Canyon Road, Sego, Grand County, Utah, United States"
+   },
+   {
+    "lat": 39.01826,
+    "lon": -109.71087,
+    "type": "historic/archaeological_site",
+    "name": "Sego Canyon Panel 3, Thompson Canyon Road, Thompson Springs, Grand County, Utah, 84540, United States"
+   },
+   {
+    "lat": 39.01861,
+    "lon": -109.7102,
+    "type": "historic/archaeological_site",
+    "name": "Sego Canyon Panel 2, Thompson Canyon Road, Thompson Springs, Grand County, Utah, 84540, United States"
+   }
+  ],
+  "Crescent Junction, Utah": [
+   {
+    "lat": 38.94244,
+    "lon": -109.81637,
+    "type": "place/locality",
+    "name": "Crescent Junction, Grand County, Utah, United States"
+   }
+  ],
+  "Goblin Valley State Park, Utah": [
+   {
+    "lat": 38.59816,
+    "lon": -110.69997,
+    "type": "leisure/nature_reserve",
+    "name": "Goblin Valley State Park, Emery County, Utah, United States"
+   }
+  ],
+  "Green River Launch Complex, Utah": [],
+  "Mill Canyon Dinosaur Trail, Utah": [],
+  "Mill Canyon Dinosaur Tracksite, Utah": [],
+  "Canyonlands Field Airport, Utah": [
+   {
+    "lat": 38.76899,
+    "lon": -109.7508,
+    "type": "aeroway/aerodrome",
+    "name": "Canyonlands Field, Dinosaur Diamond Prehistoric Highway, Grand County, Utah, 84532, United States"
+   }
+  ],
+  "Klondike Bluffs, Utah": [
+   {
+    "lat": 38.79553,
+    "lon": -109.68512,
+    "type": "natural/cliff",
+    "name": "Klondike Bluffs, Grand County, Utah, United States"
+   },
+   {
+    "lat": 38.81062,
+    "lon": -109.72762,
+    "type": "landuse/recreation_ground",
+    "name": "Klondike Bluffs, Grand County, Utah, United States"
+   }
+  ],
+  "Dead Horse Point State Park, Utah": [
+   {
+    "lat": 38.51422,
+    "lon": -109.73877,
+    "type": "leisure/nature_reserve",
+    "name": "Dead Horse Point State Park, Grand County, Utah, United States"
+   }
+  ],
+  "Dead Horse Point Road, Grand County, Utah": [
+   {
+    "lat": 38.52809,
+    "lon": -109.74885,
+    "type": "highway/tertiary",
+    "name": "Dead Horse Point State Park Road, Grand County, Utah, 84532, United States"
+   },
+   {
+    "lat": 38.54915,
+    "lon": -109.77812,
+    "type": "highway/tertiary",
+    "name": "Dead Horse Point State Park Road, Grand County, Utah, United States"
+   },
+   {
+    "lat": 38.78231,
+    "lon": -109.84824,
+    "type": "highway/track",
+    "name": "Old Dead Horse Point Road, Grand County, Utah, United States"
+   }
+  ],
+  "Moab Giants, Utah": [
+   {
+    "lat": 38.66914,
+    "lon": -109.68676,
+    "type": "tourism/museum",
+    "name": "Moab Giants, Dead Horse Mesa Scenic Byway, Grand County, Utah, United States"
+   }
+  ],
+  "Arches National Park Visitor Center, Utah": [
+   {
+    "lat": 38.61653,
+    "lon": -109.61992,
+    "type": "shop/ticket",
+    "name": "Arches National Park Visitor Center, Main Park Road, Grand County, Utah, United States"
+   }
+  ],
+  "Corona Arch Trailhead, Utah": [
+   {
+    "lat": 38.57482,
+    "lon": -109.63251,
+    "type": "amenity/parking",
+    "name": "Corona Arch Trailhead, Potash Road, Grand County, Utah, 84532, United States"
+   }
+  ],
+  "Potash Road, Moab, Utah": [],
+  "Moab Museum, Moab, Utah": [
+   {
+    "lat": 38.57309,
+    "lon": -109.54835,
+    "type": "tourism/museum",
+    "name": "Moab Museum, Center Street, Moab, Grand County, Utah, 84532, United States"
+   }
+  ],
+  "Hole N The Rock, Utah": [
+   {
+    "lat": 38.39083,
+    "lon": -109.45435,
+    "type": "tourism/attraction",
+    "name": "Hole N'' The Rock, US 191, Moab, San Juan County, Utah, 84532, United States"
+   }
+  ],
+  "Scott M. Matheson Wetlands Preserve, Moab, Utah": [],
+  "Lions Park, Moab, Utah": [
+   {
+    "lat": 38.60253,
+    "lon": -109.57577,
+    "type": "leisure/park",
+    "name": "Lions Park, Moab, Grand County, Utah, United States"
+   },
+   {
+    "lat": 38.60307,
+    "lon": -109.57489,
+    "type": "highway/trailhead",
+    "name": "Lions Park, Moab Canyon Pathway, Moab, Grand County, Utah, 84532, United States"
+   }
+  ],
+  "Courthouse Wash, Moab, Utah": [
+   {
+    "lat": 38.60711,
+    "lon": -109.58093,
+    "type": "information/board",
+    "name": "Courthouse Wash Rock Art Panel, Moab Canyon Pathway, Grand County, Utah, 84532, United States"
+   }
+  ],
+  "Copper Ridge Dinosaur Tracksite, Utah": [],
+  "Mount Peale, Utah": [
+   {
+    "lat": 38.43832,
+    "lon": -109.22928,
+    "type": "natural/peak",
+    "name": "Mount Peale, San Juan County, Utah, United States"
+   }
+  ]
+ },
+ "exits": {
+  "key": "41a2b8d843",
+  "list": [
+   {
+    "lat": 39.6934379,
+    "lon": -110.8618952,
+    "ref": "232",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 38.9835913,
+    "lon": -110.2260889,
+    "ref": "157",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 38.991799,
+    "lon": -110.181173,
+    "ref": "160",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 38.9223044,
+    "lon": -109.9289318,
+    "ref": "175",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 38.9757265,
+    "lon": -110.1157932,
+    "ref": "164",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.3840625,
+    "lon": -111.8305069,
+    "ref": "279",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.2930012,
+    "lon": -111.7254947,
+    "ref": "271",
+    "name": "Orem Center St",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.3632952,
+    "lon": -111.7899367,
+    "ref": "276",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.3580208,
+    "lon": -111.781268,
+    "ref": "276",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.2708704,
+    "lon": -111.714953,
+    "ref": "269",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.3225042,
+    "lon": -111.727464,
+    "ref": "273",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.3163124,
+    "lon": -111.7262857,
+    "ref": "272",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.3920767,
+    "lon": -111.8357069,
+    "ref": "279",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.3006343,
+    "lon": -111.7260088,
+    "ref": "271",
+    "name": "Orem Center St",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.3793584,
+    "lon": -111.8233962,
+    "ref": "278",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.3072318,
+    "lon": -111.7257535,
+    "ref": "272",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.3527677,
+    "lon": -111.7736131,
+    "ref": "275",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.3471845,
+    "lon": -111.7642651,
+    "ref": "275",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.3290107,
+    "lon": -111.7364931,
+    "ref": "273",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.2081865,
+    "lon": -111.659397,
+    "ref": "263",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 38.9814716,
+    "lon": -110.2325994,
+    "ref": "157",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 38.9892354,
+    "lon": -110.1957725,
+    "ref": "160",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 38.9203354,
+    "lon": -109.9422601,
+    "ref": "175",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 38.9366078,
+    "lon": -109.8383312,
+    "ref": "181",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 38.9412831,
+    "lon": -109.8230281,
+    "ref": "182",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.2271727,
+    "lon": -111.6779939,
+    "ref": "265",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 39.731074,
+    "lon": -110.8709947,
+    "name": "Castle Gate Mine Number 1",
+    "type": "historic/mine"
+   },
+   {
+    "lat": 40.1659347,
+    "lon": -111.6468731,
+    "ref": "260",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.1365402,
+    "lon": -111.6470213,
+    "ref": "257B-A",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.1935785,
+    "lon": -111.6479552,
+    "ref": "261",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 38.9759704,
+    "lon": -110.1265332,
+    "ref": "164",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.1576703,
+    "lon": -111.6465546,
+    "ref": "260",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.1833599,
+    "lon": -111.6464105,
+    "ref": "261",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.2046424,
+    "lon": -111.6562082,
+    "ref": "263",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.2852579,
+    "lon": -111.7256377,
+    "ref": "269",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 38.636848,
+    "lon": -109.672139,
+    "name": "Eagles Perch Overlook",
+    "type": "viewpoint"
+   },
+   {
+    "lat": 38.5964098,
+    "lon": -109.5584817,
+    "name": "Portal Viewpoint",
+    "type": "viewpoint"
+   },
+   {
+    "lat": 40.3744231,
+    "lon": -111.8119476,
+    "ref": "278",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 39.6071853,
+    "lon": -110.8326678,
+    "ref": "240",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 39.5969393,
+    "lon": -110.8241849,
+    "ref": "240",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 39.5863343,
+    "lon": -110.788338,
+    "ref": "243",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 39.5903358,
+    "lon": -110.8179251,
+    "ref": "241",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 39.5857728,
+    "lon": -110.806221,
+    "ref": "241",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 39.2669596,
+    "lon": -110.3445154,
+    "name": "Woodside Gasoline Ruin",
+    "type": "attraction"
+   },
+   {
+    "lat": 40.1308368,
+    "lon": -111.648072,
+    "ref": "257B;257A",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 39.6883478,
+    "lon": -110.8562723,
+    "ref": "232",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 38.600003,
+    "lon": -109.5627666,
+    "name": "Panorama Viewpoint",
+    "type": "viewpoint"
+   },
+   {
+    "lat": 38.6348945,
+    "lon": -109.674659,
+    "name": "Misty's Thumb",
+    "type": "attraction"
+   },
+   {
+    "lat": 40.3917816,
+    "lon": -111.8362586,
+    "name": "AlphaGraphics Lehi",
+    "type": "artwork"
+   },
+   {
+    "lat": 38.6691529,
+    "lon": -109.688235,
+    "name": "Brachiosaurus",
+    "type": "attraction"
+   },
+   {
+    "lat": 39.5429984,
+    "lon": -110.6882299,
+    "name": "Nine Mile Canyon Kiosk",
+    "type": "attraction"
+   },
+   {
+    "lat": 38.6164044,
+    "lon": -109.6198851,
+    "name": "Animal sculptures",
+    "type": "artwork"
+   },
+   {
+    "lat": 39.9507194,
+    "lon": -111.2168411,
+    "name": "Old Locomotive 453",
+    "type": "attraction"
+   },
+   {
+    "lat": 40.2789955,
+    "lon": -111.7110414,
+    "name": "Circuitboard Floor - CS Building",
+    "type": "artwork"
+   },
+   {
+    "lat": 40.2778012,
+    "lon": -111.713663,
+    "name": "Couple Speaking",
+    "type": "artwork"
+   },
+   {
+    "lat": 40.2775031,
+    "lon": -111.7137726,
+    "name": "Woman Lounging",
+    "type": "artwork"
+   },
+   {
+    "lat": 40.2779526,
+    "lon": -111.7175761,
+    "name": "Ballerina",
+    "type": "artwork"
+   },
+   {
+    "lat": 40.2792085,
+    "lon": -111.7154011,
+    "name": "Three Dimensional Infinity Symbol",
+    "type": "artwork"
+   },
+   {
+    "lat": 40.280882,
+    "lon": -111.71677,
+    "name": "Roots of Knowledge",
+    "type": "artwork"
+   },
+   {
+    "lat": 38.9912309,
+    "lon": -110.1696035,
+    "name": "Ratio",
+    "type": "artwork"
+   },
+   {
+    "lat": 39.6878543,
+    "lon": -110.854444,
+    "name": "Jesus Christ",
+    "type": "artwork"
+   },
+   {
+    "lat": 40.2369026,
+    "lon": -111.6880263,
+    "ref": "265",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 38.6319316,
+    "lon": -109.66894,
+    "name": "Court Point Overlook",
+    "type": "viewpoint"
+   },
+   {
+    "lat": 38.57621,
+    "lon": -109.551206,
+    "name": "Moab Mural",
+    "type": "artwork"
+   },
+   {
+    "lat": 38.612141,
+    "lon": -109.6422645,
+    "name": "Double Whammy",
+    "type": "attraction"
+   },
+   {
+    "lat": 38.6133372,
+    "lon": -109.6416434,
+    "name": "Body Snatcher",
+    "type": "attraction"
+   },
+   {
+    "lat": 40.1495299,
+    "lon": -111.6469421,
+    "ref": "259",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.277,
+    "lon": -111.7132206,
+    "name": "Gordian Knot",
+    "type": "artwork"
+   },
+   {
+    "lat": 39.9288092,
+    "lon": -111.0802809,
+    "name": "Soldier Summit Historical Marker",
+    "type": "historic/memorial"
+   },
+   {
+    "lat": 40.2393802,
+    "lon": -111.6892148,
+    "name": "Fort Utah",
+    "type": "historic/monument"
+   },
+   {
+    "lat": 38.5734135,
+    "lon": -109.5502759,
+    "name": "Get Your Mind Rolling",
+    "type": "artwork"
+   },
+   {
+    "lat": 38.5731441,
+    "lon": -109.5498227,
+    "name": "Utah Burr",
+    "type": "artwork"
+   },
+   {
+    "lat": 39.5827,
+    "lon": -110.7875366,
+    "ref": "243",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 40.3781042,
+    "lon": -111.833157,
+    "name": "Lehi Sugar Factory Site",
+    "type": "historic/memorial"
+   },
+   {
+    "lat": 40.2764833,
+    "lon": -111.7111771,
+    "name": "Abraham Lincoln",
+    "type": "historic/memorial"
+   },
+   {
+    "lat": 40.3766161,
+    "lon": -111.7966348,
+    "name": "First Free Public School",
+    "type": "historic/memorial"
+   },
+   {
+    "lat": 39.6720832,
+    "lon": -110.8618756,
+    "name": "Historic Marker",
+    "type": "historic/memorial"
+   },
+   {
+    "lat": 40.1402372,
+    "lon": -111.6466757,
+    "ref": "259",
+    "name": "",
+    "type": "motorway_junction"
+   },
+   {
+    "lat": 38.9914425,
+    "lon": -110.1673236,
+    "name": "Elements",
+    "type": "artwork"
+   },
+   {
+    "lat": 40.3761433,
+    "lon": -111.7961626,
+    "name": "Fort Wall at American Fork",
+    "type": "historic/memorial"
+   },
+   {
+    "lat": 38.5649195,
+    "lon": -109.6195877,
+    "ref": "SR 279",
+    "name": "Potash Road",
+    "type": "tertiary"
+   },
+   {
+    "lat": 40.1596418,
+    "lon": -111.6409568,
+    "name": "Legends Motorcycle Museum",
+    "type": "museum"
+   },
+   {
+    "lat": 39.4121301,
+    "lon": -110.4302862,
+    "name": "Horse Canyon Rest Area",
+    "type": "rest_area"
+   },
+   {
+    "lat": 40.1874491,
+    "lon": -111.6404328,
+    "ref": "747",
+    "name": "Flying J Travel Center",
+    "type": "services"
+   },
+   {
+    "lat": 38.995504,
+    "lon": -110.1849304,
+    "ref": "792",
+    "name": "Love's Travel Stop",
+    "type": "services"
+   },
+   {
+    "lat": 38.5730349,
+    "lon": -109.5483474,
+    "name": "Moab Museum",
+    "type": "museum"
+   },
+   {
+    "lat": 38.6709567,
+    "lon": -109.686994,
+    "name": "Interactive Track Museum",
+    "type": "museum"
+   },
+   {
+    "lat": 38.6695271,
+    "lon": -109.6868723,
+    "name": "Moab Giants",
+    "type": "museum"
+   },
+   {
+    "lat": 39.9507255,
+    "lon": -111.2172108,
+    "name": "Tie Fork Rest Area",
+    "type": "rest_area"
+   },
+   {
+    "lat": 38.9852638,
+    "lon": -110.1681959,
+    "name": "Green River \"G\"",
+    "type": "attraction"
+   },
+   {
+    "lat": 40.1632341,
+    "lon": -111.6516661,
+    "ref": "518",
+    "name": "Love's Travel Stop",
+    "type": "services"
+   },
+   {
+    "lat": 40.3886237,
+    "lon": -111.849666,
+    "name": "Hutchings Museum Institute",
+    "type": "museum"
+   },
+   {
+    "lat": 40.3865605,
+    "lon": -111.8421252,
+    "name": "Lehi Outdoor Pool",
+    "type": "attraction"
+   },
+   {
+    "lat": 40.3760389,
+    "lon": -111.7969602,
+    "name": "American Fork DUP Museum",
+    "type": "museum"
+   },
+   {
+    "lat": 39.6818105,
+    "lon": -110.8549498,
+    "name": "Historic CONOCO Station",
+    "type": "attraction"
+   },
+   {
+    "lat": 39.5434011,
+    "lon": -110.6893996,
+    "name": "Miller's Travel Centers",
+    "type": "services"
+   },
+   {
+    "lat": 39.6828063,
+    "lon": -110.8549775,
+    "name": "The Helper Museum",
+    "type": "museum"
+   },
+   {
+    "lat": 38.9379463,
+    "lon": -109.8278322,
+    "name": "Crescent Junction Rest Area",
+    "type": "rest_area"
+   },
+   {
+    "lat": 39.6829544,
+    "lon": -110.8563453,
+    "name": "Western Mining and Railroad Museum",
+    "type": "museum"
+   }
+  ]
+ }
+}
