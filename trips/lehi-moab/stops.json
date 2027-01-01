@@ -1,0 +1,72 @@
+{
+ "utah-lake-sp": {
+  "key": "41a2b8d843|40.23816,-111.73855",
+  "drive_min": 15,
+  "extra_miles": 5.8,
+  "leave_mile": 14.85,
+  "road_ends_m_away": 91
+ },
+ "byu-paleo": {
+  "key": "41a2b8d843|40.25651,-111.65704",
+  "drive_min": 12,
+  "extra_miles": 1.9,
+  "leave_mile": 11.45,
+  "road_ends_m_away": 25
+ },
+ "springville-art": {
+  "key": "41a2b8d843|40.16057,-111.60835",
+  "drive_min": 4,
+  "extra_miles": 0.9,
+  "leave_mile": 20.57,
+  "road_ends_m_away": 39
+ },
+ "krishna": {
+  "key": "41a2b8d843|40.0757,-111.6621",
+  "drive_min": 12,
+  "extra_miles": 4.4,
+  "leave_mile": 22.82,
+  "road_ends_m_away": 24
+ },
+ "thistle-view": {
+  "key": "41a2b8d843|40.0136,-111.4919",
+  "drive_min": 0,
+  "extra_miles": 0,
+  "leave_mile": 35.12,
+  "road_ends_m_away": 0
+ },
+ "fifth-water": {
+  "key": "41a2b8d843|40.08422,-111.35475",
+  "drive_min": 44,
+  "extra_miles": 19.7,
+  "leave_mile": 33.79,
+  "road_ends_m_away": 5
+ },
+ "tie-fork-stop": {
+  "key": "41a2b8d843|39.95073,-111.21721",
+  "drive_min": 1,
+  "extra_miles": 0.2,
+  "leave_mile": 51.75,
+  "road_ends_m_away": 42
+ },
+ "scofield": {
+  "key": "41a2b8d843|39.77838,-111.15424",
+  "drive_min": 84,
+  "extra_miles": 27.4,
+  "leave_mile": 65.95,
+  "road_ends_m_away": 775
+ },
+ "helper-town": {
+  "key": "41a2b8d843|39.68295,-110.85628",
+  "drive_min": 3,
+  "extra_miles": 0.4,
+  "leave_mile": 82.54,
+  "road_ends_m_away": 29
+ },
+ "price-prehistoric": {
+  "key": "41a2b8d843|39.60014,-110.80804",
+  "drive_min": 4,
+  "extra_miles": 0.2,
+  "leave_mile": 89.83,
+  "road_ends_m_away": 29
+ }
+}
