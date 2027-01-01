@@ -165,7 +165,7 @@
    "lead": 0,
    "room": 3,
    "legend": "The sleeping woman is a campfire story written by a BYU professor around 1922, not a Native American tradition. The Park Service documents where it came from.",
-   "text": "The giant on your left is Mount Timpanogos, about eleven thousand seven hundred fifty feet. It's mostly limestone and dolomite, and limestone like this started out at the bottom of warm, shallow seas.\nPeople here will tell you to look for a woman lying on her back along the ridgeline. The legend says she's a heartbroken princess, and plenty of folks grew up hearing it as an old Native American story.\nIt isn't. The National Park Service traces it to a BYU professor named Eugene Roberts, who most likely told it at a bonfire in the early 1920s, the night before a group hike up the mountain. It was such a good story that people took it for the real thing. There are at least a dozen versions now.",
+   "text": "The giant on your left is Mount Timpanogos, about eleven thousand seven hundred fifty feet. It's mostly limestone and dolomite, and limestone like this started out at the bottom of warm, shallow seas.\nPeople here will tell you to look for a woman lying on her back along the ridgeline. There's a legend that goes with her, and plenty of folks grew up hearing it as an old Native American story.\nIt isn't. The National Park Service traces it to a BYU professor named Eugene Roberts, who most likely told it at a bonfire in the early 1920s, the night before a group hike up the mountain. It was such a good story that people took it for the real thing. There are at least a dozen versions now.",
    "sources": [
     [
      "National Park Service: The Legend of Timpanogos",
@@ -596,7 +596,7 @@
    "mile": 107.5,
    "lead": 0.5,
    "room": 4,
-   "text": "Somewhere behind those cliffs is a canyon called Range Creek. In 1951, the Wilcox family bought a ranch there. And all over it were the homes, granaries and rock art of the Fremont people, left the way they were when everyone moved on about seven hundred years ago.\nMost people would've told somebody. Waldo Wilcox mostly just locked the gate and kept people out.\nIn 2001 he sold the ranch so it would be protected, and the state ended up with it. The rest of the world only found out in 2004. By the time Smithsonian wrote about it, archaeologists had already counted nearly three hundred Fremont sites.",
+   "text": "Somewhere behind those cliffs is a canyon called Range Creek. In 1951, the Wilcox family bought a ranch there. And all over it were the homes, granaries and rock art of the Fremont people, left almost untouched since they disappeared from there around 1350.\nMost people would've told somebody. Waldo Wilcox kept his mouth shut and chased off anyone who came poking around.\nIn 2001 he sold the ranch so it would be protected, and the state ended up with it. The rest of the world only found out in 2004. By the time Smithsonian wrote about it, archaeologists had already counted nearly three hundred Fremont sites.",
    "sources": [
     [
      "Smithsonian Magazine: Secrets of the Range Creek Ranch",
@@ -621,7 +621,7 @@
    "mile": 116,
    "lead": 0.5,
    "room": 4,
-   "text": "This was outlaw country. The Wild Bunch used these canyons because nobody could find them in here.\nIn May of 1898, a posse of nine went after one of them, Joe Walker, who'd just raided a ranch. They surrounded his camp in the Book Cliffs while he slept. There was another man sleeping there, so they figured he was Wild Bunch too. Both men were killed.\nThe second man was just a cowboy. He'd shared the wrong campfire.",
+   "text": "This was outlaw country. One of them, Joe Walker, had been stealing from the same ranching family for years.\nIn May of 1898, right after he'd raided them again, a posse of nine tracked him down and circled his camp in the dark. There was a second man with him, so they figured he was one of Butch Cassidy's Wild Bunch too. When it got light, they opened fire. Both men died.\nThe second man was just a cowboy passing through. He'd picked the wrong campfire.",
    "sources": [
     [
      "Utah Division of State History: Gunfights",
@@ -643,7 +643,7 @@
    ],
    "lead": 1.5,
    "room": 1.5,
-   "text": "Coming up on the right, where we cross the Price River: what's left of Woodside. In 1910, over three hundred people lived here.\nThe railroad drilled a well for water in the 1880s and hit gas instead. Carbon dioxide, the same thing that's in a can of soda. It turned into a cold water geyser, and in the 1940s the owners fenced it up and sold it to tourists. At its best it shot seventy five feet.\nThe cafe and store burned around 1970. It's private property, so just wave.",
+   "text": "Coming up on the right, where we cross the Price River: what's left of Woodside. In 1910, over three hundred people lived here.\nThe railroad dug a well here in the 1880s. Later on, it started bubbling with carbon dioxide, the same gas that's in a can of soda. Somebody turned that into a cold water geyser, and by the 1940s it was a little tourist stop with a cafe. At its best it shot seventy five feet.\nThe cafe and store burned around 1970. It's private property, so just wave.",
    "sources": [
     [
      "Historical Marker Database: Woodside",
@@ -672,7 +672,7 @@
    "mile": 137,
    "lead": 0.5,
    "room": 3,
-   "text": "Out to your right, the land is slowly rising into something called the San Rafael Swell. Picture a giant blister in the rock, about seventy five miles long and forty wide. It was pushed up from below, and then the top wore off.\nWhen they built Interstate 70 through it, the gap they used was only a few feet wide in places. They blasted it big enough for four lanes, and opened the road in 1970. If you went west on 70 from Green River, you'd go over a hundred miles with no services at all. Luckily, we're going east.",
+   "text": "Out to your right, the land is slowly rising into something called the San Rafael Swell. Picture a giant blister in the rock, about seventy five miles long and forty wide. It was pushed up from below, and then the top wore off.\nWhen they built Interstate 70 through it, the gap they used was only a few feet wide in places. The road opened in 1970, and they eventually carved that gap out wide enough for four lanes. If you went west on 70 from Green River, you'd go over a hundred miles with no services at all. Luckily, we're going east.",
    "sources": [
     [
      "Utah Division of State History: Interstate 70",
@@ -729,7 +729,7 @@
    "mile": 152.4,
    "lead": 0,
    "room": 2,
-   "text": "We're about to cross the Green River. In May of 1869, John Wesley Powell and nine other men pushed off in four wooden boats, way upstream in Wyoming. Powell had one arm.\nThey were headed for the Grand Canyon, down rivers nobody had properly mapped. In July, just upstream from here, he wrote that they were minded to call one stretch the Canyon of Desolation. That's still its name.\nNear the end, three of the men decided they'd had enough and walked out. They were never seen again.",
+   "text": "We're about to cross the Green River. In May of 1869, John Wesley Powell and nine other men pushed off in four wooden boats, way upstream in Wyoming. Powell had one arm.\nThey were out to survey the canyons, all the way down the Green and the Colorado. In July, just upstream from here, he wrote that they were minded to call one stretch the Canyon of Desolation. That's still its name.\nNear the end, three of the men took a look at one more rapid, decided it was too dangerous, and left. They were never seen again.",
    "sources": [
     [
      "Utah Geological Survey: Powell's 1869 river journey",
@@ -763,7 +763,7 @@
    "mile": 157,
    "lead": 0,
    "room": 3,
-   "text": "Off to the right, in all that empty, is an old missile launch site. Starting in 1964, the Air Force fired test rockets called Athenas from here, and aimed them at White Sands, New Mexico, over four hundred miles away. People in Green River and Moab would stay up late to watch.\nOn July 11th, 1970, one of them didn't stop at New Mexico. It sailed right over it, crossed the border, and came down in Durango, Mexico. With a little bit of radioactive cobalt on board. Henry Kissinger had to tell the president.\nSo yes. Green River, Utah once accidentally launched a missile at Mexico. Mexico was surprisingly nice about it.",
+   "text": "Off to the right, in all that empty, is an old missile launch site. Starting in 1964, the Air Force fired test rockets called Athenas from here, and aimed them at White Sands, New Mexico, over four hundred miles away. People in Green River and Moab would stay up late to watch.\nOn July 11th, 1970, one of them didn't stop at New Mexico. It sailed right over it, crossed the border, and came down in Durango, Mexico. With a little bit of radioactive cobalt on board. Henry Kissinger had to tell the president.\nMexico was not thrilled. It took until October, and a train, to haul out the contaminated dirt.\nSo yes. Green River, Utah once accidentally launched a missile into Mexico.",
    "sources": [
     [
      "White Sands Missile Range Museum: An Athena missile went deep into Mexico",
@@ -959,7 +959,7 @@
    ],
    "lead": 1.55,
    "room": 0.7,
-   "text": "The entrance to Arches is coming up on the left. In 1956 and 57, there was a seasonal ranger here named Edward Abbey, living in a little tin government trailer near Balanced Rock. He wrote a book about it called Desert Solitaire, and a lot of people have moved to the desert because of it.\nIf you're going in now, get in the left lane.",
+   "text": "The entrance to Arches is coming up on the left. In 1956 and 57, there was a seasonal ranger here named Edward Abbey, living in a little tin government trailer near Balanced Rock. He wrote a book about it called Desert Solitaire.\nIf you're going in now, get in the left lane.",
    "sources": [
     [
      "National Park Service: Edward Abbey",
@@ -974,7 +974,7 @@
    "mile": 201.5,
    "lead": 0.6,
    "room": 1.1,
-   "text": "This is where that uranium pile was. And the reason Moab boomed is mostly one guy. Charlie Steen was a broke geologist, with a wife and four boys living in a tiny trailer and a tar paper shack. Every other prospector had a Geiger counter. He couldn't show you one.\nOn July 6th, 1952, he hit one of the richest uranium deposits in the country. It shipped a million dollars of ore in six months.",
+   "text": "This is where that uranium pile was. The big name around here was Charlie Steen, a geologist who got fired and blacklisted by the oil business. He moved his wife and four boys into tiny trailers and tar paper shacks and went looking for uranium. Most prospectors had a Geiger counter. He didn't own one.\nOn July 6th, 1952, he hit the biggest deposit of high grade uranium in the country. The mine shipped over a million dollars of ore in six months.",
    "sources": [
     [
      "Utah Division of State History: Utah's Uranium Boom",
@@ -989,7 +989,7 @@
    "mile": 203.2,
    "lead": 0.5,
    "room": 1.1,
-   "text": "That's the Colorado River. Latter-day Saint missionaries built a stone fort near here in 1855. This was Ute homeland, and that September the Utes attacked. Three missionaries were killed, and the rest went home. Settlers didn't come back to stay for over twenty years.\nThe name Moab is out of the Bible, a land beyond the Jordan. Later, fifty nine people signed a petition to change it to Vina. They lost.",
+   "text": "That's the Colorado River. Latter-day Saint missionaries built a stone fort near here in 1855. This was Ute homeland, and that September the Utes attacked. Three missionaries were killed, and the rest left. Settlers didn't come back to stay for over twenty years.\nThe name Moab is out of the Bible, a land beyond the Jordan. Later, fifty nine people signed a petition to change it to Vina. They lost.",
    "sources": [
     [
      "Utah Division of State History: The Founding of Moab",
@@ -1054,7 +1054,7 @@
    "dogs": "unknown",
    "dogs_note": "No dog policy posted. Plan on dogs not being allowed inside.",
    "road": "Paved.",
-   "exit": "I-15 exit 265, then east through Provo to 1683 N Canyon Road.",
+   "exit": "I-15 exit 269, then east into Provo to 1683 N Canyon Road.",
    "checked": "Jan 2027",
    "sources": [
     [
