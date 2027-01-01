@@ -68,5 +68,103 @@
   "extra_miles": 0.2,
   "leave_mile": 89.83,
   "road_ends_m_away": 29
+ },
+ "jurassic": {
+  "key": "41a2b8d843|39.3206,-110.6887",
+  "drive_min": 170,
+  "extra_miles": 51.1,
+  "leave_mile": 90.9,
+  "road_ends_m_away": 20
+ },
+ "powell-museum": {
+  "key": "41a2b8d843|38.99402,-110.14119",
+  "drive_min": 7,
+  "extra_miles": 0.6,
+  "leave_mile": 152.55,
+  "road_ends_m_away": 32
+ },
+ "green-river-park": {
+  "key": "41a2b8d843|38.9899,-110.154",
+  "drive_min": 10,
+  "extra_miles": 1.4,
+  "leave_mile": 152.55,
+  "road_ends_m_away": 2
+ },
+ "crystal-geyser-stop": {
+  "key": "41a2b8d843|38.93837,-110.1354",
+  "drive_min": 174,
+  "extra_miles": 12.8,
+  "leave_mile": 156.56,
+  "road_ends_m_away": 47
+ },
+ "goblin-valley": {
+  "key": "41a2b8d843|38.5737,-110.7071",
+  "drive_min": 113,
+  "extra_miles": 89.1,
+  "leave_mile": 149.67,
+  "road_ends_m_away": 1
+ },
+ "sego-stop": {
+  "key": "41a2b8d843|39.0181,-109.7104",
+  "drive_min": 33,
+  "extra_miles": 19.3,
+  "leave_mile": 173.95,
+  "road_ends_m_away": 7
+ },
+ "mill-canyon": {
+  "key": "41a2b8d843|38.7271,-109.7224",
+  "drive_min": 1,
+  "extra_miles": 0,
+  "leave_mile": 190.09,
+  "road_ends_m_away": 5
+ },
+ "dead-horse-stop": {
+  "key": "41a2b8d843|38.4824,-109.7393",
+  "drive_min": 97,
+  "extra_miles": 43,
+  "leave_mile": 194.47,
+  "road_ends_m_away": 50
+ },
+ "island-sky": {
+  "key": "41a2b8d843|38.4599,-109.821",
+  "drive_min": 76,
+  "extra_miles": 42.8,
+  "leave_mile": 194.47,
+  "road_ends_m_away": 34
+ },
+ "moab-giants-stop": {
+  "key": "41a2b8d843|38.66914,-109.68676",
+  "drive_min": 0,
+  "extra_miles": 0,
+  "leave_mile": 194.67,
+  "road_ends_m_away": 188
+ },
+ "arches-park": {
+  "key": "41a2b8d843|38.6881,-109.537",
+  "drive_min": 52,
+  "extra_miles": 24.7,
+  "leave_mile": 200.9,
+  "road_ends_m_away": 24
+ },
+ "corona": {
+  "key": "41a2b8d843|38.57482,-109.63251",
+  "drive_min": 49,
+  "extra_miles": 19.8,
+  "leave_mile": 201.37,
+  "road_ends_m_away": 2
+ },
+ "moab-museum-stop": {
+  "key": "41a2b8d843|38.57309,-109.54835",
+  "drive_min": 1,
+  "extra_miles": 0.2,
+  "leave_mile": 205.49,
+  "road_ends_m_away": 13
+ },
+ "hole-rock": {
+  "key": "41a2b8d843|38.39083,-109.45435",
+  "drive_min": 42,
+  "extra_miles": 31,
+  "leave_mile": 205.44,
+  "road_ends_m_away": 28
  }
 }
