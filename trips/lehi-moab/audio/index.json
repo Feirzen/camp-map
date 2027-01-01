@@ -10,9 +10,9 @@
   "bytes": 120620
  },
  "timpanogos": {
-  "file": "timpanogos-50698397.mp3",
-  "secs": 44.6,
-  "bytes": 267932
+  "file": "timpanogos-99a18be8.mp3",
+  "secs": 43.5,
+  "bytes": 261884
  },
  "geneva": {
   "file": "geneva-7f828dd8.mp3",
@@ -125,9 +125,9 @@
   "bytes": 202124
  },
  "range-creek": {
-  "file": "range-creek-dd2fd05b.mp3",
-  "secs": 40.0,
-  "bytes": 240716
+  "file": "range-creek-5368250e.mp3",
+  "secs": 42.2,
+  "bytes": 253532
  },
  "quiet-desert": {
   "file": "quiet-desert-49ec2ff1.mp3",
@@ -135,14 +135,14 @@
   "bytes": 28316
  },
  "joe-walker": {
-  "file": "joe-walker-0263a448.mp3",
-  "secs": 26.6,
-  "bytes": 160364
+  "file": "joe-walker-7ae39756.mp3",
+  "secs": 29.4,
+  "bytes": 176924
  },
  "woodside": {
-  "file": "woodside-67af7378.mp3",
-  "secs": 32.8,
-  "bytes": 197372
+  "file": "woodside-a8e65ccf.mp3",
+  "secs": 33.9,
+  "bytes": 203708
  },
  "quiet-swell": {
   "file": "quiet-swell-bfd7fb29.mp3",
@@ -150,9 +150,9 @@
   "bytes": 29756
  },
  "swell": {
-  "file": "swell-93d1c784.mp3",
-  "secs": 33.6,
-  "bytes": 202124
+  "file": "swell-4edb3031.mp3",
+  "secs": 34.8,
+  "bytes": 209612
  },
  "green-river": {
   "file": "green-river-aec97c6e.mp3",
@@ -165,9 +165,9 @@
   "bytes": 56540
  },
  "powell": {
-  "file": "powell-885f9413.mp3",
-  "secs": 31.2,
-  "bytes": 187724
+  "file": "powell-37c342e0.mp3",
+  "secs": 33.8,
+  "bytes": 203708
  },
  "crystal-geyser": {
   "file": "crystal-geyser-16730760.mp3",
@@ -175,9 +175,9 @@
   "bytes": 114284
  },
  "athena": {
-  "file": "athena-be37a13b.mp3",
-  "secs": 42.7,
-  "bytes": 256988
+  "file": "athena-366e2eec.mp3",
+  "secs": 47.0,
+  "bytes": 282908
  },
  "quiet-i70": {
   "file": "quiet-i70-63eb1bf9.mp3",
@@ -230,19 +230,19 @@
   "bytes": 107372
  },
  "arches": {
-  "file": "arches-606942b0.mp3",
-  "secs": 20.9,
-  "bytes": 126236
+  "file": "arches-3be5502a.mp3",
+  "secs": 18.1,
+  "bytes": 109244
  },
  "uranium-king": {
-  "file": "uranium-king-ce536455.mp3",
-  "secs": 27.5,
-  "bytes": 165692
+  "file": "uranium-king-df7ea98d.mp3",
+  "secs": 31.0,
+  "bytes": 186572
  },
  "moab-name": {
-  "file": "moab-name-0adb043c.mp3",
-  "secs": 26.9,
-  "bytes": 161948
+  "file": "moab-name-edadb541.mp3",
+  "secs": 26.7,
+  "bytes": 160508
  },
  "outro": {
   "file": "outro-48a0123b.mp3",
