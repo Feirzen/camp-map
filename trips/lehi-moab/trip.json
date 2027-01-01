@@ -1,0 +1,7 @@
+{
+ "id": "lehi-moab",
+ "waypoints": [
+  {"name": "Lehi Main Street", "lon": -111.8480, "lat": 40.3880},
+  {"name": "Moab, Main and Center", "lon": -109.5498, "lat": 38.5733}
+ ]
+}
