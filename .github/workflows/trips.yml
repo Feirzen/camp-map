@@ -52,6 +52,7 @@ jobs:
             node tools/trips/route.mjs "$id"
             node tools/trips/places.mjs "$id"
             node tools/trips/stops.mjs "$id"
+            if [ "$(jq '.tracks // [] | length' "$d/trip.json")" = 0 ]; then echo "No tracks yet: saved the road and places only"; continue; fi
             python3 tools/trips/voice.py "$id" ~/kokoro/kokoro-v1.0.onnx ~/kokoro/voices-v1.0.bin
             node tools/trips/build.mjs "$id"
             node tools/trips/check.mjs "$id" --show
