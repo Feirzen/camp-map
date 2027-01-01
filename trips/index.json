@@ -1,0 +1,30 @@
+[
+ {
+  "id": "lehi-moab",
+  "name": "Lehi to Moab",
+  "from": "Lehi",
+  "to": "Moab",
+  "miles": 205.5,
+  "minutes": 205,
+  "scenes": [
+   [
+    0,
+    "valley"
+   ],
+   [
+    27,
+    "canyon"
+   ],
+   [
+    88,
+    "desert"
+   ],
+   [
+    176,
+    "redrock"
+   ]
+  ],
+  "stories": 39,
+  "detours": 24
+ }
+]

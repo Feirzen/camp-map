@@ -1,0 +1,257 @@
+{
+ "intro": {
+  "file": "intro-caa48d63.mp3",
+  "secs": 20.6,
+  "bytes": 124220
+ },
+ "roller-mills": {
+  "file": "roller-mills-0b15e947.mp3",
+  "secs": 20.0,
+  "bytes": 120620
+ },
+ "timpanogos": {
+  "file": "timpanogos-50698397.mp3",
+  "secs": 44.6,
+  "bytes": 267932
+ },
+ "geneva": {
+  "file": "geneva-7f828dd8.mp3",
+  "secs": 35.2,
+  "bytes": 212060
+ },
+ "lake-monster": {
+  "file": "lake-monster-3c56843d.mp3",
+  "secs": 40.0,
+  "bytes": 240572
+ },
+ "the-y": {
+  "file": "the-y-d4166261.mp3",
+  "secs": 17.8,
+  "bytes": 107516
+ },
+ "fort-utah": {
+  "file": "fort-utah-c18c112f.mp3",
+  "secs": 40.0,
+  "bytes": 240572
+ },
+ "fault": {
+  "file": "fault-4036da47.mp3",
+  "secs": 22.7,
+  "bytes": 136748
+ },
+ "turn-us6": {
+  "file": "turn-us6-dff81e53.mp3",
+  "secs": 9.5,
+  "bytes": 57692
+ },
+ "spanish-fork": {
+  "file": "spanish-fork-78b9391e.mp3",
+  "secs": 37.3,
+  "bytes": 224300
+ },
+ "wind-farm": {
+  "file": "wind-farm-700dd4db.mp3",
+  "secs": 21.2,
+  "bytes": 127532
+ },
+ "thistle": {
+  "file": "thistle-b414b3f5.mp3",
+  "secs": 59.2,
+  "bytes": 355628
+ },
+ "us6-safety": {
+  "file": "us6-safety-87faeb3a.mp3",
+  "secs": 26.7,
+  "bytes": 160940
+ },
+ "quiet-canyon": {
+  "file": "quiet-canyon-acd15b81.mp3",
+  "secs": 2.8,
+  "bytes": 17516
+ },
+ "tie-fork": {
+  "file": "tie-fork-1c8f03d3.mp3",
+  "secs": 26.3,
+  "bytes": 158492
+ },
+ "the-grade": {
+  "file": "the-grade-6c1756e3.mp3",
+  "secs": 19.8,
+  "bytes": 119324
+ },
+ "soldier-summit": {
+  "file": "soldier-summit-2029033d.mp3",
+  "secs": 61.3,
+  "bytes": 368300
+ },
+ "winter-quarters": {
+  "file": "winter-quarters-4f6f1438.mp3",
+  "secs": 36.7,
+  "bytes": 220988
+ },
+ "quiet-price": {
+  "file": "quiet-price-c758a93e.mp3",
+  "secs": 6.0,
+  "bytes": 36668
+ },
+ "butch-cassidy": {
+  "file": "butch-cassidy-b588fd21.mp3",
+  "secs": 34.1,
+  "bytes": 205148
+ },
+ "castle-gate": {
+  "file": "castle-gate-9351081c.mp3",
+  "secs": 39.1,
+  "bytes": 235388
+ },
+ "helper": {
+  "file": "helper-133367f6.mp3",
+  "secs": 40.1,
+  "bytes": 241148
+ },
+ "price-museum": {
+  "file": "price-museum-9880e5e6.mp3",
+  "secs": 16.6,
+  "bytes": 100172
+ },
+ "last-gas": {
+  "file": "last-gas-2e249783.mp3",
+  "secs": 16.7,
+  "bytes": 100892
+ },
+ "book-cliffs": {
+  "file": "book-cliffs-5f479a1a.mp3",
+  "secs": 33.6,
+  "bytes": 202124
+ },
+ "range-creek": {
+  "file": "range-creek-dd2fd05b.mp3",
+  "secs": 40.0,
+  "bytes": 240716
+ },
+ "quiet-desert": {
+  "file": "quiet-desert-49ec2ff1.mp3",
+  "secs": 4.6,
+  "bytes": 28316
+ },
+ "joe-walker": {
+  "file": "joe-walker-0263a448.mp3",
+  "secs": 26.6,
+  "bytes": 160364
+ },
+ "woodside": {
+  "file": "woodside-67af7378.mp3",
+  "secs": 32.8,
+  "bytes": 197372
+ },
+ "quiet-swell": {
+  "file": "quiet-swell-bfd7fb29.mp3",
+  "secs": 4.9,
+  "bytes": 29756
+ },
+ "swell": {
+  "file": "swell-93d1c784.mp3",
+  "secs": 33.6,
+  "bytes": 202124
+ },
+ "green-river": {
+  "file": "green-river-aec97c6e.mp3",
+  "secs": 31.1,
+  "bytes": 187292
+ },
+ "turn-i70": {
+  "file": "turn-i70-230dc2ad.mp3",
+  "secs": 9.3,
+  "bytes": 56540
+ },
+ "powell": {
+  "file": "powell-885f9413.mp3",
+  "secs": 31.2,
+  "bytes": 187724
+ },
+ "crystal-geyser": {
+  "file": "crystal-geyser-16730760.mp3",
+  "secs": 19.0,
+  "bytes": 114284
+ },
+ "athena": {
+  "file": "athena-be37a13b.mp3",
+  "secs": 42.7,
+  "bytes": 256988
+ },
+ "quiet-i70": {
+  "file": "quiet-i70-63eb1bf9.mp3",
+  "secs": 4.7,
+  "bytes": 28604
+ },
+ "sego": {
+  "file": "sego-69809097.mp3",
+  "secs": 34.1,
+  "bytes": 204860
+ },
+ "turn-191": {
+  "file": "turn-191-7ba0f517.mp3",
+  "secs": 9.7,
+  "bytes": 58844
+ },
+ "tailings": {
+  "file": "tailings-cb12c09c.mp3",
+  "secs": 28.2,
+  "bytes": 169580
+ },
+ "la-sals": {
+  "file": "la-sals-054110ff.mp3",
+  "secs": 31.9,
+  "bytes": 192332
+ },
+ "dino-tracks": {
+  "file": "dino-tracks-627528a1.mp3",
+  "secs": 32.8,
+  "bytes": 197372
+ },
+ "movies": {
+  "file": "movies-b1cc273d.mp3",
+  "secs": 19.5,
+  "bytes": 117452
+ },
+ "dead-horse": {
+  "file": "dead-horse-bcaf5cab.mp3",
+  "secs": 43.3,
+  "bytes": 260156
+ },
+ "salt": {
+  "file": "salt-b3bc6ab2.mp3",
+  "secs": 26.3,
+  "bytes": 158636
+ },
+ "moab-fault": {
+  "file": "moab-fault-fef71bac.mp3",
+  "secs": 17.8,
+  "bytes": 107372
+ },
+ "arches": {
+  "file": "arches-606942b0.mp3",
+  "secs": 20.9,
+  "bytes": 126236
+ },
+ "uranium-king": {
+  "file": "uranium-king-ce536455.mp3",
+  "secs": 27.5,
+  "bytes": 165692
+ },
+ "moab-name": {
+  "file": "moab-name-0adb043c.mp3",
+  "secs": 26.9,
+  "bytes": 161948
+ },
+ "outro": {
+  "file": "outro-48a0123b.mp3",
+  "secs": 15.9,
+  "bytes": 95852
+ },
+ "off-track": {
+  "file": "off-track-0800ec87.mp3",
+  "secs": 9.6,
+  "bytes": 57980
+ }
+}

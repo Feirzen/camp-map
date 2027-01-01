@@ -49,11 +49,11 @@
   "road_ends_m_away": 42
  },
  "scofield": {
-  "key": "41a2b8d843|39.77838,-111.15424",
-  "drive_min": 84,
-  "extra_miles": 27.4,
+  "key": "41a2b8d843|39.7909,-111.129",
+  "drive_min": 30,
+  "extra_miles": 21.6,
   "leave_mile": 65.95,
-  "road_ends_m_away": 775
+  "road_ends_m_away": 24
  },
  "helper-town": {
   "key": "41a2b8d843|39.68295,-110.85628",
