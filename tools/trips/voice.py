@@ -5,7 +5,7 @@ Setup, once: pip install kokoro-onnx soundfile, install ffmpeg, and download kok
 from github.com/thewh1teagle/kokoro-onnx (release model-files-v1.0). The "Build trips" Action does all this by itself.
 Run: python3 tools/trips/voice.py <trip id> <model.onnx> <voices.bin>
 Words it says wrong: add a respelling to "say" in the trip (or tools/trips/defaults.json). Only the voice sees it."""
-import hashlib, json, pathlib, subprocess, sys, tempfile
+import hashlib, json, pathlib, re, subprocess, sys, tempfile
 here = pathlib.Path(__file__).resolve().parent
 root = here.parent.parent / "trips" / sys.argv[1]
 base, trip = json.loads((here / "defaults.json").read_text()), json.loads((root / "trip.json").read_text())
@@ -13,10 +13,24 @@ voice, speed = trip.get("voice", base["voice"]), trip.get("speed", base["speed"]
 say = {**base["say"], **trip.get("say", {})}
 lines = {t["id"]: t["text"] for t in trip["tracks"]}
 lines["off-track"] = trip.get("offTrack", base["offTrack"])
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+def two(n): return ONES[n] if n < 20 else TENS[n // 10] + (" " + ONES[n % 10] if n % 10 else "")
+def year(m):                                             # 1776 is "seventeen seventy six", 1870s is "eighteen seventies"
+    hi, lo, s = int(m[1]), int(m[2]), m[3]
+    w = two(hi) + " " + ("hundred" if lo == 0 else "oh " + ONES[lo] if lo < 10 else two(lo))
+    return (w[:-1] + "ies" if w.endswith("y") else w + "s") if s else w
+def road(m): return m[1] + two(int(m[2][0])) + " " + (("oh " + ONES[int(m[2][1:])]) if 0 < int(m[2][1:]) < 10 else two(int(m[2][1:])))   # exit 182 is "one eighty two"
 def spoken(t):
     for a in sorted(say, key=len, reverse=True): t = t.replace(a, say[a])
-    return t
+    t = re.sub(r"\b(1[5-9])(\d\d)(s?)\b", year, t)
+    return re.sub(r"((?:[Ee]xit|U\.S\.|Route) )(\d{3})\b", road, t)
 out = root / "audio"; out.mkdir(exist_ok=True)
+if "--words" in sys.argv:                                # just show what the voice will be given, and how it will say it
+    from kokoro_onnx.tokenizer import Tokenizer
+    tk = Tokenizer()
+    for i, t in lines.items(): print(f"[{i}] {spoken(t)}\n    {tk.phonemize(spoken(t), 'en-us')}")
+    sys.exit()
 index, kokoro, made = {}, None, 0
 for id_, text in lines.items():
     words = spoken(text)

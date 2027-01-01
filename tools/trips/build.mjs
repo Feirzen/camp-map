@@ -36,7 +36,7 @@ const LEAD = { intro: 0, turn: 2, quiet: 0, outro: 0.5, detour: 5 }, ROOM = { in
 const tracks = trip.tracks.map(t => {
   const what = `track "${t.id}"`, a = audio[t.id];
   need(a, `${what}: no recording yet. Run voice.py`); need(t.title && t.text && t.kind, `${what}: needs title, kind and text`);
-  need(["intro", "turn", "quiet", "outro"].includes(t.kind) || t.sources?.length, `${what}: every story needs at least one source`);
+  need(["intro", "turn", "quiet", "heads", "outro"].includes(t.kind) || t.sources?.length, `${what}: every story needs at least one source`);
   need(t.kind !== "legend" || t.legend, `${what}: say what is story and what is documented in "legend"`);
   const mile = mileOf(t, what), start = Math.max(0, mile - (t.lead ?? LEAD[t.kind] ?? 1)), until = Math.min(route.miles, Math.max(start + 0.2, start + (t.room ?? ROOM[t.kind] ?? 3)));
   const r = n => +n.toFixed(2);
@@ -60,7 +60,7 @@ const guide = { id, name: trip.name, from: trip.from, to: trip.to, summary: trip
 writeFileSync(new URL("guide.json", dir), JSON.stringify(guide) + "\n");
 const list = readdirSync(root, { withFileTypes: true }).filter(x => x.isDirectory() && existsSync(new URL(`${x.name}/guide.json`, root))).map(x => {
   const g = J(new URL(`${x.name}/guide.json`, root));
-  return { id: g.id, name: g.name, from: g.from, to: g.to, miles: g.miles, minutes: g.minutes, scenes: g.scenes, stories: g.tracks.filter(t => !["turn", "quiet", "intro", "outro"].includes(t.kind)).length, detours: g.detours.length };
+  return { id: g.id, name: g.name, from: g.from, to: g.to, miles: g.miles, minutes: g.minutes, scenes: g.scenes, stories: g.tracks.filter(t => !["turn", "quiet", "heads", "intro", "outro"].includes(t.kind)).length, detours: g.detours.length };
 });
 writeFileSync(new URL("index.json", root), JSON.stringify(list, null, 1) + "\n");
 console.log(id, "built:", tracks.length, "tracks,", detours.length, "stops,", guide.line.length, "road points,", (tracks.reduce((a, t) => a + t.bytes, 0) / 1e6).toFixed(1), "MB of audio");

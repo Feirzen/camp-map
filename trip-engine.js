@@ -147,7 +147,7 @@ class TripEngine {
 
   // what's coming: for the driving screen
   nextTurn() { return this.mile == null ? null : this.tracks.find(t => t.kind === "turn" && t.mile > this.mile) || null; }
-  nextStory() { return this.mile == null ? null : this.tracks.find(t => t.kind !== "turn" && t.kind !== "quiet" && !t.manual && !this.done.has(t.id) && t.start > this.mile) || null; }
+  nextStory() { return this.mile == null ? null : this.tracks.find(t => t.kind !== "turn" && t.kind !== "quiet" && t.kind !== "heads" && !t.manual && !this.done.has(t.id) && t.start > this.mile) || null; }
   nextDetour(within = 8) { return this.mile == null ? null : (this.g.detours || []).find(d => d.mile > this.mile && d.mile - this.mile <= within) || null; }
 }
 root.TripEngine = TripEngine;

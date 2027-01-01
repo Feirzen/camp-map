@@ -551,6 +551,461 @@
      "https://eastern.usu.edu/prehistoric-museum/visit/admission"
     ]
    ]
+  },
+  {
+   "id": "last-gas",
+   "kind": "heads",
+   "title": "Gas check",
+   "mile": 95.6,
+   "lead": 0.4,
+   "room": 2.2,
+   "text": "Quick gas check. Wellington is the last town for a while. It's a little over fifty miles of mostly nothing from here to Green River, and your phone may lose signal. That's fine, I don't need it. If you're under half a tank, or anybody needs a bathroom, now's the time.",
+   "sources": []
+  },
+  {
+   "id": "book-cliffs",
+   "kind": "geology",
+   "title": "The Book Cliffs",
+   "mile": 101.5,
+   "lead": 1,
+   "room": 3,
+   "text": "That long wall on your left is the Book Cliffs, and it'll keep you company for the next seventy miles. They run about two hundred fifty miles, from back near Helper to Grand Junction, Colorado. The name comes from the sandstone caps. From far off they look like a shelf of books.\nThe soft gray stuff at the bottom is the good part. It's called Mancos Shale, and it's old sea mud. In the time of the dinosaurs, a shallow ocean ran up the middle of North America, from the Gulf of Mexico to the Yukon. You're driving across the bottom of it.",
+   "sources": [
+    [
+     "USGS: The Mesaverde Group at Sunnyside, Utah (PDF)",
+     "https://pubs.usgs.gov/of/1960/0018/report.pdf"
+    ],
+    [
+     "National Park Service: rock layers, Book Cliffs",
+     "https://www.nps.gov/cany/learn/nature/mesaverde.htm"
+    ],
+    [
+     "Wikipedia: Book Cliffs",
+     "https://en.wikipedia.org/wiki/Book_Cliffs"
+    ],
+    [
+     "Wikipedia: Mancos Shale",
+     "https://en.wikipedia.org/wiki/Mancos_Shale"
+    ]
+   ]
+  },
+  {
+   "id": "range-creek",
+   "kind": "history",
+   "title": "The rancher who kept a secret",
+   "mile": 107.5,
+   "lead": 0.5,
+   "room": 4,
+   "text": "Somewhere behind those cliffs is a canyon called Range Creek. In 1951, the Wilcox family bought a ranch there. And all over it were the homes, granaries and rock art of the Fremont people, left the way they were when everyone moved on about seven hundred years ago.\nMost people would've told somebody. Waldo Wilcox mostly just locked the gate and kept people out.\nIn 2001 he sold the ranch so it would be protected, and the state ended up with it. The rest of the world only found out in 2004. By the time Smithsonian wrote about it, archaeologists had already counted nearly three hundred Fremont sites.",
+   "sources": [
+    [
+     "Smithsonian Magazine: Secrets of the Range Creek Ranch",
+     "https://www.smithsonianmag.com/history/secrets-of-the-range-creek-ranch-110879163/"
+    ]
+   ]
+  },
+  {
+   "id": "quiet-desert",
+   "kind": "quiet",
+   "title": "Long straight road",
+   "mile": 110.5,
+   "lead": 0,
+   "room": 3,
+   "text": "I'll leave you alone for a few minutes. This is a good stretch for your own music.",
+   "sources": []
+  },
+  {
+   "id": "joe-walker",
+   "kind": "history",
+   "title": "The wrong cowboy",
+   "mile": 116,
+   "lead": 0.5,
+   "room": 4,
+   "text": "This was outlaw country. The Wild Bunch used these canyons because nobody could find them in here.\nIn May of 1898, a posse of nine went after one of them, Joe Walker, who'd just raided a ranch. They surrounded his camp in the Book Cliffs while he slept. There was another man sleeping there, so they figured he was Wild Bunch too. Both men were killed.\nThe second man was just a cowboy. He'd shared the wrong campfire.",
+   "sources": [
+    [
+     "Utah Division of State History: Gunfights",
+     "https://historytogo.utah.gov/gunfights/"
+    ],
+    [
+     "Price City: cemetery walk (PDF)",
+     "https://www.priceutah.gov/uploads/1/1/9/7/119716550/price_city_cemetery_walk_packet.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "woodside",
+   "kind": "odd",
+   "title": "The gas station with its own geyser",
+   "at": [
+    39.26681,
+    -110.34654
+   ],
+   "lead": 1.5,
+   "room": 1.5,
+   "text": "Coming up on the right, where we cross the Price River: what's left of Woodside. In 1910, over three hundred people lived here.\nThe railroad drilled a well for water in the 1880s and hit gas instead. Carbon dioxide, the same thing that's in a can of soda. It turned into a cold water geyser, and in the 1940s the owners fenced it up and sold it to tourists. At its best it shot seventy five feet.\nThe cafe and store burned around 1970. It's private property, so just wave.",
+   "sources": [
+    [
+     "Historical Marker Database: Woodside",
+     "https://www.hmdb.org/m.asp?m=131511"
+    ],
+    [
+     "Wikipedia: Woodside, Utah",
+     "https://en.wikipedia.org/wiki/Woodside,_Utah"
+    ]
+   ]
+  },
+  {
+   "id": "quiet-swell",
+   "kind": "quiet",
+   "title": "More desert",
+   "mile": 131,
+   "lead": 0,
+   "room": 4,
+   "text": "Nothing from me for a bit. Look around. Almost nobody lives out here.",
+   "sources": []
+  },
+  {
+   "id": "swell",
+   "kind": "geology",
+   "title": "The Swell",
+   "mile": 137,
+   "lead": 0.5,
+   "room": 3,
+   "text": "Out to your right, the land is slowly rising into something called the San Rafael Swell. Picture a giant blister in the rock, about seventy five miles long and forty wide. It was pushed up from below, and then the top wore off.\nWhen they built Interstate 70 through it, the gap they used was only a few feet wide in places. They blasted it big enough for four lanes, and opened the road in 1970. If you went west on 70 from Green River, you'd go over a hundred miles with no services at all. Luckily, we're going east.",
+   "sources": [
+    [
+     "Utah Division of State History: Interstate 70",
+     "https://historytogo.utah.gov/interstate-70/"
+    ],
+    [
+     "Wikipedia: San Rafael Swell",
+     "https://en.wikipedia.org/wiki/San_Rafael_Swell"
+    ]
+   ]
+  },
+  {
+   "id": "green-river",
+   "kind": "detour",
+   "title": "Green River: food, gas, melons",
+   "mile": 142,
+   "lead": 0.5,
+   "room": 3,
+   "text": "In about ten minutes we'll hit Green River. It's the last real stop for gas and food before Moab, about fifty miles on. Take exit 160 when we get there.\nThis is melon country. A man nicknamed Melon Brown was testing them here by 1900. Hot days and cool nights make them sweet. They still throw Melon Days every September, and it's more than a hundred years old.\nThere's also a river history museum named for John Wesley Powell, and I'll tell you about him in a minute.",
+   "sources": [
+    [
+     "Utah History Encyclopedia: Green River",
+     "https://www.uen.org/utah_history_encyclopedia/g/GREEN_RIVER_TOWN.shtml"
+    ],
+    [
+     "Deseret News, 2024: Green River melons",
+     "https://www.deseret.com/utah/2024/10/03/water-melons-colorado-river-green-river/"
+    ],
+    [
+     "Powell museum",
+     "https://johnwesleypowell.com/about/plan-your-visit/"
+    ]
+   ]
+  },
+  {
+   "id": "turn-i70",
+   "kind": "turn",
+   "title": "I-70 East toward Green River",
+   "mile": 149.9,
+   "short": "I-70 East",
+   "lead": 2.3,
+   "room": 1.3,
+   "text": "Heads up. In about two miles, U.S. 6 runs into Interstate 70. Take I-70 East, toward Green River. East, not west.",
+   "sources": []
+  },
+  {
+   "id": "powell",
+   "kind": "history",
+   "title": "One arm, four boats",
+   "at": [
+    38.985,
+    -110.14
+   ],
+   "mile": 152.4,
+   "lead": 0,
+   "room": 2,
+   "text": "We're about to cross the Green River. In May of 1869, John Wesley Powell and nine other men pushed off in four wooden boats, way upstream in Wyoming. Powell had one arm.\nThey were headed for the Grand Canyon, down rivers nobody had properly mapped. In July, just upstream from here, he wrote that they were minded to call one stretch the Canyon of Desolation. That's still its name.\nNear the end, three of the men decided they'd had enough and walked out. They were never seen again.",
+   "sources": [
+    [
+     "Utah Geological Survey: Powell's 1869 river journey",
+     "https://geology.utah.gov/map-pub/survey-notes/powell-1869-river-journey"
+    ]
+   ]
+  },
+  {
+   "id": "crystal-geyser",
+   "kind": "odd",
+   "title": "Somebody drilled a geyser",
+   "mile": 154.6,
+   "lead": 0,
+   "room": 1.6,
+   "text": "Downriver on your right is another cold geyser. In 1935, somebody drilled for oil. They didn't find any. What they got was Crystal Geyser. It has gone as high as two hundred feet, but these days it's moody, so don't plan your day around it. The dirt road out there turns to mush when it's wet.",
+   "sources": [
+    [
+     "Utah Geological Survey: Crystal Geyser",
+     "https://geology.utah.gov/map-pub/survey-notes/geosights/crystal-geyser/"
+    ]
+   ]
+  },
+  {
+   "id": "athena",
+   "kind": "odd",
+   "title": "The time Utah hit Mexico",
+   "at": [
+    38.9417,
+    -110.0775
+   ],
+   "mile": 157,
+   "lead": 0,
+   "room": 3,
+   "text": "Off to the right, in all that empty, is an old missile launch site. Starting in 1964, the Air Force fired test rockets called Athenas from here, and aimed them at White Sands, New Mexico, over four hundred miles away. People in Green River and Moab would stay up late to watch.\nOn July 11th, 1970, one of them didn't stop at New Mexico. It sailed right over it, crossed the border, and came down in Durango, Mexico. With a little bit of radioactive cobalt on board. Henry Kissinger had to tell the president.\nSo yes. Green River, Utah once accidentally launched a missile at Mexico. Mexico was surprisingly nice about it.",
+   "sources": [
+    [
+     "White Sands Missile Range Museum: An Athena missile went deep into Mexico",
+     "https://wsmrmuseum.com/2021/11/10/in-1970-an-athena-missile-went-deep-into-mexico/"
+    ],
+    [
+     "National Security Archive, George Washington University",
+     "https://unredacted.com/2015/07/13/usaf-accidentally-launched-rocket-into-mexicos-mapimi-desert-45-years-ago"
+    ],
+    [
+     "University of Utah newspaper archive",
+     "https://collections.lib.utah.edu/details?id=204907"
+    ]
+   ]
+  },
+  {
+   "id": "quiet-i70",
+   "kind": "quiet",
+   "title": "Freeway stretch",
+   "mile": 160.5,
+   "lead": 0,
+   "room": 2,
+   "text": "Quiet stretch. Next turn's in about thirteen miles, and I'll warn you.",
+   "sources": []
+  },
+  {
+   "id": "sego",
+   "kind": "history",
+   "title": "Three peoples, one cliff",
+   "mile": 166,
+   "lead": 0.5,
+   "room": 3,
+   "text": "Past the cliffs on your left is Sego Canyon, where three different peoples left art on the same rock walls.\nThe oldest is called Barrier Canyon style. Tall, ghostly figures, mostly with no arms or legs. Nobody knows exactly how old it is. The guesses cover thousands of years. Then come the Fremont. Then the Ute, who are still very much here.\nIt's a real detour, five miles past our turn to exit 187, then north through Thompson Springs. But you can see it from the road, and there's hardly any walking.",
+   "sources": [
+    [
+     "BLM: Sego Canyon Rock Art",
+     "https://www.blm.gov/visit/sego-canyon-rock-art-interpretive-site"
+    ],
+    [
+     "Natural History Museum of Utah: Barrier Canyon style",
+     "https://nhmu.utah.edu/articles/bold-figures-blurred-history-great-gallery-horseshoe-canyon"
+    ]
+   ]
+  },
+  {
+   "id": "turn-191",
+   "kind": "turn",
+   "title": "US-191 South to Moab",
+   "mile": 173.7,
+   "short": "Exit 182",
+   "lead": 2.4,
+   "room": 1.3,
+   "text": "Heads up. In two miles, take exit 182, U.S. 191, to Crescent Junction and Moab. Then it's about thirty miles, straight south.",
+   "sources": []
+  },
+  {
+   "id": "tailings",
+   "kind": "odd",
+   "title": "Seventeen million tons, by train",
+   "mile": 175.6,
+   "lead": 0.5,
+   "room": 2.5,
+   "text": "We just passed Crescent Junction, which now has one of the stranger neighbors in Utah.\nMoab had a uranium mill, and when it shut down in 1984 it left a giant radioactive pile right on the bank of the Colorado River. So since 2009, crews have been loading it on trains and hauling it thirty miles, up here, to bury it in a lined hole away from the water.\nAs of last September, they'd moved seventeen million tons.",
+   "sources": [
+    [
+     "US Department of Energy: 17 million tons",
+     "https://www.energy.gov/em/articles/moab-marks-removal-17-million-tons-uranium-mill-tailings"
+    ],
+    [
+     "US Department of Energy: Moab",
+     "https://www.energy.gov/em/moab"
+    ]
+   ]
+  },
+  {
+   "id": "la-sals",
+   "kind": "geology",
+   "title": "Volcanoes that never finished",
+   "mile": 179.5,
+   "lead": 0.6,
+   "room": 2.5,
+   "text": "If it's clear, look ahead for mountains sitting all by themselves. Those are the La Sals, and the tallest, Mount Peale, is over twelve thousand seven hundred feet.\nThey're almost volcanoes. Millions of years ago, melted rock pushed up from below, bulged the sandstone up like a bubble, and then cooled before it ever broke through. Everything soft on top wore away, and that hard core is what you're looking at.\nLa Sal is Spanish for the salt. Travelers on the Old Spanish Trail used them as a landmark.",
+   "sources": [
+    [
+     "National Park Service: La Sal and other mountains",
+     "https://www.nps.gov/cany/learn/nature/mountains.htm"
+    ],
+    [
+     "Wikipedia: La Sal Mountains",
+     "https://en.wikipedia.org/wiki/La_Sal_Mountains"
+    ]
+   ]
+  },
+  {
+   "id": "dino-tracks",
+   "kind": "nature",
+   "title": "The dinosaur that changed its mind",
+   "mile": 183.5,
+   "lead": 0.5,
+   "room": 2,
+   "text": "There are dinosaur footprints on both sides of this road. Out to the left, at Copper Ridge, one of the huge long necked ones was walking along, and then its tracks make a sharp right turn. Nobody knows why. Maybe it forgot something.\nNearby there's a meat eater whose steps are uneven. The Bureau of Land Management says it may have been limping.\nThere's another set, free and dog friendly, at Mill Canyon, coming up on the right in about seven miles. The last bit isn't paved, so skip it if it's wet or snowy.",
+   "sources": [
+    [
+     "BLM: Copper Ridge Dinosaur Tracks",
+     "https://www.blm.gov/visit/copper-ridge-dinosaur-tracks-interpretive-site"
+    ],
+    [
+     "BLM: Mill Canyon Dinosaur Tracksite",
+     "https://www.blm.gov/visit/mill-canyon-dinosaur-trailhead-interpretive-site"
+    ]
+   ]
+  },
+  {
+   "id": "movies",
+   "kind": "odd",
+   "title": "You have seen this place",
+   "mile": 187.6,
+   "lead": 0.3,
+   "room": 2.2,
+   "text": "If this is starting to look familiar, it's because it's been in a lot of movies. John Ford shot Wagon Master around Moab in 1949. Indiana Jones and the Last Crusade filmed in Arches. And Thelma and Louise drove all over this area, including Thompson Springs, back up by the freeway.",
+   "sources": [
+    [
+     "Discover Moab: movie sites",
+     "https://www.discovermoab.com/movie-sites"
+    ]
+   ]
+  },
+  {
+   "id": "dead-horse",
+   "kind": "legend",
+   "title": "Why it is called Dead Horse Point",
+   "mile": 194.3,
+   "lead": 3.9,
+   "room": 1.6,
+   "legend": "The state park prints this story in its own brochure as the legend behind the name. I found no record that it happened.",
+   "text": "In a few miles there's a right turn, State Route 313, to Dead Horse Point. It's a cliff about two thousand feet above the Colorado River, and it's one of the best views in Utah.\nThe name comes from a legend, and it's a sad one. The story the park tells is that cowboys used to chase wild mustangs out onto the point and fence off the neck, which is only thirty yards wide. One time, the horses they didn't want got left behind. They died of thirst up there, looking down at the river.\nNo one seems to have proof it happened. But if you've got the dog with you, this is your big view. Dogs on leash are allowed at Dead Horse Point. On the trails in Arches and Canyonlands, they're not.",
+   "sources": [
+    [
+     "Dead Horse Point State Park brochure (PDF)",
+     "https://stateparks.utah.gov/wp-content/uploads/sites/13/2025/08/2025-park-brochure-1.pdf"
+    ],
+    [
+     "National Park Service: pets at Arches",
+     "https://www.nps.gov/arch/planyourvisit/pets.htm"
+    ],
+    [
+     "National Park Service: pets at Canyonlands",
+     "https://www.nps.gov/cany/planyourvisit/pets.htm"
+    ]
+   ]
+  },
+  {
+   "id": "salt",
+   "kind": "geology",
+   "title": "Arches sit on salt",
+   "mile": 196,
+   "lead": 0.7,
+   "room": 1.8,
+   "text": "Red rock. Finally. Here's the secret of this whole place: it's sitting on salt. A thick layer of it, left behind by old seas. Under enough weight, salt flows, slowly, like toothpaste. It pushed the sandstone up and cracked it into long, thin walls. Then rain, a tiny bit acidic, ate at the glue between the sand grains until some of the walls had holes.\nThat's an arch. There are more than two thousand in the park on your left.",
+   "sources": [
+    [
+     "National Park Service: Arches geodiversity atlas",
+     "https://www.nps.gov/articles/nps-geodiversity-atlas-arches-national-park-utah.htm"
+    ]
+   ]
+  },
+  {
+   "id": "moab-fault",
+   "kind": "geology",
+   "title": "The half mile step",
+   "mile": 197.9,
+   "lead": 0.5,
+   "room": 1.2,
+   "text": "You're driving down the Moab Fault now. The rock on one side of this canyon has moved about half a mile, up and down, compared to the other side. So the layers don't match. The Park Service says the rock on the right is about a hundred forty million years older than what's across the road from it.",
+   "sources": [
+    [
+     "National Park Service: Moab Fault",
+     "https://www.nps.gov/places/moab-fault.htm"
+    ],
+    [
+     "National Park Service: Arches geodiversity atlas",
+     "https://www.nps.gov/articles/nps-geodiversity-atlas-arches-national-park-utah.htm"
+    ]
+   ]
+  },
+  {
+   "id": "arches",
+   "kind": "detour",
+   "title": "The ranger in the tin trailer",
+   "at": [
+    38.61653,
+    -109.61992
+   ],
+   "lead": 1.55,
+   "room": 0.7,
+   "text": "The entrance to Arches is coming up on the left. In 1956 and 57, there was a seasonal ranger here named Edward Abbey, living in a little tin government trailer near Balanced Rock. He wrote a book about it called Desert Solitaire, and a lot of people have moved to the desert because of it.\nIf you're going in now, get in the left lane.",
+   "sources": [
+    [
+     "National Park Service: Edward Abbey",
+     "https://home.nps.gov/arch/learn/historyculture/edward-abbey.htm"
+    ]
+   ]
+  },
+  {
+   "id": "uranium-king",
+   "kind": "history",
+   "title": "The man with no Geiger counter",
+   "mile": 201.5,
+   "lead": 0.6,
+   "room": 1.1,
+   "text": "This is where that uranium pile was. And the reason Moab boomed is mostly one guy. Charlie Steen was a broke geologist, with a wife and four boys living in a tiny trailer and a tar paper shack. Every other prospector had a Geiger counter. He couldn't show you one.\nOn July 6th, 1952, he hit one of the richest uranium deposits in the country. It shipped a million dollars of ore in six months.",
+   "sources": [
+    [
+     "Utah Division of State History: Utah's Uranium Boom",
+     "https://historytogo.utah.gov/utahs-uranium-boom/"
+    ]
+   ]
+  },
+  {
+   "id": "moab-name",
+   "kind": "history",
+   "title": "How Moab got its name",
+   "mile": 203.2,
+   "lead": 0.5,
+   "room": 1.1,
+   "text": "That's the Colorado River. Latter-day Saint missionaries built a stone fort near here in 1855. This was Ute homeland, and that September the Utes attacked. Three missionaries were killed, and the rest went home. Settlers didn't come back to stay for over twenty years.\nThe name Moab is out of the Bible, a land beyond the Jordan. Later, fifty nine people signed a petition to change it to Vina. They lost.",
+   "sources": [
+    [
+     "Utah Division of State History: The Founding of Moab",
+     "https://historytogo.utah.gov/founding-of-moab"
+    ]
+   ]
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "title": "Welcome to Moab",
+   "mile": 205.3,
+   "lead": 0.7,
+   "room": 3,
+   "text": "And that's Moab. You crossed a drowned town, a pass named for a soldier nobody can pin down, the bottom of an ocean, and a missile range. Not bad for one drive.\nGo find some food, and get out and stretch. Thanks for letting me ride along.",
+   "sources": []
   }
  ],
  "detours": [
@@ -817,6 +1272,384 @@
     [
      "Museum admission",
      "https://eastern.usu.edu/prehistoric-museum/visit/admission"
+    ]
+   ]
+  },
+  {
+   "id": "jurassic",
+   "name": "Jurassic National Monument",
+   "kind": "museum",
+   "at": [
+    39.3206,
+    -110.6887
+   ],
+   "why": "A quarry with more than 12,000 dinosaur bones, mostly from meat eaters. Nobody fully knows why.",
+   "visit_min": 75,
+   "cost_short": "$5",
+   "cost": "$5 per person, 16 and up. Federal passes work.",
+   "hours": "Closed for winter. The 2026 season ended Nov 1 and no 2027 opening was posted. In season it listed Thursday to Sunday, 10am to 5pm.",
+   "dogs": "leash",
+   "dogs_note": "Leashed dogs OK outdoors.",
+   "road": "The last 11 to 17 miles are graded gravel. Usually fine for a sedan, not after heavy rain.",
+   "exit": "From Price or Wellington, follow Directions.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "BLM: Cleveland-Lloyd Quarry",
+     "https://www.blm.gov/visit/cleveland-lloyd-dinosaur-quarry"
+    ]
+   ]
+  },
+  {
+   "id": "powell-museum",
+   "name": "John Wesley Powell River History Museum",
+   "kind": "museum",
+   "at": [
+    38.99402,
+    -110.14119
+   ],
+   "why": "Old river boats and the story of Powell's trip, right by the river.",
+   "visit_min": 60,
+   "cost_short": "$8",
+   "cost": "Adults $8, 62 and up $6, ages 7 to 17 $3, family $25.",
+   "hours": "Tuesday to Saturday, 10am to 5pm. Last entry 4pm.",
+   "dogs": "unknown",
+   "dogs_note": "Not mentioned. Plan on dogs not being allowed inside.",
+   "road": "Paved.",
+   "exit": "I-70 exit 160, then through town to 1765 E Main.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Museum: plan your visit",
+     "https://johnwesleypowell.com/about/plan-your-visit/"
+    ]
+   ]
+  },
+  {
+   "id": "green-river-park",
+   "name": "Green River State Park",
+   "kind": "lake",
+   "at": [
+    38.9899,
+    -110.154
+   ],
+   "why": "Shady riverbank to stretch your legs.",
+   "visit_min": 20,
+   "cost_short": "$10",
+   "cost": "$10 per car, $5 for 62 and up.",
+   "hours": "Summer 7am to 10pm, winter 8am to 5pm.",
+   "dogs": "unknown",
+   "dogs_note": "No pet rule on the pages I could open. Call first.",
+   "road": "Paved.",
+   "exit": "I-70 exit 160, then into town.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Green River State Park",
+     "https://stateparks.utah.gov/parks/green-river/park-fees/"
+    ]
+   ]
+  },
+  {
+   "id": "crystal-geyser-stop",
+   "name": "Crystal Geyser",
+   "kind": "weird",
+   "at": [
+    38.93837,
+    -110.1354
+   ],
+   "why": "Orange mineral terraces on the riverbank, made by a 1935 oil well. Eruptions are hard to predict.",
+   "visit_min": 30,
+   "cost_short": "No fee listed",
+   "cost": "No fee mentioned.",
+   "hours": "No hours posted.",
+   "dogs": "unknown",
+   "dogs_note": "No rule found.",
+   "road": "Graded dirt for the last few miles. Skip it in a sedan if it's wet, snowy or just thawed.",
+   "exit": "I-70 exit 164, then follow Directions.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Utah Geological Survey: Crystal Geyser",
+     "https://geology.utah.gov/map-pub/survey-notes/geosights/crystal-geyser/"
+    ]
+   ]
+  },
+  {
+   "id": "goblin-valley",
+   "name": "Goblin Valley State Park",
+   "kind": "view",
+   "at": [
+    38.5737,
+    -110.7071
+   ],
+   "why": "A whole valley of mushroom-shaped rock goblins. Better as its own day.",
+   "visit_min": 90,
+   "cost_short": "$20",
+   "cost": "$20 per car, $25 for out-of-state plates.",
+   "hours": "6am to 10pm every day.",
+   "dogs": "unknown",
+   "dogs_note": "Dog rule for the valley not confirmed. Call first.",
+   "road": "Use Directions. Road not checked for winter.",
+   "exit": "West on I-70 from Green River, then south on State Route 24.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Goblin Valley fees",
+     "https://stateparks.utah.gov/parks/goblin-valley/park-fees/"
+    ]
+   ]
+  },
+  {
+   "id": "sego-stop",
+   "name": "Sego Canyon rock art",
+   "kind": "view",
+   "at": [
+    39.0181,
+    -109.7104
+   ],
+   "why": "Three peoples' art on the same cliffs, right by the road.",
+   "visit_min": 30,
+   "cost_short": "No fee listed",
+   "cost": "No fee mentioned.",
+   "hours": "No hours posted.",
+   "dogs": "unknown",
+   "dogs_note": "No rule found. Leash them, and keep everyone off the walls.",
+   "road": "Paved most of the way, short gravel at the end.",
+   "exit": "Stay on I-70 to exit 187, then north through Thompson Springs.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "BLM: Sego Canyon",
+     "https://www.blm.gov/visit/sego-canyon-rock-art-interpretive-site"
+    ],
+    [
+     "American Southwest: road details",
+     "https://www.americansouthwest.net/utah/sego-canyon/index.html"
+    ]
+   ]
+  },
+  {
+   "id": "mill-canyon",
+   "name": "Mill Canyon Dinosaur Tracksite",
+   "kind": "hike",
+   "at": [
+    38.7271,
+    -109.7224
+   ],
+   "why": "Real dinosaur footprints on a short, free walk.",
+   "visit_min": 30,
+   "cost_short": "Free",
+   "cost": "Free.",
+   "hours": "Open all year.",
+   "dogs": "leash",
+   "dogs_note": "Leashed dogs OK. Keep them off the tracks.",
+   "road": "Not paved. Skip it in a sedan when it's wet or snowy.",
+   "exit": "Right on Mill Canyon Road, about 15 miles before Moab, across the train tracks.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "BLM: Mill Canyon",
+     "https://www.blm.gov/visit/mill-canyon-dinosaur-trailhead-interpretive-site"
+    ]
+   ]
+  },
+  {
+   "id": "dead-horse-stop",
+   "name": "Dead Horse Point State Park",
+   "kind": "view",
+   "at": [
+    38.4824,
+    -109.7393
+   ],
+   "why": "Two thousand feet straight down to the Colorado River. The best big view for dogs.",
+   "visit_min": 45,
+   "cost_short": "$20",
+   "cost": "$20 per car with Utah plates, $25 otherwise.",
+   "hours": "Park 6am to 10pm all year. Visitor center 7am to 5pm, closed Thanksgiving, Christmas and New Year's Day.",
+   "dogs": "leash",
+   "dogs_note": "Dogs allowed on leash. Ask at the gate which trails.",
+   "road": "Use Directions. Can be icy in winter.",
+   "exit": "Right on State Route 313.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Dead Horse Point fees",
+     "https://stateparks.utah.gov/parks/dead-horse/park-fees/"
+    ],
+    [
+     "Park brochure (PDF)",
+     "https://stateparks.utah.gov/wp-content/uploads/sites/13/2025/08/2025-park-brochure-1.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "island-sky",
+   "name": "Canyonlands: Island in the Sky",
+   "kind": "view",
+   "at": [
+    38.4599,
+    -109.821
+   ],
+   "why": "Overlooks on top of a giant mesa between two rivers.",
+   "visit_min": 90,
+   "cost_short": "Entry fee",
+   "cost": "The $55 Southeast Utah pass covers this and Arches. Check the single-visit price.",
+   "hours": "Open in winter. Visitor center Friday to Tuesday from early January to early March.",
+   "dogs": "no",
+   "dogs_note": "No dogs on trails or at overlooks. Leashed on roads and in parking lots only.",
+   "road": "Main road is fine for a sedan. Don't take the Shafer Trail.",
+   "exit": "Right on State Route 313, then keep going past the Dead Horse Point turn.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Canyonlands FAQ",
+     "https://www.nps.gov/cany/faqs.htm"
+    ],
+    [
+     "Canyonlands pets",
+     "https://www.nps.gov/cany/planyourvisit/pets.htm"
+    ],
+    [
+     "Fees",
+     "https://www.nps.gov/arch/planyourvisit/fees.htm"
+    ]
+   ]
+  },
+  {
+   "id": "moab-giants-stop",
+   "name": "Moab Giants",
+   "kind": "museum",
+   "at": [
+    38.66914,
+    -109.68676
+   ],
+   "why": "Life-size dinosaurs on an outdoor trail, plus a tracks museum.",
+   "visit_min": 90,
+   "cost_short": "Price not found",
+   "cost": "Couldn't confirm a price. Call first.",
+   "hours": "Winter 9am to 5pm, spring to fall 10am to 6pm. January days not confirmed.",
+   "dogs": "unknown",
+   "dogs_note": "Not mentioned. Call first.",
+   "road": "Paved.",
+   "exit": "Right on State Route 313, just off US-191.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Visit Utah: Moab Giants",
+     "https://www.visitutah.com/things-to-do/history-culture/dinosaurs-paleontology/moab-giants-dinosaur-museum-and-paleosafari"
+    ]
+   ]
+  },
+  {
+   "id": "arches-park",
+   "name": "Arches National Park",
+   "kind": "view",
+   "at": [
+    38.6881,
+    -109.537
+   ],
+   "why": "More than two thousand stone arches. Drive out to The Windows for the short version.",
+   "visit_min": 120,
+   "cost_short": "$30",
+   "cost": "$30 per car, good for 7 days. Cards only was reported, so bring one.",
+   "hours": "Open in winter. No reservation was needed in 2026, and nothing was announced for 2027 as of December. Check before spring.",
+   "dogs": "no",
+   "dogs_note": "No dogs on trails or at overlooks. Leashed on roads and in parking lots only, and cars get deadly hot fast.",
+   "road": "Paved.",
+   "exit": "Left off US-191, about 5 miles before Moab.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Arches fees",
+     "https://www.nps.gov/arch/planyourvisit/fees.htm"
+    ],
+    [
+     "Arches pets",
+     "https://www.nps.gov/arch/planyourvisit/pets.htm"
+    ],
+    [
+     "No timed entry in 2026",
+     "https://www.nps.gov/arch/learn/news/news02182026.htm"
+    ]
+   ]
+  },
+  {
+   "id": "corona",
+   "name": "Corona Arch",
+   "kind": "hike",
+   "at": [
+    38.57482,
+    -109.63251
+   ],
+   "why": "A huge arch outside the national park, 3 miles round trip on foot.",
+   "visit_min": 105,
+   "cost_short": "Free",
+   "cost": "Free.",
+   "hours": "No hours posted.",
+   "dogs": "unknown",
+   "dogs_note": "No dog rule posted. There are cables and a short ladder, which is rough for a dog.",
+   "road": "Paved to the trailhead.",
+   "exit": "Right on State Route 279 (Potash Road), then 10 miles.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "BLM: Corona Arch",
+     "https://blm.gov/visit/corona-arch-trail"
+    ]
+   ]
+  },
+  {
+   "id": "moab-museum-stop",
+   "name": "Moab Museum",
+   "kind": "museum",
+   "at": [
+    38.57309,
+    -109.54835
+   ],
+   "why": "Small downtown museum of local history.",
+   "visit_min": 60,
+   "cost_short": "$10",
+   "cost": "Adults $10, seniors, students and kids $8, household $30.",
+   "hours": "Tuesday to Saturday 9am to 5pm. One listing shows it closed Dec 23 to Feb 10, so call first.",
+   "dogs": "unknown",
+   "dogs_note": "Not mentioned.",
+   "road": "Paved.",
+   "exit": "118 E Center Street, a block off Main.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Utah.com listing",
+     "https://www.utah.com/listing/moab-museum/82991"
+    ]
+   ]
+  },
+  {
+   "id": "hole-rock",
+   "name": "Hole N\" The Rock",
+   "kind": "weird",
+   "at": [
+    38.39083,
+    -109.45435
+   ],
+   "why": "A 14-room house blasted into a cliff by one stubborn family, plus a small zoo.",
+   "visit_min": 45,
+   "cost_short": "Price not found",
+   "cost": "Couldn't confirm a price. Call 435-686-2250.",
+   "hours": "Changes by season. Call first.",
+   "dogs": "unknown",
+   "dogs_note": "Not mentioned. Call first.",
+   "road": "Paved.",
+   "exit": "Keep going about 12 miles past Moab on US-191.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Visit Utah",
+     "https://www.visitutah.com/Articles/Hole-N-the-Rock"
+    ],
+    [
+     "Wikipedia",
+     "https://en.wikipedia.org/wiki/Hole_N%22_The_Rock"
     ]
    ]
   }

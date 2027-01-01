@@ -11,7 +11,7 @@ const guides = {};
 /* ---------- what each track and stop looks like ---------- */
 const TK = {
   intro: ["sound", "Hello"], history: ["book", "History"], geology: ["trail", "Geology"], nature: ["trees", "Nature"], odd: ["ask", "Odd but true"],
-  legend: ["flame", "Legend"], turn: ["turn", "Turn ahead"], detour: ["flag", "Stop worth making"], quiet: ["moon", "Quiet stretch"], outro: ["heart", "You made it"]
+  legend: ["flame", "Legend"], turn: ["turn", "Turn ahead"], detour: ["flag", "Stop worth making"], heads: ["info", "Heads up"], quiet: ["moon", "Quiet stretch"], outro: ["heart", "You made it"]
 };
 const DK = { museum: "arch", lake: "lake", view: "view", weird: "ask", hike: "trail", food: "heart", town: "star" };
 const DOGS = { yes: "Dogs OK", leash: "Dogs on leash", no: "No dogs", unknown: "Dogs: ask first" };

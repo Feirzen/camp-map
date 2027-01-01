@@ -3,7 +3,19 @@
  "speed": 0.98,
  "offTrack": "Looks like we missed the turn. No stress. Turn around when it's safe, and I'll pick back up once we're on the route again.",
  "say": {
-  "US-": "U.S. ", "I-70": "I 70", "I-15": "I 15", "SR-": "State Route ",
-  "Lehi": "Leehigh", "Moab": "Moe-ab", "Timpanogos": "Timpa-nohgus", "Wasatch": "Waw-satch", "Uinta": "You-inta"
+  "US-": "U.S. ",
+  "I-70": "I 70",
+  "I-15": "I 15",
+  "SR-": "State Route ",
+  "Lehi": "Leehigh",
+  "Timpanogos": "Timpa-nohgus",
+  "San Rafael": "San Ruh-fell",
+  "La Sal": "Luh Sal",
+  "Mancos": "Mankus",
+  "Fremont": "Free-mont",
+  "Goshen": "Goashen",
+  "Durango": "Duh-rango",
+  "Domínguez": "Doe-mean-guess",
+  "Taos": "Touse"
  }
 }
