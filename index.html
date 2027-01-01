@@ -24,6 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
 <link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="trips.css?v=1">
 </head>
 <body>
 <div id="map" aria-label="Map"></div>
@@ -44,6 +45,7 @@
 <div class="bottom">
   <div class="bottom-row">
     <span id="offlineBadge" class="badge hand" hidden><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5-2.7M19 13a10 10 0 0 0-2.4-1.7M2 9.5a15 15 0 0 1 4.5-2.8M22 9.5A15 15 0 0 0 11 5.1"/></svg>Offline</span>
+    <span class="trip-pill hand"><button id="tripsBtn"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M8.5 4L4 20M15.5 4L20 20M12 5v2.5M12 11v2.5M12 17v3"/></svg><span id="tripsLbl">Trips</span></button><button id="tripsX" aria-label="Take this trip off the map" hidden><svg viewBox="0 0 24 24" class="ic sm" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
     <span class="grow"></span>
     <button id="locateBtn" class="fab hand" aria-label="Show my location"><svg viewBox="0 0 24 24" class="ic blue" aria-hidden="true"><path d="M3.5 11.2L20.5 3.5l-7.7 17-2-7.3z"/></svg></button>
   </div>
@@ -68,7 +70,9 @@
 
 <script src="vendor/maplibre-gl.js"></script>
 <script src="content.js?v=5"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
+<script src="trip-engine.js?v=1"></script>
+<script src="trips.js?v=1"></script>
 <script src="/_fh/kit.js" onerror="this.onerror=null;var s=document.createElement('script');[].forEach.call(this.attributes,function(a){if(a.name!=='onerror'&&a.name!=='src')s.setAttribute(a.name,a.value)});s.src='https://feirzen.github.io/flag-hub/kit/kit.js';this.after(s)" data-app="camp-map" data-name="Camp Map" data-look="off" data-gear="off" data-button="off" defer></script>
 </body>
 </html>

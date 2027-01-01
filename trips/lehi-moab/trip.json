@@ -1,5 +1,11 @@
 {
  "id": "lehi-moab",
+ "name": "Lehi to Moab",
+ "from": "Lehi",
+ "to": "Moab",
+ "updated": "2027-01-01",
+ "summary": "Down the freeway, through the canyon that drowned a town, over Soldier Summit, and out into the red rock. About 205 miles without stops.",
+ "minutes": 215,
  "waypoints": [
   {
    "name": "Lehi Main Street",
@@ -10,6 +16,809 @@
    "name": "Moab, Main and Center",
    "lon": -109.5498,
    "lat": 38.5733
+  }
+ ],
+ "legs": [
+  {
+   "mile": 0,
+   "name": "Utah Valley"
+  },
+  {
+   "mile": 22.4,
+   "name": "Spanish Fork Canyon"
+  },
+  {
+   "mile": 60,
+   "name": "Coal country"
+  },
+  {
+   "mile": 99.5,
+   "name": "Desert and the Book Cliffs"
+  },
+  {
+   "mile": 149.9,
+   "name": "Green River and I-70"
+  },
+  {
+   "mile": 173.8,
+   "name": "Down to Moab"
+  }
+ ],
+ "scenes": [
+  [
+   0,
+   "valley"
+  ],
+  [
+   27,
+   "canyon"
+  ],
+  [
+   88,
+   "desert"
+  ],
+  [
+   176,
+   "redrock"
+  ]
+ ],
+ "speeds": [
+  [
+   0,
+   32
+  ],
+  [
+   1,
+   69
+  ],
+  [
+   22.4,
+   60
+  ],
+  [
+   28,
+   58
+  ],
+  [
+   55,
+   55
+  ],
+  [
+   61,
+   60
+  ],
+  [
+   72,
+   52
+  ],
+  [
+   82,
+   62
+  ],
+  [
+   95,
+   45
+  ],
+  [
+   98,
+   64
+  ],
+  [
+   150,
+   76
+  ],
+  [
+   173.7,
+   55
+  ],
+  [
+   174.5,
+   64
+  ],
+  [
+   201,
+   45
+  ],
+  [
+   204,
+   30
+  ]
+ ],
+ "tracks": [
+  {
+   "id": "intro",
+   "kind": "intro",
+   "title": "Lehi to Moab",
+   "mile": 0,
+   "lead": 0,
+   "room": 3,
+   "text": "Alright, Lehi to Moab. About two hundred miles: down the freeway, up a canyon that swallowed a town, over a mountain pass, through coal country, and out into the red rock.\nI'll talk when there's something worth saying, and I'll be quiet when there isn't. You'll get a heads-up before the big turns. You don't need to touch the phone. Let's go.",
+   "sources": []
+  },
+  {
+   "id": "roller-mills",
+   "kind": "odd",
+   "title": "The mill from Footloose",
+   "at": [
+    40.38843,
+    -111.83656
+   ],
+   "lead": 0.5,
+   "room": 1.2,
+   "text": "On the left, right as you leave town: the Lehi Roller Mills. Farmers here pooled together and started it in 1906 so they could mill their own wheat.\nIf it looks familiar, you've seen the movie. It's in the 1984 Footloose, the one with Kevin Bacon. It's on the National Register of Historic Places now.",
+   "sources": [
+    [
+     "Intermountain Histories: Lehi Roller Mills",
+     "https://www.intermountainhistories.org/items/show/661"
+    ]
+   ]
+  },
+  {
+   "id": "timpanogos",
+   "kind": "legend",
+   "title": "The sleeping woman",
+   "at": [
+    40.39083,
+    -111.64606
+   ],
+   "mile": 3.2,
+   "lead": 0,
+   "room": 3,
+   "legend": "The sleeping woman is a campfire story written by a BYU professor around 1922, not a Native American tradition. The Park Service documents where it came from.",
+   "text": "The giant on your left is Mount Timpanogos, about eleven thousand seven hundred fifty feet. It's mostly limestone and dolomite, and limestone like this started out at the bottom of warm, shallow seas.\nPeople here will tell you to look for a woman lying on her back along the ridgeline. The legend says she's a heartbroken princess, and plenty of folks grew up hearing it as an old Native American story.\nIt isn't. The National Park Service traces it to a B Y U professor named Eugene Roberts, who most likely told it at a bonfire in the early 1920s, the night before a group hike up the mountain. It was such a good story that people took it for the real thing. There are at least a dozen versions now.",
+   "sources": [
+    [
+     "National Park Service: The Legend of Timpanogos",
+     "https://www.nps.gov/tica/learn/historyculture/the-legend-of-timpanogos.htm"
+    ],
+    [
+     "National Park Service: cave geology",
+     "https://www.nps.gov/tica/learn/nature/geologicformations.htm"
+    ],
+    [
+     "Wikipedia: Mount Timpanogos",
+     "https://en.wikipedia.org/wiki/Mount_Timpanogos"
+    ]
+   ]
+  },
+  {
+   "id": "geneva",
+   "kind": "history",
+   "title": "The steel mill that became a city",
+   "mile": 9.3,
+   "lead": 1.9,
+   "room": 2,
+   "text": "Off to your right, between the freeway and the lake, used to be one of the biggest things in Utah: the Geneva Steel mill.\nIt was built during World War Two, starting in November 1941, by around ten thousand workers. They put it way out here on purpose. If the coast got invaded, or the Panama Canal got cut off, the West would still have steel.\nIt closed for good in the early 2000s, and a lot of the equipment was sold to a steel company in China. Now a whole new downtown called Utah City is going up on the same seven hundred acres.",
+   "sources": [
+    [
+     "Utah History Encyclopedia: Geneva Steel",
+     "https://www.uen.org/utah_history_encyclopedia/g/GENEVA_STEEL.shtml"
+    ],
+    [
+     "KSL: Utah City",
+     "https://www.ksl.com/article/51486539/heres-how-the-urban-core-development-utah-city-is-shaping-up"
+    ],
+    [
+     "Wikipedia: Geneva Steel",
+     "https://en.wikipedia.org/wiki/Geneva_Steel"
+    ]
+   ]
+  },
+  {
+   "id": "lake-monster",
+   "kind": "legend",
+   "title": "The Utah Lake monster",
+   "mile": 11,
+   "lead": 0.9,
+   "room": 1.5,
+   "legend": "The newspaper reports are real and dated. The monster isn't documented by anything else, and papers were joking about it by 1880.",
+   "text": "Somewhere past the buildings on your right is Utah Lake. And according to the 1870s, it had a monster.\nHere's how the story goes. In 1870, some Springville fishermen reported finding a huge skull with a five inch tusk. The next spring, a bishop from Goshen and his companions claimed they saw something snaky about a mile offshore. His guess was sixty feet long.\nBy 1880, the Deseret News was calling it a large species of bug, commonly known as humbug. And one fisherman who spent twenty five years on that water said he never saw any monster. His suspects were logs, moss and pelicans.",
+   "sources": [
+    [
+     "Utah Lake Commission: Fishermen Find Monster (PDF)",
+     "https://utahlake.gov/wp-content/uploads/2014/11/Fishermen-Find-Monster.pdf"
+    ]
+   ]
+  },
+  {
+   "id": "the-y",
+   "kind": "odd",
+   "title": "It was supposed to say BYU",
+   "at": [
+    40.25692,
+    -111.60669
+   ],
+   "mile": 12.6,
+   "lead": 0,
+   "room": 1.6,
+   "text": "Look left at the mountain over Provo for the big white Y. Students and teachers built it in 1906, passing lime, rock and sand up the slope hand to hand.\nThe plan was B, Y and U. They ran low on lime, and on energy, and decided one letter was plenty.",
+   "sources": [
+    [
+     "BYU Magazine: An Ode to the Y",
+     "https://magazine.byu.edu/article/an-ode-to-the-y"
+    ]
+   ]
+  },
+  {
+   "id": "fort-utah",
+   "kind": "history",
+   "title": "Fort Utah",
+   "at": [
+    40.23938,
+    -111.68921
+   ],
+   "mile": 14.1,
+   "lead": 0,
+   "room": 2,
+   "text": "This next one is heavier.\nAround here, near the Provo River, about a hundred fifty settlers sent by Brigham Young built Fort Utah in the spring of 1849. This was already home to the Timpanogos Utes.\nIt went bad fast. In February 1850, militia attacked the Utes along the river. Afterward they disarmed a large band near the south end of the lake, and then shot them. Eyewitnesses described heads being cut off and carried back to the fort.\nCounts of how many people died run from about two dozen to around a hundred. There's a monument not far from the freeway. Most people drive right past without knowing.",
+   "sources": [
+    [
+     "Utah Humanities: Fort Utah",
+     "https://stories.utahhumanities.org/item/1265"
+    ],
+    [
+     "Wikipedia: Fort Utah",
+     "https://en.wikipedia.org/wiki/Fort_Utah"
+    ]
+   ]
+  },
+  {
+   "id": "fault",
+   "kind": "geology",
+   "title": "The fault at the foot of the mountains",
+   "mile": 17.6,
+   "lead": 0.2,
+   "room": 1.6,
+   "text": "Notice how the mountains on your left don't ease up out of the valley? They just stand up. That's the Wasatch Fault, running about two hundred twenty miles from Idaho down to central Utah.\nIt's still active. The U S Geological Survey says each of the middle sections has had a quake of around magnitude seven roughly every nine hundred to thirteen hundred years.",
+   "sources": [
+    [
+     "USGS: How big and how frequent are earthquakes on the Wasatch fault",
+     "https://usgs.gov/programs/earthquake-hazards/science/how-big-and-how-frequent-are-earthquakes-wasatch-fault"
+    ]
+   ]
+  },
+  {
+   "id": "turn-us6",
+   "kind": "turn",
+   "title": "US-6 East toward Price",
+   "mile": 22.3,
+   "short": "Exit 257B",
+   "lead": 2.3,
+   "room": 1.2,
+   "text": "Heads up. In about two miles, take exit 257 B, U.S. 6 East toward Price. Keep right, then stay left where the ramp splits.",
+   "sources": []
+  },
+  {
+   "id": "spanish-fork",
+   "kind": "history",
+   "title": "Why it is called Spanish Fork",
+   "mile": 25,
+   "lead": 1.2,
+   "room": 1.6,
+   "text": "Nice. You're on U.S. 6 now, and we're on it or sharing it nearly all the way to Crescent Junction.\nIn September 1776, while the other side of the continent was busy with a revolution, two Spanish priests named Domínguez and Escalante came down out of these canyons into Utah Valley. They camped near where the city is now and met the people living here, the Timpanogos Utes.\nThe name Spanish Fork was on a map by 1845. The city figures it came from traders out of Taos who used this canyon as their road. So you're taking a pretty old shortcut.",
+   "sources": [
+    [
+     "Utah Division of State History: Dominguez and Escalante",
+     "https://ilovehistory.utah.gov/1776-the-dominguez-escalante-expedition/"
+    ],
+    [
+     "Spanish Fork City: history",
+     "https://www.spanishfork.gov/visitors/about/history.php"
+    ]
+   ]
+  },
+  {
+   "id": "wind-farm",
+   "kind": "nature",
+   "title": "Nine windmills and a canyon that breathes",
+   "at": [
+    40.08,
+    -111.595
+   ],
+   "lead": 1,
+   "room": 1.8,
+   "text": "See the wind turbines at the canyon mouth? There are nine, and with a blade pointing straight up they reach about four hundred sixteen feet. They went in back in 2008, on ground that included an old gravel pit, because wind funnels down this canyon so reliably.\nSame wind that's about to push on your car. Two hands for a minute.",
+   "sources": [
+    [
+     "Deseret News, 2008: Into the wind",
+     "https://www.deseret.com/2008/8/29/20271834/into-the-wind-151-state-s-first-wind-farm-selling-power-to-pacificcorp-grid"
+    ]
+   ]
+  },
+  {
+   "id": "thistle",
+   "kind": "geology",
+   "title": "The town that drowned",
+   "mile": 35.1,
+   "lead": 4,
+   "room": 1.6,
+   "text": "We're coming up on my favorite disaster of the whole drive.\nIn April 1983, the mountainside ahead started to move. Not a crash. A slow shove, three and a half feet an hour at its fastest. But it was over a mile long and nearly two hundred feet thick, and it slid right across the river and made a dam two hundred twenty feet high.\nThe river had nowhere to go, so it filled up behind it. A railroad town named Thistle sat right there, and it went under. The lake got a hundred sixty feet deep. It took out the railroad and both highways, and it became Utah's first presidential disaster declaration. More than two hundred million dollars of damage. As of 2005, the Geological Survey still called it the most expensive landslide in U.S. history.\nThey drained the lake later that year. The road you're on is the new one.\nIf you want to see it, there's a big pullout with signs on the right in a couple of miles, just before the road cuts through the mountain.",
+   "sources": [
+    [
+     "Utah Geological Survey: Thistle landslide",
+     "https://geology.utah.gov/map-pub/survey-notes/geosights/thistle-landslide/"
+    ],
+    [
+     "Wikipedia: Thistle, Utah",
+     "https://en.wikipedia.org/wiki/Thistle,_Utah"
+    ]
+   ]
+  },
+  {
+   "id": "us6-safety",
+   "kind": "history",
+   "title": "A road with a reputation",
+   "mile": 39,
+   "lead": 0.5,
+   "room": 3,
+   "text": "Quick word about this highway. U.S. 6 used to have a reputation as one of the deadliest roads in the country. One local report counted twenty three deaths in 1997, and six a year by 2008 and 2009.\nWhat changed was mostly boring stuff that works: rumble strips, barriers, and more lanes. So use the passing lanes, don't rush the trucks, and don't pass on a maybe.",
+   "sources": [
+    [
+     "KSL, 2010: Highway 6 is a safer road",
+     "https://www.ksl.com/article/9424309/stats-show-us-highway-6-is-a-safer-road-to-drive"
+    ]
+   ]
+  },
+  {
+   "id": "quiet-canyon",
+   "kind": "quiet",
+   "title": "Canyon time",
+   "mile": 41.5,
+   "lead": 0,
+   "room": 5,
+   "text": "I'll hush for a bit. Enjoy the canyon.",
+   "sources": []
+  },
+  {
+   "id": "tie-fork",
+   "kind": "detour",
+   "title": "The rest stop that looks like a train yard",
+   "at": [
+    39.95073,
+    -111.21721
+   ],
+   "lead": 4.3,
+   "room": 2,
+   "text": "Need to stretch? In about four miles, on the left, is the Tie Fork rest area, and it's a good one. It's built like an old railroad roundhouse, with a steam engine out front. The engine's a replica.\nIt's a tribute to Tucker, a railroad town just up the road. The old rest stop sat right on top of the ghost town, until they straightened the highway and buried it. Bathrooms, room for a dog to walk, and then the climb.",
+   "sources": [
+    [
+     "UDOT: Do the Locomotion",
+     "https://connect.udot.utah.gov/2010/07/19/do-the-locomotion/"
+    ],
+    [
+     "KSL: Tie Fork opens",
+     "https://www.ksl.com/article/12020459"
+    ],
+    [
+     "Wikipedia: Tucker, Utah",
+     "https://en.wikipedia.org/wiki/Tucker,_Utah"
+    ]
+   ]
+  },
+  {
+   "id": "the-grade",
+   "kind": "history",
+   "title": "The train has to climb too",
+   "mile": 55.5,
+   "lead": 0.7,
+   "room": 2,
+   "text": "We're climbing, and so are the tracks. Trains hate hills, so near a spot called Gilluly the railroad bends back and forth in big horseshoe curves, trading distance for a gentler slope. Amtrak's California Zephyr still comes through here.\nKeep this hill in mind. It's the whole reason the town of Helper exists.",
+   "sources": [
+    [
+     "Utah Rails: Soldier Summit",
+     "https://utahrails.net/drgw/rg-soldier-summit.php"
+    ],
+    [
+     "Wikipedia: Soldier Summit",
+     "https://en.wikipedia.org/wiki/Soldier_Summit,_Utah"
+    ]
+   ]
+  },
+  {
+   "id": "soldier-summit",
+   "kind": "legend",
+   "title": "Who was the soldier?",
+   "at": [
+    39.92852,
+    -111.07916
+   ],
+   "lead": 1.6,
+   "room": 2.5,
+   "legend": "The July snowstorm is folklore built on later accounts. The name change after 1861, the railroad years and the police story come from historical markers and railroad history.",
+   "text": "This is Soldier Summit, somewhere around seventy five hundred feet. So who was the soldier?\nThe story goes that in July 1861, southern soldiers left Camp Floyd to go join the Confederacy, and a snowstorm caught them right up here. In July. It's a great story, and it's mostly built on memories told much later, so hold it loosely. The historic plaque just says it was called Soldier Pass after the army was ordered back east in 1861.\nThe town has a better documented story. In 1919, the railroad moved its operations up here from Helper to save money. A historical marker calls it a horrible idea. Snow could get so deep that people dug tunnels between buildings. Within about ten years, the railroad gave up and moved back down.\nThe same marker says what finished the town was its own police. By 1979 there were so many complaints about the speed trap that the state shut the department down, and the ticket money went with it.",
+   "sources": [
+    [
+     "Historical Marker Database: Soldier Summit",
+     "https://www.hmdb.org/m.asp?m=124086"
+    ],
+    [
+     "Utah Rails: Soldier Summit",
+     "https://utahrails.net/drgw/rg-soldier-summit.php"
+    ],
+    [
+     "Wikipedia: Soldier Summit",
+     "https://en.wikipedia.org/wiki/Soldier_Summit,_Utah"
+    ]
+   ]
+  },
+  {
+   "id": "winter-quarters",
+   "kind": "history",
+   "title": "May Day, 1900",
+   "mile": 66.5,
+   "lead": 0.8,
+   "room": 2.5,
+   "text": "Off to the right is the road to Scofield. It's a quiet little place by a reservoir now.\nOn the morning of May first, 1900, the Number Four coal mine at Winter Quarters, next to Scofield, exploded. Some people in town heard it and figured somebody was setting off holiday fireworks early.\nAbout two hundred men died. At the time, it was the worst mine disaster the country had ever seen. Coffins had to be shipped in from Salt Lake City and Denver. Sixty one of the dead were from Finland.\nCoal built everything for the next thirty miles. That's what it cost.",
+   "sources": [
+    [
+     "Utah Division of State History: The Scofield Mine Disaster",
+     "https://historytogo.utah.gov/scofield-mine"
+    ]
+   ]
+  },
+  {
+   "id": "quiet-price",
+   "kind": "quiet",
+   "title": "Price Canyon",
+   "mile": 69.5,
+   "lead": 0,
+   "room": 3,
+   "text": "I'll let you have Price Canyon for a few minutes. It gets narrow and pretty. Watch for trains.",
+   "sources": []
+  },
+  {
+   "id": "butch-cassidy",
+   "kind": "odd",
+   "title": "Butch Cassidy and payday",
+   "at": [
+    39.7323,
+    -110.8708
+   ],
+   "lead": 4.6,
+   "room": 1.6,
+   "text": "Payday at the coal mine, April 21st, 1897. The place is Castle Gate, just ahead. The paymaster is carrying the miners' wages, in gold and silver.\nButch Cassidy and Elzy Lay walk up in broad daylight, take it, and ride off. Most accounts put it between seven and nine thousand dollars, which was an enormous amount of money.\nPeople still say the loot is buried down near Robbers Roost, out in the desert. That part's folklore. The robbery is real, and there's a marker for it on the left side of the road.",
+   "sources": [
+    [
+     "Historical Marker Database: Castle Gate robbery",
+     "https://www.hmdb.org/m.asp?m=148293"
+    ],
+    [
+     "Legends of America: Castle Gate",
+     "https://www.legendsofamerica.com/ut-castlegate/"
+    ]
+   ]
+  },
+  {
+   "id": "castle-gate",
+   "kind": "history",
+   "title": "Castle Gate, 1924",
+   "at": [
+    39.7278,
+    -110.8675
+   ],
+   "lead": 2.3,
+   "room": 1.3,
+   "text": "The town of Castle Gate was named for two sandstone walls that stood like an open gate by the river. The town's gone. It was taken apart in 1974, and its people moved down near Helper.\nBefore that, on March 8th, 1924, two explosions went through the Number Two mine. All hundred seventy two men inside were killed, and a rescuer died too. Coal dust that hadn't been watered down, and open flame headlamps, got the blame.\nForty nine were Greek. Twenty two were Italian. Eight were Japanese. They left a hundred and ten widows.\nThere's a cemetery up the side road to the left.",
+   "sources": [
+    [
+     "Utah Division of State History: Castle Gate",
+     "https://historytogo.utah.gov/castle-gate"
+    ],
+    [
+     "Utah State Archives: Castle Gate",
+     "https://archives.utah.gov/tag/castle-gate"
+    ],
+    [
+     "Wikipedia: Castle Gate",
+     "https://en.wikipedia.org/wiki/Castle_Gate,_Utah"
+    ]
+   ]
+  },
+  {
+   "id": "helper",
+   "kind": "detour",
+   "title": "A town named after an engine",
+   "mile": 82.3,
+   "lead": 1.9,
+   "room": 0.9,
+   "text": "Next up is Helper, and now the name makes sense. Trains heading up to Soldier Summit needed extra engines to push. Those were called helpers, and this is where they waited.\nBy 1900, sixteen nationalities lived in this one small town. After a coal strike failed a few years later, Italian miners who got blacklisted moved down here and opened shops instead.\nIt's worth twenty minutes. There's an old Main Street and a railroad and mining museum. There's also Big John, a giant fiberglass miner. He was made from a Paul Bunyan mold, so they swapped the axe for a pick. Take exit 232 if you want in.",
+   "sources": [
+    [
+     "Utah History Encyclopedia: Helper",
+     "https://www.uen.org/utah_history_encyclopedia/h/HELPER.shtml"
+    ],
+    [
+     "Carbon County: Big John",
+     "https://www.carbon.utah.gov/attraction/big-john-statue"
+    ],
+    [
+     "Helper City: museum",
+     "https://helpercity.gov/museum"
+    ]
+   ]
+  },
+  {
+   "id": "price-museum",
+   "kind": "detour",
+   "title": "Dinosaurs in Price",
+   "mile": 89.3,
+   "lead": 3.5,
+   "room": 2,
+   "text": "Price is next. If you want dinosaurs without a hike, the Prehistoric Museum is right on Main Street. Take exit 240. It's part of Utah State, so it's the real thing. Give it about an hour. It's also an easy spot for food and a clean bathroom.",
+   "sources": [
+    [
+     "USU Eastern Prehistoric Museum: admission",
+     "https://eastern.usu.edu/prehistoric-museum/visit/admission"
+    ]
+   ]
+  }
+ ],
+ "detours": [
+  {
+   "id": "utah-lake-sp",
+   "name": "Utah Lake State Park",
+   "kind": "lake",
+   "at": [
+    40.23816,
+    -111.73855
+   ],
+   "why": "The easiest place to stand at the edge of Utah Lake. No monster guaranteed.",
+   "visit_min": 30,
+   "cost_short": "$10 to $20",
+   "cost": "Per car: $10 November to March, $20 April to October.",
+   "hours": "Winter 7am to 9pm, summer 6am to 10pm. Closed Thanksgiving, Christmas and New Year's Day.",
+   "dogs": "leash",
+   "dogs_note": "6 foot leash, and pick up after them.",
+   "road": "Paved.",
+   "exit": "I-15 exit 265, then west on Center Street to the lake.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Utah.com",
+     "https://www.utah.com/destinations/state-parks/utah-lake-state-park"
+    ],
+    [
+     "State park rules",
+     "https://stateparks.utah.gov/parks/utah-lake/rules-and-regulations/"
+    ]
+   ]
+  },
+  {
+   "id": "byu-paleo",
+   "name": "BYU Museum of Paleontology",
+   "kind": "museum",
+   "at": [
+    40.25651,
+    -111.65704
+   ],
+   "why": "Small, free, and full of real dinosaur bones from Utah.",
+   "visit_min": 45,
+   "cost_short": "Free",
+   "cost": "Free. Donations welcome.",
+   "hours": "Monday to Friday, 9am to 5pm. Closed weekends and university holidays.",
+   "dogs": "unknown",
+   "dogs_note": "No dog policy posted. Plan on dogs not being allowed inside.",
+   "road": "Paved.",
+   "exit": "I-15 exit 265, then east through Provo to 1683 N Canyon Road.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "BYU Geology",
+     "https://geology.byu.edu/museum-information"
+    ]
+   ]
+  },
+  {
+   "id": "springville-art",
+   "name": "Springville Museum of Art",
+   "kind": "museum",
+   "at": [
+    40.16057,
+    -111.60835
+   ],
+   "why": "A free art museum in a small town, close to the freeway.",
+   "visit_min": 45,
+   "cost_short": "Free",
+   "cost": "Free. Donations welcome.",
+   "hours": "Tuesday to Saturday 10am to 5pm, Wednesday until 8pm. Closed Sunday, Monday and holidays.",
+   "dogs": "unknown",
+   "dogs_note": "No dog policy posted. Plan on dogs not being allowed inside.",
+   "road": "Paved.",
+   "exit": "I-15 exit 260, then east to 126 E 400 South.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Springville Museum of Art",
+     "https://smofa.org/visit"
+    ]
+   ]
+  },
+  {
+   "id": "krishna",
+   "name": "Krishna Temple",
+   "kind": "weird",
+   "at": [
+    40.0757,
+    -111.6621
+   ],
+   "why": "A bright white temple on a hill in farm country, with llamas, peacocks and a vegetarian buffet.",
+   "visit_min": 45,
+   "cost_short": "Free",
+   "cost": "No entry fee listed. Buffet suggested donation $10 adult, $5 child.",
+   "hours": "Temple 10am to 8pm, tours 10am to 7pm, buffet 11am to 6pm.",
+   "dogs": "unknown",
+   "dogs_note": "No dog policy posted, and there are animals on the grounds. Ask first.",
+   "road": "Paved.",
+   "exit": "311 W 8500 South, a few miles south of the US-6 exit. Use Directions, then come back to US-6.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Utah Krishnas",
+     "https://www.utahkrishnas.org/general-information"
+    ]
+   ]
+  },
+  {
+   "id": "thistle-view",
+   "name": "Thistle landslide overlook",
+   "kind": "view",
+   "at": [
+    40.0136,
+    -111.4919
+   ],
+   "why": "Look down at the slide and the valley that turned into a lake. Signs explain what you are seeing.",
+   "visit_min": 10,
+   "cost_short": "Free",
+   "cost": "No fee mentioned.",
+   "hours": "Roadside pullout. No hours posted.",
+   "dogs": "unknown",
+   "dogs_note": "No rule posted. Keep them leashed, the highway is right there.",
+   "road": "Paved pullout.",
+   "exit": "Big pullout on the right, about 12.7 miles after you leave I-15, just before the big double road cut.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Utah Geological Survey",
+     "https://geology.utah.gov/map-pub/survey-notes/geosights/thistle-landslide/"
+    ]
+   ]
+  },
+  {
+   "id": "fifth-water",
+   "name": "Fifth Water Hot Springs",
+   "kind": "hike",
+   "at": [
+    40.08422,
+    -111.35475
+   ],
+   "why": "Blue hot pools under a waterfall, about 4.5 miles round trip on foot.",
+   "visit_min": 180,
+   "cost_short": "$10",
+   "cost": "$10 per car, good for 3 days.",
+   "hours": "Open all year, but the road gate closes from about mid-November to late April, which adds about 3 miles to the hike.",
+   "dogs": "unknown",
+   "dogs_note": "No clear rule found. The Forest Service warns not to let pets drink the water or touch the algae.",
+   "road": "Paved for 11 miles up Diamond Fork.",
+   "exit": "Left off US-6 onto Diamond Fork Road.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "US Forest Service: Three Forks",
+     "https://www.fs.usda.gov/r04/uinta-wasatch-cache/recreation/three-forks-trailhead-0"
+    ],
+    [
+     "Visit Utah",
+     "https://www.visitutah.com/places-to-go/cities-and-towns/provo-utah-valley/fifth-water-hot-springs"
+    ]
+   ]
+  },
+  {
+   "id": "tie-fork-stop",
+   "name": "Tie Fork rest area",
+   "kind": "weird",
+   "at": [
+    39.95073,
+    -111.21721
+   ],
+   "why": "A rest stop built like a railroad roundhouse, with a full-size replica steam engine.",
+   "visit_min": 15,
+   "cost_short": "Free",
+   "cost": "Free.",
+   "hours": "No hours posted.",
+   "dogs": "unknown",
+   "dogs_note": "No rule found. Leash them.",
+   "road": "Paved.",
+   "exit": "On the left, about 29 miles after you leave I-15.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "UDOT",
+     "https://connect.udot.utah.gov/2010/07/19/do-the-locomotion/"
+    ]
+   ]
+  },
+  {
+   "id": "scofield",
+   "name": "Scofield State Park",
+   "kind": "lake",
+   "at": [
+    39.77838,
+    -111.15424
+   ],
+   "why": "A high mountain reservoir, close to where the 1900 mine disaster happened.",
+   "visit_min": 30,
+   "cost_short": "$10",
+   "cost": "$10 per car for the day.",
+   "hours": "Summer 7am to 10pm, winter 8am to 5pm.",
+   "dogs": "leash",
+   "dogs_note": "6 foot leash. Not on the beaches or in the water.",
+   "road": "Use Directions and check snow in winter.",
+   "exit": "Right on State Route 96, near Colton.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Scofield fees",
+     "https://stateparks.utah.gov/parks/scofield/park-fees/"
+    ],
+    [
+     "State park rules",
+     "https://stateparks.utah.gov/resources/policies-and-park-rules/"
+    ]
+   ]
+  },
+  {
+   "id": "helper-town",
+   "name": "Helper: Main Street and the railroad museum",
+   "kind": "town",
+   "at": [
+    39.68295,
+    -110.85628
+   ],
+   "why": "Old railroad town with a mining museum and a giant fiberglass miner named Big John.",
+   "visit_min": 45,
+   "cost_short": "Free to walk",
+   "cost": "Main Street is free. Museum price not posted, so ask.",
+   "hours": "Museum Tuesday to Saturday, 11am to 4pm. Closed Sundays and major holidays.",
+   "dogs": "unknown",
+   "dogs_note": "Main Street is outdoors. No museum dog policy posted.",
+   "road": "Paved.",
+   "exit": "Exit 232, then into town.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Helper City",
+     "https://helpercity.gov/museum"
+    ],
+    [
+     "Carbon County",
+     "https://www.carbon.utah.gov/attraction/western-mining-railroad-museum"
+    ]
+   ]
+  },
+  {
+   "id": "price-prehistoric",
+   "name": "Prehistoric Museum in Price",
+   "kind": "museum",
+   "at": [
+    39.60014,
+    -110.80804
+   ],
+   "why": "Full dinosaur skeletons and the people who lived here first, right on Main Street.",
+   "visit_min": 60,
+   "cost_short": "$7",
+   "cost": "Adults $7, kids 2 to 12 $3, family $20. Free Thursdays 4 to 7pm.",
+   "hours": "Sunday to Wednesday 9am to 5pm, Thursday to Saturday 9am to 7pm. Closed Thanksgiving, Dec 24, 25, 31 and Jan 1.",
+   "dogs": "unknown",
+   "dogs_note": "Not mentioned. Plan on dogs not being allowed inside.",
+   "road": "Paved.",
+   "exit": "Exit 240, then Main Street to 155 East.",
+   "checked": "Jan 2027",
+   "sources": [
+    [
+     "Museum admission",
+     "https://eastern.usu.edu/prehistoric-museum/visit/admission"
+    ]
+   ]
   }
  ],
  "lookup": [

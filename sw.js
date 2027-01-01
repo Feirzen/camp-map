@@ -1,9 +1,9 @@
 /* Camp Map service worker: app works offline, map tiles you've seen or saved stay available. */
-const APP = "cm-app-v7";
+const APP = "cm-app-v8";
 const TILES = "cm-tiles";
 const DATA = "cm-data";
-const SHELL = ["./", "index.html", "styles.css?v=5", "app.js?v=7", "content.js?v=5", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css",
-  "manifest.webmanifest", "icons/favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "data/areas/index.json"];
+const SHELL = ["./", "index.html", "styles.css?v=5", "app.js?v=8", "trip-engine.js?v=1", "trips.js?v=1", "trips.css?v=1", "content.js?v=5", "vendor/maplibre-gl.js", "vendor/maplibre-gl.css",
+  "manifest.webmanifest", "icons/favicon.svg", "icons/apple-touch-icon.png", "icons/icon-192.png", "data/areas/index.json", "trips/index.json"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(APP).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -62,6 +62,12 @@ self.addEventListener("fetch", e => {
 
   const isPage = same && (req.mode === "navigate" || /\/(index\.html)?$/.test(url.pathname));
   if (isPage) return e.respondWith(pageFirst(req));
+  // road trips: recordings never change under the same name, so a saved copy always wins.
+  // Trip details try the network for 3 seconds, then use the saved copy (one weak bar shouldn't freeze the app).
+  if (same && url.pathname.includes("/trips/")) {
+    if (url.pathname.endsWith(".mp3")) return e.respondWith(caches.match(req.url).then(r => r || fetch(req)));
+    return e.respondWith(Promise.race([networkFirst(req, DATA), new Promise(r => setTimeout(r, 3000)).then(() => caches.match(req, { ignoreSearch: true })).then(r => r || new Promise(() => {}))]));
+  }
   if (same && url.pathname.includes("/data/")) return e.respondWith(networkFirst(req, DATA));
   if (same) return e.respondWith(caches.match(req, { ignoreSearch: false }).then(r => r || caches.match(req, { ignoreSearch: true })).then(r => r || fetch(req).catch(() => caches.match("index.html"))));
 

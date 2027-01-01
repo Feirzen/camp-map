@@ -29,6 +29,8 @@ jobs:
         run: for d in trips/*/; do node tools/trips/route.mjs "$(basename "$d")"; done
       - name: Check where places are
         run: for d in trips/*/; do node tools/trips/places.mjs "$(basename "$d")"; done
+      - name: Measure each stop
+        run: for d in trips/*/; do node tools/trips/stops.mjs "$(basename "$d")"; done
       - name: Save
         run: |
           git config user.name "camp-map bot"

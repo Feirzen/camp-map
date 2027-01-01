@@ -53,7 +53,13 @@ const I = {
   storm: "M7 15h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 15zM13 15l-2 4h3l-2 4",
   share: "M12 3v12M8 7l4-4 4 4M5 12v8h14v-8",
   heart: "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z",
-  lock: "M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"
+  lock: "M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3",
+  road: "M8.5 4L4 20M15.5 4L20 20M12 5v2.5M12 11v2.5M12 17v3",
+  clock: "M12 3.5a8.5 8.5 0 1 1 0 17a8.5 8.5 0 1 1 0-17zM12 7.5V12l3 2",
+  play: "M8 5.5v13l10.5-6.5z",
+  pause: "M8.5 5.5v13M15.5 5.5v13",
+  turn: "M6 20v-7a4 4 0 0 1 4-4h8M14 5l4 4-4 4",
+  moon: "M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"
 };
 const ic = (n, cls = "ic") => `<svg viewBox="0 0 24 24" class="${cls}" aria-hidden="true"><path d="${I[n] || I.dot}"/></svg>`;
 
@@ -139,7 +145,7 @@ body.addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return;
   const a = b.dataset.act, v = b.dataset.v;
   if (a === "close") closeSheet();
-  else if (a === "back") { const prev = sheetStack.pop(); if (prev != null) { body.innerHTML = prev; body.scrollTop = 0; } else closeSheet(); }
+  else if (a === "back") { const prev = sheetStack.pop(); if (prev != null) { body.innerHTML = prev; body.scrollTop = 0; window.CM.onBack?.(); } else closeSheet(); }
   else if (a === "place") openPlace(findPlace(v), true);
   else if (a === "area") openArea(S.areas.find(x => x.id === v), true);
   else if (a === "guide") openGuide(v, true);
@@ -244,6 +250,10 @@ map.on("load", async () => {
   map.addLayer({ id: "land-fill", type: "fill", source: "land", layout: { visibility: "none" }, paint: { "fill-color": landColor("fill"), "fill-opacity": 0.5 } }, firstSymbol);
   map.addLayer({ id: "land-line", type: "line", source: "land", layout: { visibility: "none" }, paint: { "line-color": landColor("line"), "line-width": 1, "line-opacity": 0.75 } }, firstSymbol);
   map.addLayer({ id: "trails", type: "line", source: "trails", minzoom: 11, layout: { "line-cap": "round" }, paint: { "line-color": "#A8492A", "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1, 15, 2.6], "line-dasharray": [0.6, 2.2], "line-opacity": 0.85 } });
+  // the open road trip: its line and its stops
+  ["trip", "trip-stops"].forEach(id => map.addSource(id, { type: "geojson", data: empty }));
+  map.addLayer({ id: "trip-case", type: "line", source: "trip", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#1F1E1B", "line-width": ["interpolate", ["linear"], ["zoom"], 6, 5.5, 13, 10] } });
+  map.addLayer({ id: "trip-line", type: "line", source: "trip", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#F2C14E", "line-width": ["interpolate", ["linear"], ["zoom"], 6, 3, 13, 6.5] } });
   const label = { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 12, "text-offset": [0, 1.55], "text-anchor": "top", "text-max-width": 9, "text-optional": true };
   const lpaint = { "text-color": "#1F1E1B", "text-halo-color": "#FFFCF5", "text-halo-width": 1.6 };
   // icons and labels are separate layers so icons still draw if label fonts can't load offline
@@ -258,6 +268,7 @@ map.on("load", async () => {
   map.addLayer({ id: "area-line", type: "line", source: "areas", maxzoom: 11.5, layout: { "line-join": "round" }, paint: { "line-color": "#C8643F", "line-width": 1.4, "line-dasharray": [3, 2], "line-opacity": fade } }, "osm-lbl");
   map.addLayer({ id: "area-lbl", type: "symbol", source: "areasL", maxzoom: 11, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-max-width": 9, "text-letter-spacing": 0.03, "symbol-placement": "point" }, paint: { "text-color": "#8A4120", "text-halo-color": "#FFFCF5", "text-halo-width": 2, "text-opacity": fade } });
   map.addLayer({ id: "pin-sym", type: "symbol", source: "pins", layout: { "icon-image": "k-pin", "icon-size": 1.05, "icon-allow-overlap": true } });
+  map.addLayer({ id: "trip-sym", type: "symbol", source: "trip-stops", layout: { "icon-image": ["concat", "k-", ["get", "kind"]], "icon-size": 1, "icon-allow-overlap": true } });
   applyBase(); applyLand(); applyLayers(); refreshPins();
   await loadData();
 });
@@ -559,6 +570,8 @@ map.on("click", e => {
   $("#results").hidden = true;
   const p = e.point, box = [[p.x - 16, p.y - 16], [p.x + 16, p.y + 16]];
   const layers = ["pin-sym", "cur-sym", "osm-sym"].filter(l => map.getLayer(l));
+  const stop = map.getLayer("trip-sym") && map.queryRenderedFeatures(box, { layers: ["trip-sym"] })[0];
+  if (stop && window.CM.onTripStop) { window.CM.onTripStop(stop.properties.id); return; }
   const hit = map.queryRenderedFeatures(box, { layers })[0];
   if (hit) { openPlace(findPlace(hit.properties.id)); return; }
   const ar = map.getZoom() < 11 && map.queryRenderedFeatures(box, { layers: ["area-fill", "area-lbl"] })[0];
@@ -793,6 +806,7 @@ function openMenu() {
     <div class="toggles">${GROUPS.map(g => `<label class="tog">${g.id === "free" ? '<span class="mini" style="flex:none;width:18px;height:18px;margin:0 2px"></span>' : ic(g.icon)}<span>${g.label}</span><input type="checkbox" class="sw" data-g="${g.id}" ${S.on[g.id] ? "checked" : ""}></label>`).join("")}</div>
 
     <div class="menu-rows">
+      <button class="row" data-trip="list"><span class="dot gold">${ic("road", "ic sm")}</span><span class="t"><b>Road trips</b><small>Stories that play as you drive</small></span></button>
       <button class="row" data-act="guides"><span class="dot">${ic("book", "ic sm")}</span><span class="t"><b>Guides</b><small>Bears, fire, dogs, hot springs, checklist</small></span></button>
       <button class="row" data-act="nearby"><span class="dot">${ic("list", "ic sm")}</span><span class="t"><b>All spots as a list</b><small>Filter by kind, area, dogs, roads</small></span></button>
     </div>
@@ -1021,10 +1035,11 @@ function runSearch() {
     res.hidden = false; return;
   }
   const hit = x => (x.name || "").toLowerCase().includes(s);
+  const trips = (window.CM.trips?.list() || []).filter(t => `${t.name} ${t.from} ${t.to} road trip`.toLowerCase().includes(s));
   const areas = S.areas.filter(a => hit(a) || a.summary.toLowerCase().includes(s)).slice(0, 4);
   const kindHit = p => (KIND[p.kind]?.label || "").toLowerCase().includes(s);
   const places = [...S.pins.map(p => ({ ...p, kind: "pin" })), ...S.places, ...S.osm].filter(p => hit(p) || kindHit(p)).slice(0, 12);
-  res.innerHTML = (areas.length ? `<h5>Areas</h5>${areas.map(a => `<button class="row" data-a="${a.id}"><span class="dot">${ic("book", "ic sm")}</span><span class="t"><b>${esc(a.name)}</b><small>${esc(a.drive || "")}</small></span></button>`).join("")}` : "")
+  res.innerHTML = (trips.length ? `<h5>Road trips</h5>${trips.map(t => `<button class="row" data-trip="open" data-v="${esc(t.id)}"><span class="dot gold">${ic("road", "ic sm")}</span><span class="t"><b>${esc(t.from)} to ${esc(t.to)}</b><small>${Math.round(t.miles)} miles</small></span></button>`).join("")}` : "") + (areas.length ? `<h5>Areas</h5>${areas.map(a => `<button class="row" data-a="${a.id}"><span class="dot">${ic("book", "ic sm")}</span><span class="t"><b>${esc(a.name)}</b><small>${esc(a.drive || "")}</small></span></button>`).join("")}` : "")
     + (places.length ? `<h5>Spots</h5>${places.map(p => placeRow(p).replace('data-act="place"', 'data-p')).join("")}` : "")
     + `<button class="row" data-ask="1"><span class="dot">${ic("ask", "ic sm")}</span><span class="t"><b>Ask Claude about “${esc(q.value.trim())}”</b><small>I'll research it and add it to the map</small></span></button>`;
   res.hidden = false;
@@ -1036,7 +1051,8 @@ $("#qClear").onclick = () => { q.value = ""; runSearch(); q.focus(); };
 res.addEventListener("click", e => {
   const b = e.target.closest(".row"); if (!b) return;
   res.hidden = true; q.blur();
-  if (b.dataset.a) openArea(S.areas.find(a => a.id === b.dataset.a));
+  if (b.dataset.trip) window.CM.trips.openTrip(b.dataset.v);
+  else if (b.dataset.a) openArea(S.areas.find(a => a.id === b.dataset.a));
   else if (b.dataset.g) openGuide(b.dataset.g);
   else if (b.dataset.ask) askClaude(`Find good camping and cool spots for "${q.value.trim()}" in Utah. We have a dog, a Honda Civic, and prefer free camping near water. Add the best ones to my camp map.`);
   else if (b.hasAttribute("data-p")) { const p = findPlace(b.dataset.v); if (p) { map.flyTo({ center: [p.lon, p.lat], zoom: Math.max(map.getZoom(), 13), speed: 1.4 }); openPlace(p); } }
@@ -1065,5 +1081,9 @@ if (!LS.get("hinted", false)) {
   h.querySelector("button").onclick = () => { h.hidden = true; LS.set("hinted", true); };
 }
 
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+/* what trips.js borrows from this file */
+window.CM = { map, S, LS, ic, esc, toast, tick, openSheet, closeSheet, askClaude, tileKey, RASTERS, dirUrl,
+  fitTrip: line => { const x = line.map(c => c[0]), y = line.map(c => c[1]); map.fitBounds([[Math.min(...x), Math.min(...y)], [Math.max(...x), Math.max(...y)]], { padding: { top: 140, bottom: Math.round(innerHeight * 0.42), left: 50, right: 50 }, maxZoom: 11, duration: 900 }); } };
+
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
