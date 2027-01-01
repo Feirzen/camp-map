@@ -302,6 +302,7 @@ function build() {
 }
 async function startTrip(id, over) {
   unlock();                                   // must happen inside the tap
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch {}   // be heard even with the silent switch on
   const g = await loadGuide(id), run = LS.get("trip-run", null);
   useEngine(g); if (E.playing) stopClip();
   const resume = !over && run?.id === id && fresh(run);
@@ -321,9 +322,9 @@ function onFix(p) {
   if (Date.now() - savedAt > 5000) { savedAt = Date.now(); persist(); warm(); }
 }
 function onGpsErr(e) { if (e.code === 1) gpsErr = "Location is off. Allow it in Settings, or use All tracks."; draw(); }
-function persist() { if (driving && E.mile != null) LS.set("trip-run", { id: E.g.id, at: Date.now(), ...E.save() }); }
+function persist(live = true) { if (driving && E.mile != null) LS.set("trip-run", { id: E.g.id, at: Date.now(), live, ...E.save() }); }
 function endTrip() {
-  persist(); driving = false; if (watchId != null) navigator.geolocation.clearWatch(watchId); watchId = null; clearInterval(slowTimer);
+  persist(false); driving = false; if (watchId != null) navigator.geolocation.clearWatch(watchId); watchId = null; clearInterval(slowTimer);
   if (E.playing) { stopClip(); E.playing = null; } E.held = null;
   lock?.release?.().catch(() => {}); lock = null;
   if (E.arrived) LS.set("trip-run", null);
@@ -380,9 +381,9 @@ function draw() {
   ui.classList.toggle("talking", !!t);
   // the card: a turn if one is close, then a stop, then the next story
   const det = E.nextDetour(6); let n = null;
-  if (m != null && !E.off) {
+  if (m != null && !E.off && !E.arrived) {
     if (turn && turn.mile - m < 8) n = ["turn", turn.short || "Turn", turn.title, turn.mile - m];
-    else if (det) n = [DK[det.kind] || "star", `Adds ${dur(addedTotal(det))} · ${DOGS[det.dogs] || DOGS.unknown}`, det.name, det.mile - m];
+    else if (det) n = [DK[det.kind] || "star", `Adds ${dur(addedTotal(det))}${det.dogs === "unknown" ? "" : " · " + DOGS[det.dogs]}`, det.name, det.mile - m];
     else if (story) n = ["sound", "Next story", story.title, story.start - m];
     else if (turn) n = ["turn", turn.short || "Turn", turn.title, turn.mile - m];
   }
@@ -416,5 +417,6 @@ window.CM.onBack = () => { if ($("#tripList")) { drawList(); savedState(G); } };
 function fromHash() { const m = /^#trip=([\w-]+)/.exec(location.hash); if (m) openTrip(m[1]); }
 addEventListener("hashchange", fromHash);
 window.CM.trips = { open: openTrips, openTrip, start: startTrip, engine: () => E, audio: A, list: () => index };
-loadIndex().catch(() => {}).then(fromHash);
+// if the phone closed the app in the middle of a drive, come back to that trip with "Pick up at mile ..." ready
+loadIndex().catch(() => {}).then(() => { const run = LS.get("trip-run", null); if (location.hash) fromHash(); else if (run?.live && fresh(run)) openTrip(run.id); });
 })();
