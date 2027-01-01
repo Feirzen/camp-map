@@ -4,8 +4,8 @@
  "from": "Lehi",
  "to": "Moab",
  "updated": "2027-01-01",
- "summary": "Down the freeway, through the canyon that drowned a town, over Soldier Summit, and out into the red rock. About 205 miles without stops.",
- "minutes": 215,
+ "summary": "Down the freeway, through the canyon that drowned a town, over Soldier Summit, and out into the red rock.",
+ "minutes": 205,
  "waypoints": [
   {
    "name": "Lehi Main Street",
@@ -165,7 +165,7 @@
    "lead": 0,
    "room": 3,
    "legend": "The sleeping woman is a campfire story written by a BYU professor around 1922, not a Native American tradition. The Park Service documents where it came from.",
-   "text": "The giant on your left is Mount Timpanogos, about eleven thousand seven hundred fifty feet. It's mostly limestone and dolomite, and limestone like this started out at the bottom of warm, shallow seas.\nPeople here will tell you to look for a woman lying on her back along the ridgeline. The legend says she's a heartbroken princess, and plenty of folks grew up hearing it as an old Native American story.\nIt isn't. The National Park Service traces it to a B Y U professor named Eugene Roberts, who most likely told it at a bonfire in the early 1920s, the night before a group hike up the mountain. It was such a good story that people took it for the real thing. There are at least a dozen versions now.",
+   "text": "The giant on your left is Mount Timpanogos, about eleven thousand seven hundred fifty feet. It's mostly limestone and dolomite, and limestone like this started out at the bottom of warm, shallow seas.\nPeople here will tell you to look for a woman lying on her back along the ridgeline. The legend says she's a heartbroken princess, and plenty of folks grew up hearing it as an old Native American story.\nIt isn't. The National Park Service traces it to a BYU professor named Eugene Roberts, who most likely told it at a bonfire in the early 1920s, the night before a group hike up the mountain. It was such a good story that people took it for the real thing. There are at least a dozen versions now.",
    "sources": [
     [
      "National Park Service: The Legend of Timpanogos",
@@ -231,7 +231,7 @@
    "mile": 12.6,
    "lead": 0,
    "room": 1.6,
-   "text": "Look left at the mountain over Provo for the big white Y. Students and teachers built it in 1906, passing lime, rock and sand up the slope hand to hand.\nThe plan was B, Y and U. They ran low on lime, and on energy, and decided one letter was plenty.",
+   "text": "Look left at the mountain over Provo for the big white Y. Students and faculty built it in 1906, passing lime, rock and sand up the slope hand to hand.\nThe plan was B, Y and U. They ran low on lime, and on energy, and decided one letter was plenty.",
    "sources": [
     [
      "BYU Magazine: An Ode to the Y",
@@ -269,7 +269,7 @@
    "mile": 17.6,
    "lead": 0.2,
    "room": 1.6,
-   "text": "Notice how the mountains on your left don't ease up out of the valley? They just stand up. That's the Wasatch Fault, running about two hundred twenty miles from Idaho down to central Utah.\nIt's still active. The U S Geological Survey says each of the middle sections has had a quake of around magnitude seven roughly every nine hundred to thirteen hundred years.",
+   "text": "Notice how the mountains on your left don't ease up out of the valley? They just stand up. That's the Wasatch Fault, running about two hundred twenty miles from Idaho down to central Utah.\nIt's still active. The U.S. Geological Survey says each of the middle sections has had a quake of around magnitude seven roughly every nine hundred to thirteen hundred years.",
    "sources": [
     [
      "USGS: How big and how frequent are earthquakes on the Wasatch fault",
@@ -332,7 +332,7 @@
    "mile": 35.1,
    "lead": 4,
    "room": 1.6,
-   "text": "We're coming up on my favorite disaster of the whole drive.\nIn April 1983, the mountainside ahead started to move. Not a crash. A slow shove, three and a half feet an hour at its fastest. But it was over a mile long and nearly two hundred feet thick, and it slid right across the river and made a dam two hundred twenty feet high.\nThe river had nowhere to go, so it filled up behind it. A railroad town named Thistle sat right there, and it went under. The lake got a hundred sixty feet deep. It took out the railroad and both highways, and it became Utah's first presidential disaster declaration. More than two hundred million dollars of damage. As of 2005, the Geological Survey still called it the most expensive landslide in U.S. history.\nThey drained the lake later that year. The road you're on is the new one.\nIf you want to see it, there's a big pullout with signs on the right in a couple of miles, just before the road cuts through the mountain.",
+   "text": "We're coming up on my favorite disaster of the whole drive.\nIn April 1983, the mountainside ahead started to move. Not a crash. A slow shove, three and a half feet an hour at its fastest. But it was over a mile long and nearly two hundred feet thick, and it slid right across the river and made a dam two hundred twenty feet high.\nThe river had nowhere to go, so it filled up behind it. A railroad town named Thistle sat right there, and it went under. The lake got a hundred sixty feet deep. It took out the railroad and both highways, and it became Utah's first presidential disaster declaration. More than two hundred million dollars of damage. As of 2005, the Geological Survey still called it the most expensive landslide in U.S. history.\nThey drained the lake later that year. The road you're on is the new one.\nIf you want to see it, there's a big pullout with signs on the right in about three miles, just before the road cuts through the mountain.",
    "sources": [
     [
      "Utah Geological Survey: Thistle landslide",
@@ -1190,15 +1190,16 @@
      "UDOT",
      "https://connect.udot.utah.gov/2010/07/19/do-the-locomotion/"
     ]
-   ]
+   ],
+   "drive_min": 0
   },
   {
    "id": "scofield",
    "name": "Scofield State Park",
    "kind": "lake",
    "at": [
-    39.77838,
-    -111.15424
+    39.7909,
+    -111.129
    ],
    "why": "A high mountain reservoir, close to where the 1900 mine disaster happened.",
    "visit_min": 30,
@@ -1298,7 +1299,8 @@
      "BLM: Cleveland-Lloyd Quarry",
      "https://www.blm.gov/visit/cleveland-lloyd-dinosaur-quarry"
     ]
-   ]
+   ],
+   "drive_min": 110
   },
   {
    "id": "powell-museum",
@@ -1373,7 +1375,8 @@
      "Utah Geological Survey: Crystal Geyser",
      "https://geology.utah.gov/map-pub/survey-notes/geosights/crystal-geyser/"
     ]
-   ]
+   ],
+   "drive_min": 40
   },
   {
    "id": "goblin-valley",
@@ -1452,7 +1455,8 @@
      "BLM: Mill Canyon",
      "https://www.blm.gov/visit/mill-canyon-dinosaur-trailhead-interpretive-site"
     ]
-   ]
+   ],
+   "drive_min": 10
   },
   {
    "id": "dead-horse-stop",
@@ -1481,7 +1485,8 @@
      "Park brochure (PDF)",
      "https://stateparks.utah.gov/wp-content/uploads/sites/13/2025/08/2025-park-brochure-1.pdf"
     ]
-   ]
+   ],
+   "drive_min": 65
   },
   {
    "id": "island-sky",

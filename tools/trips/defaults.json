@@ -1,7 +1,7 @@
 {
  "voice": "af_heart",
  "speed": 0.98,
- "offTrack": "Looks like we missed the turn. No stress. Turn around when it's safe, and I'll pick back up once we're on the route again.",
+ "offTrack": "Looks like we've left the route. If that was on purpose, have fun. If not, turn around when it's safe. Either way, I'll pick back up when we're on the road again.",
  "say": {
   "US-": "U.S. ",
   "I-70": "I 70",
@@ -16,6 +16,7 @@
   "Goshen": "Goashen",
   "Durango": "Duh-rango",
   "Domínguez": "Doe-mean-guess",
-  "Taos": "Touse"
+  "Taos": "Touse",
+  "BYU": "B Y U"
  }
 }

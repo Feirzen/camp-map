@@ -127,6 +127,19 @@ function roadArt(scenes, miles) {
     <path d="M0 66h320v18H0z" fill="#E9DDC4"/><path d="M-4 75c60-9 100 7 160 0s110-7 170-1" fill="none" stroke="#3D3A34" stroke-width="7" stroke-linecap="round"/><path d="M-4 75c60-9 100 7 160 0s110-7 170-1" fill="none" stroke="#F2C14E" stroke-width="1.3" stroke-dasharray="8 7"/></svg>`;
 }
 
+// the route itself, sketched from the real road line, with a dot for every stop and the towns along the way
+function routeArt(g) {
+  const W = 340, H = 190, xs = g.line.map(p => p[0]), ys = g.line.map(p => p[1]), k = Math.cos(ys[0] * Math.PI / 180);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), s = Math.min((W - 84) / ((x1 - x0) * k), (H - 44) / (y1 - y0));
+  const P = (lon, lat) => [((lon - (x0 + x1) / 2) * k * s + W / 2).toFixed(1), (H / 2 - (lat - (y0 + y1) / 2) * s).toFixed(1)];
+  const line = "M" + g.line.filter((_, i) => i % 3 === 0 || i === g.line.length - 1).map(p => P(...p).join(" ")).join("L"), inside = p => p[0] > 8 && p[0] < W - 8 && p[1] > 8 && p[1] < H - 8;
+  const A = P(...g.line[0]), B = P(...g.line[g.line.length - 1]), flip = +A[0] < +B[0];
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect width="${W}" height="${H}" fill="#EFE6D2"/><path d="M-5 150q50-26 96-8t90 4 80 8 90-14V200H-5z" fill="#E6D3AE"/><path d="M-5 60q40-34 84-22t76-12 90 6 100-10V-5H-5z" fill="#DDE6CC"/>
+    <path d="${line}" fill="none" stroke="#1F1E1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${line}" fill="none" stroke="#F2C14E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    ${g.detours.map(d => P(d.lon, d.lat)).filter(inside).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="4.4" fill="#FFFCF5" stroke="#1F1E1B" stroke-width="1.5"/>`).join("")}
+    ${[[A, g.from, flip], [B, g.to, !flip]].map(([p, n, left]) => `<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#D97757" stroke="#1F1E1B" stroke-width="2"/><text x="${+p[0] + (left ? -12 : 12)}" y="${+p[1] + 5}" text-anchor="${left ? "end" : "start"}">${esc(n)}</text>`).join("")}</svg>`;
+}
+
 /* ---------- one trip ---------- */
 const view = { show: "all" };
 async function openTrip(id, push = false) {
@@ -134,6 +147,7 @@ async function openTrip(id, push = false) {
   G = g; useEngine(g); drawOnMap(g); fitTrip(g.line);
   const run = LS.get("trip-run", null), canResume = run?.id === id && fresh(run);
   openSheet(`${push ? back : ""}<div class="kicker">Road trip</div><h2>${esc(g.from)} to ${esc(g.to)}</h2><p>${esc(g.summary)}</p>
+    <button class="route-map ${g.line[g.line.length - 1][0] > g.line[0][0] ? "l" : ""}" data-trip="map" aria-label="See the route on the map">${routeArt(g)}<span>${ic("view", "ic sm")}See it on the map</span></button>
     <div class="facts"><div class="fact">${ic("road")}<b>${Math.round(g.miles)} miles</b></div><div class="fact">${ic("clock")}<b>${dur(g.minutes)}</b></div><div class="fact">${ic("sound")}<b>${dur(Math.round(g.tracks.reduce((a, t) => a + t.secs, 0) / 60))} of audio</b></div></div>
     <div class="actions"><button class="btn primary big" data-trip="start" data-v="${esc(id)}">${ic("nav", "ic")}${canResume ? `Pick up at mile ${Math.round(run.mile)}` : "Start"}</button></div>
     ${canResume ? `<button class="linkish" data-trip="restart" data-v="${esc(id)}">Start over instead</button>` : ""}
@@ -368,7 +382,7 @@ function draw() {
   const det = E.nextDetour(6); let n = null;
   if (m != null && !E.off) {
     if (turn && turn.mile - m < 8) n = ["turn", turn.short || "Turn", turn.title, turn.mile - m];
-    else if (det) n = [DK[det.kind] || "star", `Stop · adds ${dur(addedTotal(det))} · ${DOGS[det.dogs] || DOGS.unknown}`, det.name, det.mile - m];
+    else if (det) n = [DK[det.kind] || "star", `Adds ${dur(addedTotal(det))} · ${DOGS[det.dogs] || DOGS.unknown}`, det.name, det.mile - m];
     else if (story) n = ["sound", "Next story", story.title, story.start - m];
     else if (turn) n = ["turn", turn.short || "Turn", turn.title, turn.mile - m];
   }
@@ -388,6 +402,7 @@ document.addEventListener("click", e => {
   const a = b.dataset.trip, v = b.dataset.v;
   if (a === "open") openTrip(v, !!b.closest("#sheet"));
   else if (a === "list") openTrips(true);
+  else if (a === "map") { closeSheet(); fitTrip(G.line, 150); }
   else if (a === "start") startTrip(v, false);
   else if (a === "restart") startTrip(v, true);
   else if (a === "save") saveTrip(v);

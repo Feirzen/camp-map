@@ -1,12 +1,15 @@
 name: Build trips
 
-# Runs when a trip's trip.json changes. Finds the road line and saves it back to the same branch.
+# Turns trips/<id>/trip.json into a finished trip: road line, places, real detour times, recordings,
+# the packaged guide, and a full set of pretend drives. Saves the result back to the same branch.
+# If a check fails, nothing is saved and the log says what to fix. See trips/HOWTO.md.
 on:
   workflow_dispatch:
   push:
     paths:
       - "trips/*/trip.json"
       - "tools/trips/**"
+      - "trip-engine.js"
       - ".github/workflows/trips.yml"
 
 permissions:
@@ -19,18 +22,40 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Find the road
-        run: for d in trips/*/; do node tools/trips/route.mjs "$(basename "$d")"; done
-      - name: Check where places are
-        run: for d in trips/*/; do node tools/trips/places.mjs "$(basename "$d")"; done
-      - name: Measure each stop
-        run: for d in trips/*/; do node tools/trips/stops.mjs "$(basename "$d")"; done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Get the voice
+        id: voice
+        uses: actions/cache@v4
+        with:
+          path: ~/kokoro
+          key: kokoro-v1.0
+      - if: steps.voice.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/kokoro && cd ~/kokoro
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do curl -sSLfO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
+      - run: |
+          pip install -q kokoro-onnx soundfile
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Build and test every trip
+        run: |
+          set -e
+          for d in trips/*/; do
+            id=$(basename "$d"); echo "== $id"
+            node tools/trips/route.mjs "$id"
+            node tools/trips/places.mjs "$id"
+            node tools/trips/stops.mjs "$id"
+            python3 tools/trips/voice.py "$id" ~/kokoro/kokoro-v1.0.onnx ~/kokoro/voices-v1.0.bin
+            node tools/trips/build.mjs "$id"
+            node tools/trips/check.mjs "$id" --show
+          done
       - name: Save
         run: |
           git config user.name "camp-map bot"

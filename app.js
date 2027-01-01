@@ -268,7 +268,7 @@ map.on("load", async () => {
   map.addLayer({ id: "area-line", type: "line", source: "areas", maxzoom: 11.5, layout: { "line-join": "round" }, paint: { "line-color": "#C8643F", "line-width": 1.4, "line-dasharray": [3, 2], "line-opacity": fade } }, "osm-lbl");
   map.addLayer({ id: "area-lbl", type: "symbol", source: "areasL", maxzoom: 11, layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-max-width": 9, "text-letter-spacing": 0.03, "symbol-placement": "point" }, paint: { "text-color": "#8A4120", "text-halo-color": "#FFFCF5", "text-halo-width": 2, "text-opacity": fade } });
   map.addLayer({ id: "pin-sym", type: "symbol", source: "pins", layout: { "icon-image": "k-pin", "icon-size": 1.05, "icon-allow-overlap": true } });
-  map.addLayer({ id: "trip-sym", type: "symbol", source: "trip-stops", layout: { "icon-image": ["concat", "k-", ["get", "kind"]], "icon-size": 1, "icon-allow-overlap": true } });
+  map.addLayer({ id: "trip-sym", type: "symbol", source: "trip-stops", layout: { "icon-image": ["concat", "k-", ["get", "kind"]], "icon-size": ["interpolate", ["linear"], ["zoom"], 6, 0.6, 10, 1], "icon-allow-overlap": true } });
   applyBase(); applyLand(); applyLayers(); refreshPins();
   await loadData();
 });
@@ -1083,7 +1083,7 @@ if (!LS.get("hinted", false)) {
 
 /* what trips.js borrows from this file */
 window.CM = { map, S, LS, ic, esc, toast, tick, openSheet, closeSheet, askClaude, tileKey, RASTERS, dirUrl,
-  fitTrip: line => { const x = line.map(c => c[0]), y = line.map(c => c[1]); map.fitBounds([[Math.min(...x), Math.min(...y)], [Math.max(...x), Math.max(...y)]], { padding: { top: 140, bottom: Math.round(innerHeight * 0.42), left: 50, right: 50 }, maxZoom: 11, duration: 900 }); } };
+  fitTrip: (line, bottom = Math.round(innerHeight * 0.42)) => { const x = line.map(c => c[0]), y = line.map(c => c[1]); map.fitBounds([[Math.min(...x), Math.min(...y)], [Math.max(...x), Math.max(...y)]], { padding: { top: 140, bottom, left: 50, right: 50 }, maxZoom: 11, duration: 900 }); } };
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();

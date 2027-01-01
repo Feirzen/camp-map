@@ -148,7 +148,8 @@ class TripEngine {
   // what's coming: for the driving screen
   nextTurn() { return this.mile == null ? null : this.tracks.find(t => t.kind === "turn" && t.mile > this.mile) || null; }
   nextStory() { return this.mile == null ? null : this.tracks.find(t => t.kind !== "turn" && t.kind !== "quiet" && t.kind !== "heads" && !t.manual && !this.done.has(t.id) && t.start > this.mile) || null; }
-  nextDetour(within = 8) { return this.mile == null ? null : (this.g.detours || []).find(d => d.mile > this.mile && d.mile - this.mile <= within) || null; }
+  // (half-day side trips stay on the trip's page; nobody decides on a hike at 60 miles an hour)
+  nextDetour(within = 8) { return this.mile == null ? null : (this.g.detours || []).find(d => d.mile > this.mile && d.mile - this.mile <= within && d.drive_min + d.visit_min <= 135) || null; }
 }
 root.TripEngine = TripEngine;
 if (typeof module !== "undefined") module.exports = { TripEngine };
